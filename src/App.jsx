@@ -21,15 +21,11 @@ export default function App() {
 
         <Route element={<SiteLayout />}>
 
-          {/* HOME */}
           <Route index element={<Home />} />
-
-          {/* PRODUCTS */}
           <Route
             path="products"
             element={<Products />}
           />
-
           <Route
             path="/products/category/:slug/*"
             element={<ProductCategory />}
@@ -40,30 +36,23 @@ export default function App() {
             element={<Placeholder title="Məhsul detalları" />}
           />
 
-          {/* BRANDS */}
           <Route
             path="brands"
             element={<Placeholder title="Brendlər" />}
           />
 
-          {/* TECHNICAL CENTER */}
           <Route
             path="technical-center"
             element={<Placeholder title="Texniki bilik mərkəzi" />}
           />
-
           <Route
             path="technical-center/:slug"
             element={<Placeholder title="Məqalə" />}
           />
-
-          {/* FAQ */}
           <Route path="about" element={<FAQ />} />
 
-          {/* CONTACT */}
           <Route path="contact" element={<Contact />} />
 
-          {/* 404 */}
           <Route
             path="*"
             element={<Placeholder title="404 — Səhifə tapılmadı" />}

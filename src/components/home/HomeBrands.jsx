@@ -1,5 +1,7 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 const brandFiles = import.meta.glob(
   '../../assets/images/brands/*.{webp,png,svg,jpg,jpeg}',
@@ -38,8 +40,9 @@ function BrandCard({ brand }) {
       {image && !imageError ? (
         <img
           src={image}
-          alt={brand.name}
+          alt={`${brand.name} loqosu`}
           draggable="false"
+          loading="lazy"
           onError={() => setImageError(true)}
         />
       ) : (
@@ -54,41 +57,60 @@ function BrandCard({ brand }) {
 export default function HomeBrands() {
   return (
     <section
-      className="home-brands"
-      aria-label="Təchizat brendləri"
+      className="home-brands section"
+      aria-labelledby="home-brands-title"
     >
-      <div className="home-brands__heading container">
-        <p>
-          Aparıcı istehsalçıların ehtiyat hissələrini
-          təchiz edirik
-        </p>
-      </div>
+      <div className="container">
 
-      <div className="home-brands__slider">
-        <div className="home-brands__track">
+        {/* SECTION HEADER */}
 
-          <div className="home-brands__group">
-            {BRANDS.map((brand) => (
-              <BrandCard
-                key={brand.file}
-                brand={brand}
-              />
-            ))}
+        <div className="home-brands__header">
+          <div>
+            <span className="home-brands__eyebrow">
+              İSTEHSALÇI KATALOQU
+            </span>
+
+            <h2 id="home-brands-title">
+              Brendlərimiz
+            </h2>
+
+            <p>
+              Aparıcı HVAC istehsalçılarının məhsul və
+              ehtiyat hissələrini bir yerdə araşdırın.
+            </p>
           </div>
 
-          <div
-            className="home-brands__group"
-            aria-hidden="true"
+          <Link
+            to="/brands"
+            className="home-brands__all"
           >
-            {BRANDS.map((brand) => (
-              <BrandCard
-                key={`duplicate-${brand.file}`}
-                brand={brand}
-              />
-            ))}
-          </div>
-
+            Bütün brendlər
+            <ArrowUpRight size={17} />
+          </Link>
         </div>
+
+        {/* BRAND GRID */}
+
+        <div className="home-brands__grid">
+          {BRANDS.map((brand) => (
+            <BrandCard
+              key={brand.file}
+              brand={brand}
+            />
+          ))}
+        </div>
+
+        <div className="home-brands__bottom">
+          <span>
+            Axtardığınız istehsalçını tapa bilmirsiniz?
+          </span>
+
+          <Link to="/contact">
+            Bizimlə əlaqə saxlayın
+            <ArrowRight size={15} />
+          </Link>
+        </div>
+
       </div>
     </section>
   )

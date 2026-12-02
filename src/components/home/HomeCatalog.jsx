@@ -1,104 +1,48 @@
 
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
+
 import {
-  ArrowUpRight,
-  Cog,
+  ArrowRight,
+  Package,
+  Cylinder,
   CircuitBoard,
   Fan,
   Thermometer,
+  Waves,
   Gauge,
-  Zap,
+  Filter,
 } from 'lucide-react'
 
-import hvacImage from '../../assets/images/products/hvac-catalog.png'
+import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 
-const COMPONENTS = [
+const categoryImages = import.meta.glob(
+  '../../assets/images/categories/*.{png,webp,jpg,jpeg}',
   {
-    id: 'compressor',
-    title: 'Kompressorlar',
-    slug: 'kompressorlar',
-    icon: Cog,
-    position: 'compressor',
-  },
-  {
-    id: 'fan',
-    title: 'Fan və mühərriklər',
-    slug: 'fan-ve-muherrikler',
-    icon: Fan,
-    position: 'fan',
-  },
-  {
-    id: 'board',
-    title: 'Elektron kartlar',
-    slug: 'elektron-kartlar',
-    icon: CircuitBoard,
-    position: 'board',
-  },
-  {
-    id: 'sensor',
-    title: 'Sensorlar',
-    slug: 'sensorlar',
-    icon: Thermometer,
-    position: 'sensor',
-  },
-  {
-    id: 'pressure',
-    title: 'Təzyiq releləri',
-    slug: 'tezyiq-releleri',
-    icon: Gauge,
-    position: 'pressure',
-  },
-  {
-    id: 'electric',
-    title: 'Elektrik komponentləri',
-    slug: 'elektrik-komponentleri',
-    icon: Zap,
-    position: 'electric',
-  },
-]
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }
+)
 
-const CONNECTIONS = [
-  {
-    id: 'compressor',
-    path: 'M 438 343 L 310 284 L 214 284',
-    x: 438,
-    y: 343,
-  },
-  {
-    id: 'fan',
-    path: 'M 682 173 L 755 89 L 895 89',
-    x: 682,
-    y: 173,
-  },
-  {
-    id: 'board',
-    path: 'M 705 315 L 923 310 L 1025 310',
-    x: 705,
-    y: 315,
-  },
-  {
-    id: 'sensor',
-    path: 'M 515 443 L 332 473 L 216 473',
-    x: 515,
-    y: 443,
-  },
-  {
-    id: 'pressure',
-    path: 'M 627 465 L 598 569',
-    x: 627,
-    y: 465,
-  },
-  {
-    id: 'electric',
-    path: 'M 790 455 L 919 511 L 1000 511',
-    x: 790,
-    y: 455,
-  },
-]
+const CATEGORY_ORDER = [1, 3, 4, 5, 2, 6, 7, 8]
+
+const ICONS = {
+  1: Cylinder,
+  2: Waves,
+  3: CircuitBoard,
+  4: Fan,
+  5: Thermometer,
+  6: Waves,
+  7: Filter,
+  8: Gauge,
+}
 
 export default function HomeCatalog() {
-  const [activeComponent, setActiveComponent] = useState(null)
+  const categories = CATEGORY_ORDER
+    .map((id) =>
+      PRODUCT_CATEGORIES.find((category) => category.id === id)
+    )
+    .filter(Boolean)
 
   return (
     <section
@@ -107,19 +51,17 @@ export default function HomeCatalog() {
     >
       <div className="container">
 
+        {/* SECTION HEADER */}
+
         <div className="home-catalog__header">
           <div className="home-catalog__heading">
-            <span className="home-catalog__eyebrow">
-              MƏHSUL KATALOQU
-            </span>
-
             <h2 id="home-catalog-title">
-              Sisteminiz üçün doğru komponent
+              Məhsul kateqoriyaları
             </h2>
 
             <p>
-              Sənaye və HVAC sistemləriniz üçün etibarlı
-              və keyfiyyətli ehtiyat hissələrini kəşf edin.
+              HVAC sistemləri üçün ən çox axtarılan
+              ehtiyat hissələrini kəşf edin.
             </p>
           </div>
 
@@ -128,96 +70,58 @@ export default function HomeCatalog() {
             className="home-catalog__all"
           >
             Bütün kateqoriyalar
-            <ArrowUpRight size={19} />
+            <ArrowRight size={17} />
           </Link>
         </div>
 
-        <div className="home-catalog__stage">
+        {/* CATEGORY GRID */}
 
-          <img
-            src={hvacImage}
-            alt="Kompressor, elektron kart, fan, sensor və elektrik komponentləri görünən HVAC sistemi"
-            className="home-catalog__machine"
-            loading="lazy"
-          />
+        <div className="home-catalog__grid">
+          {categories.map((category) => {
+            const Icon = ICONS[category.id] || Package
 
-          <svg
-            className="home-catalog__connections"
-            viewBox="0 0 1280 650"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {CONNECTIONS.map((item) => {
-              const active = activeComponent === item.id
+            const imagePath =
+              `../../assets/images/categories/${category.image}`
 
-              return (
-                <g
-                  key={item.id}
-                  className={`home-catalog__connection ${
-                    active ? 'is-active' : ''
-                  }`}
-                >
-                  <path
-                    className="home-catalog__line"
-                    d={item.path}
-                  />
+            const imageSrc = categoryImages[imagePath]
 
-                  <circle
-                    className="home-catalog__point-ring"
-                    cx={item.x}
-                    cy={item.y}
-                    r={active ? 10 : 7}
-                  />
+            return (
+              <Link
+                key={category.id}
+                to={`/products/category/${category.slug}`}
+                className="home-catalog__card"
+                aria-label={`${category.title} kateqoriyasına bax`}
+              >
+                <div className="home-catalog__image">
+                  {imageSrc ? (
+                    <img
+                      src={imageSrc}
+                      alt={category.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  ) : (
+                    <Icon
+                      size={55}
+                      strokeWidth={1.2}
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
 
-                  <circle
-                    className="home-catalog__point"
-                    cx={item.x}
-                    cy={item.y}
-                    r={active ? 6 : 4.5}
-                  />
-                </g>
-              )
-            })}
-          </svg>
+                <div className="home-catalog__card-footer">
+                  <h3>{category.title}</h3>
 
-          <div className="home-catalog__labels">
-            {COMPONENTS.map((item) => {
-              const Icon = item.icon
-              const active = activeComponent === item.id
-
-              return (
-                <Link
-                  key={item.id}
-                  to={`/products/category/${item.slug}`}
-                  className={`home-catalog__label home-catalog__label--${item.position} ${
-                    active ? 'is-active' : ''
-                  }`}
-                  onMouseEnter={() => setActiveComponent(item.id)}
-                  onMouseLeave={() => setActiveComponent(null)}
-                  onFocus={() => setActiveComponent(item.id)}
-                  onBlur={() => setActiveComponent(null)}
-                >
-                  <span className="home-catalog__label-icon">
-                    <Icon size={23} strokeWidth={1.8} />
+                  <span className="home-catalog__card-arrow">
+                    <ArrowRight size={16} />
                   </span>
-
-                  <span className="home-catalog__label-content">
-                    <span className="home-catalog__label-title">
-                      {item.title}
-                    </span>
-                    <span className="home-catalog__label-underline" />
-                  </span>
-
-                  <ArrowUpRight
-                    size={15}
-                    className="home-catalog__label-arrow"
-                  />
-                </Link>
-              )
-            })}
-          </div>
-
+                </div>
+              </Link>
+            )
+          })}
         </div>
+
       </div>
     </section>
   )

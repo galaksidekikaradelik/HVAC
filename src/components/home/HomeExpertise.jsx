@@ -4,8 +4,6 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   CheckCircle2,
-  RotateCcw,
-  ScanSearch,
 } from 'lucide-react'
 
 import frontPanel from '../../assets/images/about/hvac-front-panel.png'

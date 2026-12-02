@@ -1,0 +1,237 @@
+
+.home-featured {
+  padding: 78px 0;
+  background: #F7F8F6;
+}
+
+.home-featured__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.home-featured__eyebrow {
+  display: block;
+  color: #78945E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 11px;
+}
+
+.home-featured__header h2 {
+  color: #183D2B;
+  font-size: clamp(27px, 3vw, 36px);
+  margin: 0 0 10px;
+}
+
+.home-featured__header p {
+  color: #7C887E;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.home-featured__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: #315D3D;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+
+.home-featured__all:hover {
+  gap: 13px;
+}
+
+.home-featured__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-featured__card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #E8ECE6;
+  border-radius: 11px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.home-featured__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(31, 61, 42, 0.08);
+}
+
+.home-featured__image {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F7F3;
+  color: #8BA17E;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.home-featured__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 18px;
+  transition: transform 0.3s;
+}
+
+.home-featured__card:hover .home-featured__image img {
+  transform: scale(1.04);
+}
+
+.home-featured__details {
+  padding: 18px;
+}
+
+.home-featured__manufacturer {
+  display: block;
+  color: #829080;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.home-featured__name {
+  display: block;
+  min-height: 42px;
+  color: #263D2D;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-featured__code {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  margin-top: 10px;
+  border-top: 1px solid #EDF0EB;
+  color: #8A958A;
+  font-size: 11px;
+}
+
+.home-featured__code strong {
+  color: #536B57;
+  font-weight: 600;
+}
+
+.home-featured__rfq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 41px;
+  border: 1px solid #DCE6D9;
+  border-radius: 6px;
+  color: #315D3D;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.home-featured__rfq:hover {
+  color: #fff;
+  background: #245638;
+  border-color: #245638;
+}
+
+.home-featured__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 20px;
+  background: #fff;
+  border: 1px dashed #DCE5D9;
+  border-radius: 12px;
+}
+
+.home-featured__empty-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F0F5ED;
+  color: #66834C;
+  margin-bottom: 17px;
+}
+
+.home-featured__empty h3 {
+  color: #294632;
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+
+.home-featured__empty p {
+  max-width: 440px;
+  color: #849087;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.home-featured__empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #315D3D;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .home-featured__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-featured {
+    padding: 55px 0;
+  }
+
+  .home-featured__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-featured__grid {
+    gap: 12px;
+  }
+
+  .home-featured__image {
+    height: 145px;
+  }
+
+  .home-featured__details {
+    padding: 13px;
+  }
+
+  .home-featured__name {
+    font-size: 12px;
+  }
+
+  .home-featured__code {
+    font-size: 10px;
+  }
+}

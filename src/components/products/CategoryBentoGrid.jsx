@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 
 import {
@@ -17,9 +18,7 @@ import {
   Waves,
 } from 'lucide-react'
 
-import {
-  PRODUCT_CATEGORIES,
-} from '../../data/productCategories'
+import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 
 const categoryImages = import.meta.glob(
   '../../assets/images/categories/*.{png,webp,jpg,jpeg}',
@@ -47,10 +46,14 @@ const ICONS = {
   parts: Package,
 }
 
-export default function CategoryBentoGrid() {
+export default function CategoryBentoGrid({
+  categories = PRODUCT_CATEGORIES,
+}) {
+  if (!categories.length) return null
+
   return (
     <div className="category-bento">
-      {PRODUCT_CATEGORIES.map((category) => {
+      {categories.map((category) => {
         const Icon = ICONS[category.icon] || Package
 
         const imagePath =
@@ -67,10 +70,10 @@ export default function CategoryBentoGrid() {
             className={[
               'category-bento__card',
               `category-bento__card--${category.id}`,
-              isFeatured
-                ? 'category-bento__card--featured'
-                : '',
-            ].filter(Boolean).join(' ')}
+              isFeatured ? 'category-bento__card--featured' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
             aria-label={`${category.title} kateqoriyasına bax`}
           >
             <div className="category-bento__content">
@@ -92,10 +95,7 @@ export default function CategoryBentoGrid() {
                 className="category-bento__arrow"
                 aria-hidden="true"
               >
-                <ArrowRight
-                  size={18}
-                  strokeWidth={1.8}
-                />
+                <ArrowRight size={18} strokeWidth={1.8} />
               </span>
             </div>
 
