@@ -1,8 +1,10 @@
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import heroBg from '../../assets/images/hero/hero-bg.png'
 import { PRODUCT_CATEGORIES } from '../../data/productCategories'
+import { useSearchContext } from '../../context/useSearchContext'
+
 import {
   Search,
   ArrowRight,
@@ -59,12 +61,9 @@ function PartsFinder() {
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    const searchInfo = [
-      brand,
-      equipment,
-      model,
-      serial,
-    ].filter(Boolean).join(' ')
+    const searchInfo = [brand, equipment, model, serial]
+      .filter(Boolean)
+      .join(' ')
 
     if (!searchInfo) return
 
@@ -82,9 +81,7 @@ function PartsFinder() {
 
           <h2>Hissəni necə tapmaq istəyirsiniz?</h2>
 
-          <p>
-            Avadanlığınız haqqında məlumatları daxil edin.
-          </p>
+          <p>Avadanlığınız haqqında məlumatları daxil edin.</p>
         </div>
 
         <span className="home-parts-finder__badge">
@@ -98,7 +95,6 @@ function PartsFinder() {
       >
         <label>
           İstehsalçı / Brend
-
           <select
             value={brand}
             onChange={(event) => setBrand(event.target.value)}
@@ -114,7 +110,6 @@ function PartsFinder() {
 
         <label>
           Avadanlıq növü
-
           <select
             value={equipment}
             onChange={(event) => setEquipment(event.target.value)}
@@ -130,7 +125,6 @@ function PartsFinder() {
 
         <label>
           Model kodu
-
           <input
             type="text"
             value={model}
@@ -144,7 +138,6 @@ function PartsFinder() {
           <span className="home-parts-finder__optional">
             İstəyə bağlı
           </span>
-
           <input
             type="text"
             value={serial}
@@ -173,12 +166,44 @@ function PartsFinder() {
 export default function HomeHero() {
   const navigate = useNavigate()
   const fileInputRef = useRef(null)
+  const heroRef = useRef(null)
 
-  const [search, setSearch] = useState('')
-  const [selectedFile, setSelectedFile] = useState(null)
+  const {
+    search,
+    setSearch,
+    selectedFile,
+    setSelectedFile,
+    setHeroPassed,
+  } = useSearchContext()
+
   const [searchFocused, setSearchFocused] = useState(false)
 
   const normalizedQuery = normalizeSearch(search)
+
+  useEffect(() => {
+    const section = heroRef.current
+
+    if (!section) return
+
+    const updateHeroState = () => {
+      const rect = section.getBoundingClientRect()
+      setHeroPassed(rect.bottom <= 115)
+    }
+
+    updateHeroState()
+
+    window.addEventListener('scroll', updateHeroState, {
+      passive: true,
+    })
+
+    window.addEventListener('resize', updateHeroState)
+
+    return () => {
+      window.removeEventListener('scroll', updateHeroState)
+      window.removeEventListener('resize', updateHeroState)
+      setHeroPassed(false)
+    }
+  }, [setHeroPassed])
 
   const categoryResults = useMemo(() => {
     if (normalizedQuery.length < 2) return []
@@ -199,6 +224,7 @@ export default function HomeHero() {
     event.preventDefault()
 
     const query = search.trim()
+
     if (!query) return
 
     setSearchFocused(false)
@@ -208,6 +234,7 @@ export default function HomeHero() {
 
   const handleQuoteRequest = () => {
     const query = search.trim()
+
     if (!query) return
 
     setSearchFocused(false)
@@ -219,9 +246,11 @@ export default function HomeHero() {
 
   const handleFileChange = (event) => {
     const file = event.target.files?.[0]
+
     if (!file) return
 
     setSelectedFile(file)
+    event.target.value = ''
   }
 
   const clearSearch = () => {
@@ -230,11 +259,13 @@ export default function HomeHero() {
   }
 
   return (
-    <section className="home-hero" aria-labelledby="home-hero-title">
+    <section
+      ref={heroRef}
+      className="home-hero"
+      aria-labelledby="home-hero-title"
+    >
       <div className="container home-hero__container">
         <div className="home-hero__grid">
-
-          {/* LEFT HERO */}
           <div
             className="home-hero__content"
             style={{ backgroundImage: `url(${heroBg})` }}
@@ -246,7 +277,10 @@ export default function HomeHero() {
               B2B HVAC SPARE PARTS PLATFORM
             </div>
 
-            <h1 id="home-hero-title" className="home-hero__title">
+            <h1
+              id="home-hero-title"
+              className="home-hero__title"
+            >
               HVAC ehtiyat hissələrini
               <span>daha sürətli tapın.</span>
             </h1>
@@ -263,7 +297,10 @@ export default function HomeHero() {
                 role="search"
                 onSubmit={handleSearch}
               >
-                <Search size={20} className="home-hero__search-icon" />
+                <Search
+                  size={20}
+                  className="home-hero__search-icon"
+                />
 
                 <input
                   type="search"
@@ -307,7 +344,9 @@ export default function HomeHero() {
                     <>
                       <div className="home-hero__results-heading">
                         <span>Uyğun kateqoriyalar</span>
-                        <small>{categoryResults.length} nəticə</small>
+                        <small>
+                          {categoryResults.length} nəticə
+                        </small>
                       </div>
 
                       {categoryResults.map((category) => (
@@ -332,7 +371,9 @@ export default function HomeHero() {
                     </>
                   ) : (
                     <div className="home-hero__no-results">
-                      <strong>Uyğun kateqoriya tapılmadı</strong>
+                      <strong>
+                        Uyğun kateqoriya tapılmadı
+                      </strong>
                       <p>
                         Kod üzrə texniki sorğu göndərə bilərsiniz.
                       </p>
@@ -366,7 +407,10 @@ export default function HomeHero() {
                 <ArrowRight size={16} />
               </button>
 
-              <Link to="/products" className="home-hero__action">
+              <Link
+                to="/products"
+                className="home-hero__action"
+              >
                 <ListFilter size={18} />
                 <span>Kataloqa baxın</span>
                 <ArrowRight size={16} />
@@ -384,11 +428,14 @@ export default function HomeHero() {
             />
 
             {selectedFile && (
-              <div className="home-hero__file-message" role="status">
+              <div
+                className="home-hero__file-message"
+                role="status"
+              >
                 <CheckCircle2 size={16} />
                 <span>
-                  {selectedFile.name} seçildi. Foto axtarışı backend
-                  inteqrasiyasından sonra aktiv olacaq.
+                  {selectedFile.name} seçildi. Foto axtarışı
+                  backend inteqrasiyasından sonra aktiv olacaq.
                 </span>
               </div>
             )}
@@ -406,9 +453,7 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* RIGHT FINDER */}
           <PartsFinder />
-
         </div>
       </div>
     </section>

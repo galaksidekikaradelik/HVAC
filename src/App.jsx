@@ -1,8 +1,8 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import SiteLayout from './components/layout/SiteLayout'
 import PagePlaceholder from './components/ui/PagePlaceholder'
+import { SearchProvider } from './context/SearchProvider'
 
 import Home from './pages/Home'
 import Products from './pages/Products'
@@ -17,50 +17,40 @@ const Placeholder = ({ title }) => (
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-
-        <Route element={<SiteLayout />}>
-
-          <Route index element={<Home />} />
-          <Route
-            path="products"
-            element={<Products />}
-          />
-          <Route
-            path="/products/category/:slug/*"
-            element={<ProductCategory />}
-          />
-
-          <Route
-            path="products/:slug"
-            element={<Placeholder title="Məhsul detalları" />}
-          />
-
-          <Route
-            path="brands"
-            element={<Placeholder title="Brendlər" />}
-          />
-
-          <Route
-            path="technical-center"
-            element={<Placeholder title="Texniki bilik mərkəzi" />}
-          />
-          <Route
-            path="technical-center/:slug"
-            element={<Placeholder title="Məqalə" />}
-          />
-          <Route path="about" element={<FAQ />} />
-
-          <Route path="contact" element={<Contact />} />
-
-          <Route
-            path="*"
-            element={<Placeholder title="404 — Səhifə tapılmadı" />}
-          />
-
-        </Route>
-
-      </Routes>
+      <SearchProvider>
+        <Routes>
+          <Route element={<SiteLayout />}>
+            <Route index element={<Home />} />
+            <Route path="products" element={<Products />} />
+            <Route
+              path="/products/category/:slug/*"
+              element={<ProductCategory />}
+            />
+            <Route
+              path="products/:slug"
+              element={<Placeholder title="Məhsul detalları" />}
+            />
+            <Route
+              path="brands"
+              element={<Placeholder title="Brendlər" />}
+            />
+            <Route
+              path="technical-center"
+              element={<Placeholder title="Texniki bilik mərkəzi" />}
+            />
+            <Route
+              path="technical-center/:slug"
+              element={<Placeholder title="Məqalə" />}
+            />
+            <Route path="about" element={<FAQ />} />
+            <Route path="contact" element={<Contact />} />
+            <Route
+              path="*"
+              element={<Placeholder title="404 — Səhifə tapılmadı" />}
+            />
+          </Route>
+        </Routes>
+      </SearchProvider>
     </BrowserRouter>
   )
 }
