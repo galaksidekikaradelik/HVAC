@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
@@ -6,84 +7,68 @@ import processImage2 from '../../assets/images/process/settings.png'
 import processImage3 from '../../assets/images/process/price.png'
 import processImage4 from '../../assets/images/process/box.png'
 
+import '../../style/pages/home-process.css'
+
 const PROCESS_STEPS = [
   {
     number: '01',
     image: processImage1,
     title: 'Məlumatı göndərin',
     description:
-      'Parça kodunu, cihaz modelini, şəkil və tələb olunan sənədləri paylaşın.',
+      'OEM kodunu, cihaz modelini, şəkil və tələb olunan məlumatları paylaşın.',
   },
   {
     number: '02',
     image: processImage2,
     title: 'Texniki yoxlama',
     description:
-      'Uyğunluq, OEM kodu və mümkün alternativlər təsdiqlənir.',
+      'Məhsul kodu, texniki uyğunluq və mümkün alternativlər araşdırılır.',
   },
   {
     number: '03',
     image: processImage3,
     title: 'Təklifi alın',
     description:
-      'Qiymət, stok və çatdırılma müddəti təqdim edilir.',
+      'Məhsul üzrə qiymət və mövcud təchizat məlumatı təqdim edilir.',
   },
   {
     number: '04',
     image: processImage4,
-    title: 'Təhvil alın',
+    title: 'Təchizat mərhələsi',
     description:
-      'Sifarişiniz hazırlanır və izlənilən şəkildə çatdırılır.',
+      'Razılaşdırılmış sifarişin hazırlanması və çatdırılması koordinasiya olunur.',
   },
 ]
 
 export default function HomeProcess() {
   return (
-    <section
-      className="home-process"
-      aria-labelledby="home-process-title"
-    >
+    <section className="home-process" aria-labelledby="home-process-title">
       <div className="home-process__shell">
-
-        {/* LEFT CONTENT */}
-
         <div className="home-process__content">
           <span className="home-process__eyebrow">
             SADƏ RFQ PROSESİ
           </span>
 
-          <span
-            className="home-process__accent-line"
-            aria-hidden="true"
-          />
+          <span className="home-process__accent-line" aria-hidden="true" />
 
           <h2 id="home-process-title">
             Sorğudan
             <br />
-            çatdırılmaya qədər
+            təchizata qədər
           </h2>
 
           <p className="home-process__intro">
-            Doğru hissənin seçilməsi, texniki
-            yoxlanması və təklifləndirilməsi
-            prosesini sadələşdiririk.
+            Ehtiyacınız olan HVAC ehtiyat hissəsinin müəyyənləşdirilməsi,
+            texniki araşdırılması və təklif prosesini daha rahat edin.
           </p>
 
-          <Link
-            to="/contact"
-            className="home-process__cta"
-          >
+          <Link to="/contact" className="home-process__cta">
             Sorğu göndərin
-            <ArrowRight size={17} />
+            <ArrowRight size={16} />
           </Link>
         </div>
 
-        {/* RIGHT CONTENT */}
-
         <div className="home-process__journey">
-
-          {/* CONNECTION LINE */}
-
           <svg
             className="home-process__connector"
             viewBox="0 0 1000 240"
@@ -92,15 +77,7 @@ export default function HomeProcess() {
           >
             <path
               className="home-process__connector-line"
-              d="
-                M 0 142
-                C 85 142, 105 70, 170 110
-                S 270 185, 330 125
-                S 445 68, 500 125
-                S 615 180, 670 115
-                S 780 72, 830 130
-                S 940 170, 1000 110
-              "
+              d="M 0 142 C 85 142,105 70,170 110 S 270 185,330 125 S 445 68,500 125 S 615 180,670 115 S 780 72,830 130 S 940 170,1000 110"
             />
 
             <circle cx="0" cy="142" r="7" />
@@ -109,16 +86,10 @@ export default function HomeProcess() {
             <circle cx="1000" cy="110" r="7" />
           </svg>
 
-          {/* PROCESS CARDS */}
-
           <div className="home-process__steps">
             {PROCESS_STEPS.map((step) => (
-              <article
-                key={step.number}
-                className="home-process__step"
-              >
+              <article className="home-process__step" key={step.number}>
                 <div className="home-process__paper">
-
                   <div
                     className="home-process__paper-top"
                     aria-hidden="true"
@@ -127,8 +98,6 @@ export default function HomeProcess() {
                   <span className="home-process__number">
                     {step.number}
                   </span>
-
-                  {/* NEW 3D PNG IMAGE */}
 
                   <div className="home-process__illustration">
                     <img
@@ -145,12 +114,10 @@ export default function HomeProcess() {
                     <h3>{step.title}</h3>
                     <p>{step.description}</p>
                   </div>
-
                 </div>
               </article>
             ))}
           </div>
-
         </div>
       </div>
     </section>

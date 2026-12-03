@@ -8,6 +8,7 @@ import {
   Trash2,
   Upload,
   ClipboardList,
+  CheckCircle2,
 } from 'lucide-react'
 import '../../style/pages/home-quick-rfq.css'
 
@@ -44,38 +45,46 @@ export default function HomeQuickRFQ() {
     })
   }
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files?.[0]
+  const handleFileChange = (event) => {
+    const selectedFile = event.target.files?.[0]
     if (!selectedFile) return
 
     const allowedExtensions = /\.(xlsx|xls|csv)$/i
 
     if (!allowedExtensions.test(selectedFile.name)) {
-      alert('Zəhmət olmasa Excel və ya CSV faylı seçin.')
-      e.target.value = ''
+      window.alert('Excel və ya CSV formatında fayl seçin.')
+      event.target.value = ''
       return
     }
 
     setFile(selectedFile)
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  const clearFile = () => {
+    setFile(null)
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ''
+    }
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
 
     const filledItems = items.filter(
       (item) => item.code.trim() || item.description.trim()
     )
 
     if (filledItems.length === 0 && !file) {
-      alert('Ən azı bir məhsul kodu, təsviri və ya fayl əlavə edin.')
+      window.alert('Ən azı bir məhsul məlumatı və ya fayl əlavə edin.')
       return
     }
 
     const requestData = {
       items: filledItems.map(({ code, quantity, description }) => ({
-        code,
-        quantity,
-        description,
+        code: code.trim(),
+        quantity: Math.max(1, Number(quantity) || 1),
+        description: description.trim(),
       })),
       fileName: file?.name || '',
     }
@@ -88,55 +97,81 @@ export default function HomeQuickRFQ() {
   }
 
   return (
-    <section className="home-quick-rfq section">
+    <section
+      className="home-quick-rfq section"
+      aria-labelledby="home-quick-rfq-title"
+    >
       <div className="container">
         <div className="home-quick-rfq__wrapper">
 
           <div className="home-quick-rfq__content">
             <span className="home-quick-rfq__eyebrow">
-              <ClipboardList size={16} />
-              SÜRƏTLİ SORĞU
+              <ClipboardList size={15} />
+              ÇOXMƏHSULLU RFQ
             </span>
 
-            <h2>
-              Bir sorğu,
-              <span> bir neçə məhsul.</span>
+            <h2 id="home-quick-rfq-title">
+              Bir neçə məhsulu
+              <span> bir sorğuda toplayın.</span>
             </h2>
 
             <p>
-              Axtardığınız ehtiyat hissələrini bir siyahıda toplayın.
-              Hər məhsul üçün ayrıca sorğu göndərməyə ehtiyac yoxdur.
+              OEM kodlarını, məhsul təsvirlərini və miqdarları
+              bir siyahıda qeyd edin. Qiymət təklifi üçün
+              məlumatları birlikdə göndərməyə hazırlaşın.
             </p>
 
             <div className="home-quick-rfq__benefits">
               <div>
-                <span className="home-quick-rfq__check">✓</span>
-                Bir neçə OEM kodunu eyni sorğuya əlavə edin
+                <CheckCircle2 size={17} />
+                Bir sorğuda bir neçə ehtiyat hissəsi
               </div>
+
               <div>
-                <span className="home-quick-rfq__check">✓</span>
-                Excel və CSV siyahısından istifadə edin
+                <CheckCircle2 size={17} />
+                Excel və CSV siyahısı seçimi
               </div>
+
               <div>
-                <span className="home-quick-rfq__check">✓</span>
-                Məhsul miqdarını ayrıca göstərin
+                <CheckCircle2 size={17} />
+                Hər məhsul üçün ayrıca miqdar
               </div>
+            </div>
+
+            <div className="home-quick-rfq__mini-note">
+              <FileSpreadsheet size={18} />
+              <span>
+                Böyük məhsul siyahıları üçün fayl formatından istifadə edin.
+              </span>
             </div>
           </div>
 
-          <form className="home-quick-rfq__form" onSubmit={handleSubmit}>
+          <form
+            className="home-quick-rfq__form"
+            onSubmit={handleSubmit}
+          >
             <div className="home-quick-rfq__form-header">
               <div>
-                <span>MƏHSUL SİYAHISI</span>
-                <h3>Sorğunu yaradın</h3>
+                <span>RFQ REQUEST</span>
+                <h3>Məhsul siyahısı</h3>
               </div>
-              <FileSpreadsheet size={25} />
+
+              <div className="home-quick-rfq__form-icon">
+                <FileSpreadsheet size={20} />
+              </div>
             </div>
 
             <div className="home-quick-rfq__items">
               {items.map((item, index) => (
-                <div className="home-quick-rfq__item" key={item.id}>
+                <div
+                  className="home-quick-rfq__item"
+                  key={item.id}
+                >
                   <div className="home-quick-rfq__item-heading">
+                    <span className="home-quick-rfq__item-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
                     <strong>Məhsul {index + 1}</strong>
 
                     {items.length > 1 && (
@@ -146,7 +181,7 @@ export default function HomeQuickRFQ() {
                         onClick={() => removeItem(item.id)}
                         aria-label={`Məhsul ${index + 1} sətrini sil`}
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={14} />
                       </button>
                     )}
                   </div>
@@ -156,10 +191,10 @@ export default function HomeQuickRFQ() {
                       OEM / MPN kodu
                       <input
                         type="text"
-                        placeholder="Məhsul kodu"
                         value={item.code}
-                        onChange={(e) =>
-                          updateItem(item.id, 'code', e.target.value)
+                        placeholder="Part number"
+                        onChange={(event) =>
+                          updateItem(item.id, 'code', event.target.value)
                         }
                       />
                     </label>
@@ -169,22 +204,23 @@ export default function HomeQuickRFQ() {
                       <input
                         type="number"
                         min="1"
+                        step="1"
                         value={item.quantity}
-                        onChange={(e) =>
-                          updateItem(item.id, 'quantity', e.target.value)
+                        onChange={(event) =>
+                          updateItem(item.id, 'quantity', event.target.value)
                         }
                       />
                     </label>
                   </div>
 
                   <label className="home-quick-rfq__description">
-                    Məhsul haqqında əlavə məlumat
+                    Məhsul təsviri
                     <input
                       type="text"
-                      placeholder="Məhsul adı və ya texniki qeyd"
                       value={item.description}
-                      onChange={(e) =>
-                        updateItem(item.id, 'description', e.target.value)
+                      placeholder="Adı, model və ya əlavə qeyd"
+                      onChange={(event) =>
+                        updateItem(item.id, 'description', event.target.value)
                       }
                     />
                   </label>
@@ -197,61 +233,69 @@ export default function HomeQuickRFQ() {
               className="home-quick-rfq__add"
               onClick={addItem}
             >
-              <Plus size={16} />
+              <Plus size={15} />
               Başqa məhsul əlavə et
             </button>
 
-            <div className="home-quick-rfq__upload">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".xlsx,.xls,.csv"
-                onChange={handleFileChange}
-                hidden
-              />
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              onChange={handleFileChange}
+              hidden
+            />
 
+            <div className="home-quick-rfq__upload-area">
               <button
                 type="button"
-                className="home-quick-rfq__upload-button"
+                className={`home-quick-rfq__upload ${
+                  file ? 'home-quick-rfq__upload--selected' : ''
+                }`}
                 onClick={() => fileInputRef.current?.click()}
               >
-                <Upload size={19} />
-                <span>
+                <span className="home-quick-rfq__upload-icon">
+                  {file ? (
+                    <CheckCircle2 size={19} />
+                  ) : (
+                    <Upload size={19} />
+                  )}
+                </span>
+
+                <span className="home-quick-rfq__upload-copy">
                   <strong>
-                    {file ? file.name : 'Excel / CSV faylı əlavə edin'}
+                    {file ? file.name : 'Məhsul siyahısını yükləyin'}
                   </strong>
                   <small>
-                    {file ? 'Fayl seçildi' : 'XLSX, XLS və ya CSV formatı'}
+                    {file
+                      ? 'Fayl seçilib'
+                      : 'Excel və ya CSV • Fayl seçmək üçün klikləyin'}
                   </small>
                 </span>
-                {file && (
-                  <span
-                    className="home-quick-rfq__clear-file"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setFile(null)
-                      if (fileInputRef.current) {
-                        fileInputRef.current.value = ''
-                      }
-                    }}
-                  >
-                    Sil
-                  </span>
-                )}
               </button>
+
+              {file && (
+                <button
+                  type="button"
+                  className="home-quick-rfq__clear-file"
+                  onClick={clearFile}
+                >
+                  Faylı sil
+                </button>
+              )}
             </div>
 
-            <button type="submit" className="home-quick-rfq__submit">
-              Sorğunu davam etdir
-              <ArrowRight size={17} />
+            <button
+              type="submit"
+              className="home-quick-rfq__submit"
+            >
+              RFQ sorğusunu davam etdir
+              <ArrowRight size={16} />
             </button>
 
             <p className="home-quick-rfq__note">
-              Sorğunu göndərməzdən əvvəl əlaqə məlumatlarınızı
-              əlavə edə biləcəksiniz.
+              Əlaqə məlumatlarını növbəti mərhələdə əlavə edə bilərsiniz.
             </p>
           </form>
-
         </div>
       </div>
     </section>

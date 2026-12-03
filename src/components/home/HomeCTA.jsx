@@ -1,16 +1,18 @@
 
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
-
 import {
   ArrowRight,
   FileText,
   Settings2,
   Headphones,
+  ClipboardCheck,
 } from 'lucide-react'
 
 import QuoteRequestModal from '../modals/QuoteRequestModal'
 import hvacImage from '../../assets/images/hero/hero-cta.png'
+
+import '../../style/pages/home-cta.css'
 
 const CTA_STEPS = [
   {
@@ -21,22 +23,19 @@ const CTA_STEPS = [
   {
     icon: Settings2,
     title: 'Uyğunluğu',
-    subtitle: 'biz yoxlayaq',
+    subtitle: 'birlikdə yoxlayaq',
   },
   {
-    icon: FileText,
+    icon: ClipboardCheck,
     title: 'Dəqiq təklif',
     subtitle: 'əldə edin',
   },
 ]
 
 export default function HomeCTA() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] =
-    useState(false)
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false)
 
-  const openQuoteModal = () => {
-    setIsQuoteModalOpen(true)
-  }
+  const openQuoteModal = () => setIsQuoteModalOpen(true)
 
   const closeQuoteModal = useCallback(() => {
     setIsQuoteModalOpen(false)
@@ -44,26 +43,21 @@ export default function HomeCTA() {
 
   return (
     <>
-      <section
-        className="home-cta"
-        aria-labelledby="home-cta-title"
-      >
+      <section className="home-cta" aria-labelledby="home-cta-title">
         <div
           className="home-cta__background"
-          style={{
-            backgroundImage: `url(${hvacImage})`,
-          }}
+          style={{ backgroundImage: `url(${hvacImage})` }}
           aria-hidden="true"
         />
 
-        <div
-          className="home-cta__overlay"
-          aria-hidden="true"
-        />
+        <div className="home-cta__overlay" aria-hidden="true" />
 
         <div className="home-cta__content">
-
           <div className="home-cta__heading">
+            <span className="home-cta__eyebrow">
+              <span className="home-cta__eyebrow-line" />
+              SİZƏ KÖMƏK EDƏK
+            </span>
 
             <h2 id="home-cta-title">
               Axtardığınız hissəni
@@ -72,58 +66,40 @@ export default function HomeCTA() {
             </h2>
 
             <p>
-              Kodu bilmirsinizsə, cihaz etiketinin və ya
-              ehtiyat hissəsinin şəklini göndərin,
-              uyğun variantı müəyyənləşdirməkdə
-              sizə kömək edək.
+              Kodu bilmirsiniz? Cihazın etiketini və ya ehtiyat
+              hissəsinin şəklini göndərin. Uyğun variantı
+              müəyyənləşdirməkdə sizə kömək edək.
             </p>
 
             <div className="home-cta__actions">
-
-              {/* OPEN QUOTE MODAL */}
-
               <button
                 type="button"
                 className="home-cta__button home-cta__button--primary"
                 onClick={openQuoteModal}
               >
                 Qiymət təklifi al
-                <ArrowRight
-                  size={19}
-                  strokeWidth={1.8}
-                />
+                <ArrowRight size={18} />
               </button>
-
-              {/* CONTACT PAGE */}
 
               <Link
                 to="/contact"
                 className="home-cta__button home-cta__button--secondary"
               >
-                <Headphones
-                  size={20}
-                  strokeWidth={1.7}
-                />
+                <Headphones size={19} />
                 Mütəxəssislə danış
               </Link>
-
             </div>
           </div>
 
-          <div className="home-cta__steps">
+          <div className="home-cta__steps" aria-label="Sorğu prosesi">
             {CTA_STEPS.map((step, index) => {
               const Icon = step.icon
 
               return (
-                <div
-                  className="home-cta__step"
-                  key={index}
-                >
-                  <Icon
-                    size={30}
-                    strokeWidth={1.4}
-                    aria-hidden="true"
-                  />
+                <div className="home-cta__step" key={index}>
+                  <span className="home-cta__step-icon">
+                    <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
 
                   <p>
                     {step.title}
@@ -133,11 +109,8 @@ export default function HomeCTA() {
               )
             })}
           </div>
-
         </div>
       </section>
-
-      {/* SHARED QUOTE MODAL */}
 
       <QuoteRequestModal
         isOpen={isQuoteModalOpen}

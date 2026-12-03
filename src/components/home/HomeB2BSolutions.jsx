@@ -56,7 +56,7 @@ export default function HomeB2BSolutions() {
         <div className="home-b2b__wrapper">
           <div className="home-b2b__header">
             <span className="home-b2b__eyebrow">
-              <Users size={16} />
+              <Users size={15} />
               B2B HƏLLƏR
             </span>
 
@@ -73,7 +73,7 @@ export default function HomeB2BSolutions() {
 
             <Link to="/contact" className="home-b2b__main-link">
               Korporativ əməkdaşlıq üçün müraciət
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -85,8 +85,9 @@ export default function HomeB2BSolutions() {
                 <article className="home-b2b__card" key={solution.number}>
                   <div className="home-b2b__card-top">
                     <div className="home-b2b__icon">
-                      <Icon size={23} strokeWidth={1.7} />
+                      <Icon size={21} strokeWidth={1.7} />
                     </div>
+
                     <span>{solution.number}</span>
                   </div>
 
@@ -96,13 +97,16 @@ export default function HomeB2BSolutions() {
                   <ul>
                     {solution.features.map((feature) => (
                       <li key={feature}>
-                        <CheckCircle2 size={15} />
-                        {feature}
+                        <CheckCircle2 size={14} />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <Link to="/contact" aria-label={`${solution.title} üçün əlaqə`}>
+                  <Link
+                    to="/contact"
+                    aria-label={`${solution.title} üçün əlaqə`}
+                  >
                     Ətraflı məlumat
                     <ArrowRight size={15} />
                   </Link>

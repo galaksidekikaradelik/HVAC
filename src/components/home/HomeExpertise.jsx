@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   CheckCircle2,
+  Layers3,
 } from 'lucide-react'
 
 import frontPanel from '../../assets/images/about/hvac-front-panel.png'
@@ -12,6 +13,8 @@ import core from '../../assets/images/about/hvac-core.png'
 import board from '../../assets/images/about/hvac-board.png'
 import shell from '../../assets/images/about/hvac-shell.png'
 import hvacNormal from '../../assets/images/about/hvac-normal.png'
+
+import '../../style/pages/home-expertise.css'
 
 const BENEFITS = [
   'Real servis və sahə təcrübəsi',
@@ -29,6 +32,10 @@ const PIECES = [
 
 export default function HomeExpertise() {
   const [isExploded, setIsExploded] = useState(false)
+
+  const toggleExploded = () => {
+    setIsExploded((current) => !current)
+  }
 
   return (
     <section
@@ -58,7 +65,7 @@ export default function HomeExpertise() {
               {BENEFITS.map((benefit) => (
                 <li key={benefit}>
                   <CheckCircle2
-                    size={18}
+                    size={17}
                     strokeWidth={1.8}
                     aria-hidden="true"
                   />
@@ -69,57 +76,65 @@ export default function HomeExpertise() {
 
             <Link to="/about" className="home-expertise__link">
               Aeroclima haqqında
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={17} />
             </Link>
           </div>
 
-          <div
-            className={`home-expertise__viewer ${
-              isExploded ? 'is-exploded' : ''
-            }`}
-            onPointerEnter={(event) => {
-              if (event.pointerType === 'mouse') {
-                setIsExploded(true)
-              }
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === 'mouse') {
-                setIsExploded(false)
-              }
-            }}
-          >
-            
-          <div
-            className="home-expertise__image-stage"
-            role="img"
-            aria-label="HVAC avadanlığının bütöv və hissələrə ayrılmış görünüşü"
-          >
-            {/* NORMAL — BÜTÖV HVAC */}
-
-            <img
-              src={hvacNormal}
-              alt=""
-              className="hvac-normal-image"
-              draggable="false"
-            />
-
-            {/* HOVER — AYRILAN HİSSƏLƏR */}
-
-            <div className="hvac-exploded-layers">
-              {PIECES.map((piece) => (
+          <div className="home-expertise__visual">
+            <div
+              className={`home-expertise__viewer ${
+                isExploded ? 'is-exploded' : ''
+              }`}
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse') {
+                  setIsExploded(true)
+                }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse') {
+                  setIsExploded(false)
+                }
+              }}
+            >
+              <div
+                className="home-expertise__image-stage"
+                role="img"
+                aria-label={
+                  isExploded
+                    ? 'HVAC avadanlığının hissələrə ayrılmış görünüşü'
+                    : 'HVAC avadanlığının bütöv görünüşü'
+                }
+              >
                 <img
-                  key={piece.name}
-                  src={piece.src}
+                  src={hvacNormal}
                   alt=""
+                  className="hvac-normal-image"
                   draggable="false"
-                  className={`hvac-piece hvac-piece--${piece.name}`}
                 />
-              ))}
+
+                <div className="hvac-exploded-layers" aria-hidden="true">
+                  {PIECES.map((piece) => (
+                    <img
+                      key={piece.name}
+                      src={piece.src}
+                      alt=""
+                      draggable="false"
+                      className={`hvac-piece hvac-piece--${piece.name}`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
 
-
-            
+            <button
+              type="button"
+              className="home-expertise__toggle"
+              onClick={toggleExploded}
+              aria-pressed={isExploded}
+            >
+              <Layers3 size={16} />
+              {isExploded ? 'Bütöv görünüş' : 'Hissələrə ayrılmış görünüş'}
+            </button>
           </div>
         </div>
       </div>
