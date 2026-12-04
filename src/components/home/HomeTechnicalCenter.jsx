@@ -43,10 +43,6 @@ export default function HomeTechnicalCenter() {
       <div className="container">
         <div className="home-technical__header">
           <div>
-            <span className="home-technical__eyebrow">
-              TEXNİKİ BİLİK MƏRKƏZİ
-            </span>
-
             <h2>Texniki məlumat, bir addım yaxınlıqda.</h2>
 
             <p>

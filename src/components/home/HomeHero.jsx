@@ -74,10 +74,7 @@ function PartsFinder() {
     <aside className="home-parts-finder">
       <div className="home-parts-finder__header">
         <div>
-          <span className="home-parts-finder__eyebrow">
-            <Settings2 size={14} />
-            SMART PARTS FINDER
-          </span>
+          
 
           <h2>Hissəni necə tapmaq istəyirsiniz?</h2>
 
@@ -185,23 +182,20 @@ export default function HomeHero() {
 
     if (!section) return
 
-    const updateHeroState = () => {
-      const rect = section.getBoundingClientRect()
-      setHeroPassed(rect.bottom <= 115)
-    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHeroPassed(!entry.isIntersecting)
+      },
+      {
+        threshold: 0,
+        rootMargin: '-115px 0px 0px 0px',
+      }
+    )
 
-    updateHeroState()
-
-    window.addEventListener('scroll', updateHeroState, {
-      passive: true,
-    })
-
-    window.addEventListener('resize', updateHeroState)
+    observer.observe(section)
 
     return () => {
-      window.removeEventListener('scroll', updateHeroState)
-      window.removeEventListener('resize', updateHeroState)
-      setHeroPassed(false)
+      observer.disconnect()
     }
   }, [setHeroPassed])
 
@@ -272,10 +266,7 @@ export default function HomeHero() {
           >
             <div className="home-hero__overlay" />
 
-            <div className="home-hero__eyebrow">
-              <span className="home-hero__eyebrow-dot" />
-              B2B HVAC SPARE PARTS PLATFORM
-            </div>
+            
 
             <h1
               id="home-hero-title"
@@ -344,9 +335,7 @@ export default function HomeHero() {
                     <>
                       <div className="home-hero__results-heading">
                         <span>Uyğun kateqoriyalar</span>
-                        <small>
-                          {categoryResults.length} nəticə
-                        </small>
+                        <small>{categoryResults.length} nəticə</small>
                       </div>
 
                       {categoryResults.map((category) => (
@@ -371,9 +360,7 @@ export default function HomeHero() {
                     </>
                   ) : (
                     <div className="home-hero__no-results">
-                      <strong>
-                        Uyğun kateqoriya tapılmadı
-                      </strong>
+                      <strong>Uyğun kateqoriya tapılmadı</strong>
                       <p>
                         Kod üzrə texniki sorğu göndərə bilərsiniz.
                       </p>

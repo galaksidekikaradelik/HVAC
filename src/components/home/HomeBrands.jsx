@@ -66,9 +66,6 @@ export default function HomeBrands() {
 
         <div className="home-brands__header">
           <div>
-            <span className="home-brands__eyebrow">
-              İSTEHSALÇI KATALOQU
-            </span>
 
             <h2 id="home-brands-title">
               Brendlərimiz

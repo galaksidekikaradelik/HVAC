@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   Upload,
   Paperclip,
-  ShieldCheck,
   CheckCircle2,
   LoaderCircle,
   AlertCircle,

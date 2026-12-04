@@ -9,6 +9,8 @@ import Products from './pages/Products'
 import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
 import ProductCategory from './pages/ProductCategory'
+import ProductDetail from "./pages/ProductDetail";
+
 
 const Placeholder = ({ title }) => (
   <PagePlaceholder title={title} />
@@ -21,6 +23,11 @@ export default function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<Home />} />
+            <Route
+                path="/products/:slug"
+                element={<ProductDetail />}
+            />
+
             <Route path="products" element={<Products />} />
             <Route
               path="/products/category/:slug/*"
@@ -42,7 +49,7 @@ export default function App() {
               path="technical-center/:slug"
               element={<Placeholder title="Məqalə" />}
             />
-            <Route path="about" element={<FAQ />} />
+            <Route path="faq" element={<FAQ />} />
             <Route path="contact" element={<Contact />} />
             <Route
               path="*"

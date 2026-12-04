@@ -1,22 +1,6 @@
 
 import { Link } from 'react-router-dom'
-
-import {
-  ArrowRight,
-  Fan,
-  Cpu,
-  Gauge,
-  Thermometer,
-  Zap,
-  Filter,
-  Wrench,
-  Layers,
-  FlaskConical,
-  Package,
-  Settings,
-  Cylinder,
-  Waves,
-} from 'lucide-react'
+import { ArrowUpRight, Package } from 'lucide-react'
 
 import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 
@@ -29,23 +13,6 @@ const categoryImages = import.meta.glob(
   }
 )
 
-const ICONS = {
-  compressor: Cylinder,
-  coil: Waves,
-  fan: Fan,
-  board: Cpu,
-  sensor: Thermometer,
-  gauge: Gauge,
-  electric: Zap,
-  valve: Settings,
-  filter: Filter,
-  pipe: Wrench,
-  layers: Layers,
-  tool: Wrench,
-  chemical: FlaskConical,
-  parts: Package,
-}
-
 export default function CategoryBentoGrid({
   categories = PRODUCT_CATEGORIES,
 }) {
@@ -53,15 +20,12 @@ export default function CategoryBentoGrid({
 
   return (
     <div className="category-bento">
-      {categories.map((category) => {
-        const Icon = ICONS[category.icon] || Package
-
+      {categories.map((category, index) => {
         const imagePath =
           `../../assets/images/categories/${category.image}`
 
         const imageSrc = categoryImages[imagePath]
-
-        const isFeatured = category.id === 1
+        const isFeatured = index === 0
 
         return (
           <Link
@@ -69,7 +33,6 @@ export default function CategoryBentoGrid({
             to={`/products/category/${category.slug}`}
             className={[
               'category-bento__card',
-              `category-bento__card--${category.id}`,
               isFeatured ? 'category-bento__card--featured' : '',
             ]
               .filter(Boolean)
@@ -85,33 +48,30 @@ export default function CategoryBentoGrid({
                 {category.title}
               </h3>
 
-              {isFeatured && (
+              {isFeatured && category.description && (
                 <p className="category-bento__description">
                   {category.description}
                 </p>
               )}
 
-              <span
-                className="category-bento__arrow"
-                aria-hidden="true"
-              >
-                <ArrowRight size={18} strokeWidth={1.8} />
+              <span className="category-bento__link">
+                <span>{isFeatured ? 'Kateqoriyaya bax' : 'Kəşf et'}</span>
+                <ArrowUpRight size={16} />
               </span>
             </div>
 
-            <div className="category-bento__visual">
+            <div className="category-bento__visual" aria-hidden="true">
               {imageSrc ? (
                 <img
                   src={imageSrc}
                   alt=""
-                  loading={isFeatured ? 'eager' : 'lazy'}
+                  loading={index < 3 ? 'eager' : 'lazy'}
                   draggable="false"
                 />
               ) : (
-                <Icon
+                <Package
                   className="category-bento__fallback"
-                  strokeWidth={1.15}
-                  aria-hidden="true"
+                  strokeWidth={1.2}
                 />
               )}
             </div>

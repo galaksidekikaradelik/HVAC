@@ -1,3 +1,4 @@
+
 import { useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -24,6 +25,8 @@ const MAIN_LINKS = [
   { label: 'Brendlər', path: '/brands' },
   { label: 'Texniki mərkəz', path: '/technical-center' },
   { label: 'Korporativ müştərilər', path: '/contact' },
+  { label: 'TVS', path: '/faq' },
+
 ]
 
 export default function Header() {
@@ -50,6 +53,7 @@ export default function Header() {
     setCategoriesOpen(false)
     setFinderOpen(false)
   }
+
 
   const openQuote = () => {
     closeMenus()
@@ -82,7 +86,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${heroPassed ? 'is-compact' : ''}`}>
         <div className="site-header__top">
           <div className="container site-header__top-inner">
             <span className="site-header__top-caption">
@@ -192,7 +196,7 @@ export default function Header() {
                 type="button"
                 className="site-header__quick-action is-disabled"
                 disabled
-                title="RFQ səbəti hazırlanır"
+                title="Səbət hazırlanır"
               >
                 <ShoppingCart size={23} />
                 <span>Səbət</span>
@@ -215,7 +219,14 @@ export default function Header() {
         {selectedFile && heroPassed && (
           <div className="site-header__file-status">
             <Camera size={14} />
-            {selectedFile.name} seçildi
+            <span>{selectedFile.name} seçildi</span>
+            <button
+              type="button"
+              onClick={() => setSelectedFile(null)}
+              aria-label="Seçilmiş faylı sil"
+            >
+              <X size={14} />
+            </button>
           </div>
         )}
 

@@ -58,11 +58,6 @@ export default function HomeOEMFinder() {
         <div className="home-oem__wrapper">
 
           <div className="home-oem__content">
-            <span className="home-oem__eyebrow">
-              <Settings2 size={15} />
-              OEM PARTS FINDER
-            </span>
-
             <h2>
               Lazım olan ehtiyat hissəsini
               <span> daha asan tapın.</span>
@@ -89,7 +84,6 @@ export default function HomeOEMFinder() {
           <form className="home-oem__form" onSubmit={handleSubmit}>
             <div className="home-oem__form-heading">
               <div>
-                <span>AVADANLIQ MƏLUMATLARI</span>
                 <h3>Axtarışa başlayın</h3>
               </div>
               <Search size={22} />

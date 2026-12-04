@@ -107,9 +107,7 @@ export default function HomeFeaturedProducts() {
       <div className="container">
         <div className="home-featured__header">
           <div className="home-featured__heading">
-            <span className="home-featured__eyebrow">
-              KATALOQDAN NÜMUNƏLƏR
-            </span>
+            
 
             <h2 id="home-featured-title">
               HVAC ehtiyat hissələri
@@ -133,13 +131,7 @@ export default function HomeFeaturedProducts() {
           ))}
         </div>
 
-        <div className="home-featured__footnote">
-          <Search size={14} />
-          <span>
-            Məhsul şəkilləri, istehsalçı məlumatları və OEM kodları
-            kataloq API-si inteqrasiya olunduqdan sonra dəqiqləşdiriləcək.
-          </span>
-        </div>
+        
       </div>
     </section>
   )

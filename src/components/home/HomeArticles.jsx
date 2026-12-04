@@ -47,11 +47,6 @@ export default function HomeArticles() {
       <div className="container">
         <div className="home-articles__heading">
           <div className="home-articles__heading-content">
-            <span className="home-articles__eyebrow">
-              <span className="home-articles__eyebrow-line" />
-              TEXNİKİ BİLİK
-            </span>
-
             <h2 id="home-articles-title">
               Düzgün qərar üçün aydın məlumat
             </h2>

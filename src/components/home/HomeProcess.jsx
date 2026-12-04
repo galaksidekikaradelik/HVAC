@@ -45,10 +45,6 @@ export default function HomeProcess() {
     <section className="home-process" aria-labelledby="home-process-title">
       <div className="home-process__shell">
         <div className="home-process__content">
-          <span className="home-process__eyebrow">
-            SADƏ RFQ PROSESİ
-          </span>
-
           <span className="home-process__accent-line" aria-hidden="true" />
 
           <h2 id="home-process-title">

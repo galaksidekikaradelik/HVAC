@@ -1,0 +1,113 @@
+
+.product-filters {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.product-filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.product-filters-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #222;
+}
+
+.filters-clear {
+  background: transparent;
+  border: none;
+  color: #526b12;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-group {
+  border-top: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.filter-group-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #292929;
+  cursor: pointer;
+  padding: 0;
+}
+
+.filter-arrow {
+  transition: transform 0.2s ease;
+}
+
+.filter-arrow.open {
+  transform: rotate(180deg);
+}
+
+.filter-group-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #555;
+}
+
+.filter-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.filter-checkbox {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #c8c8c8;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.filter-option input:checked + .filter-checkbox {
+  background: #526b12;
+  border-color: #526b12;
+}
+
+.filter-option input:checked + .filter-checkbox::after {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+}
+
+.filter-option-label {
+  transition: color 0.2s ease;
+}
+
+.filter-option:hover .filter-option-label {
+  color: #526b12;
+}
+
+.filters-empty {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.5;
+}

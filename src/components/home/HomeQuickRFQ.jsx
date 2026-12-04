@@ -105,10 +105,7 @@ export default function HomeQuickRFQ() {
         <div className="home-quick-rfq__wrapper">
 
           <div className="home-quick-rfq__content">
-            <span className="home-quick-rfq__eyebrow">
-              <ClipboardList size={15} />
-              ÇOXMƏHSULLU RFQ
-            </span>
+            
 
             <h2 id="home-quick-rfq-title">
               Bir neçə məhsulu
@@ -152,7 +149,6 @@ export default function HomeQuickRFQ() {
           >
             <div className="home-quick-rfq__form-header">
               <div>
-                <span>RFQ REQUEST</span>
                 <h3>Məhsul siyahısı</h3>
               </div>
 

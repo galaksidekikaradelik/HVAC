@@ -55,10 +55,6 @@ export default function HomeB2BSolutions() {
       <div className="container">
         <div className="home-b2b__wrapper">
           <div className="home-b2b__header">
-            <span className="home-b2b__eyebrow">
-              <Users size={15} />
-              B2B HƏLLƏR
-            </span>
 
             <h2>
               Biznesiniz üçün

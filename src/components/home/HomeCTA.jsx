@@ -54,11 +54,6 @@ export default function HomeCTA() {
 
         <div className="home-cta__content">
           <div className="home-cta__heading">
-            <span className="home-cta__eyebrow">
-              <span className="home-cta__eyebrow-line" />
-              SİZƏ KÖMƏK EDƏK
-            </span>
-
             <h2 id="home-cta-title">
               Axtardığınız hissəni
               <br />

@@ -1,25 +1,28 @@
-/*
-  Real məhsullar əlavə ediləndə bu massiv doldurulacaq.
-
-  Nümunə obyekt strukturu:
+export const CATALOG_PRODUCTS = [
+  /*
+  Real məhsul əlavə ediləndə nümunə:
 
   {
-    id: 'unique-id',
-    title: 'Məhsul adı',
+    id: 'copeland-scroll-zr72',
+    slug: 'copeland-scroll-zr72',
+    title: 'Scroll Kompressor',
     categorySlug: 'kompressorlar',
-    groupSlug: 'scroll-kompressorlar',
-    subcategorySlug: 'sabit-suretli',
-    brand: 'İstehsalçı',
-    model: 'Model kodu',
-    oemCode: 'OEM kodu',
+    brand: 'Copeland',
+    model: 'ZR72',
+    oemCode: 'ZR72KCE-TFD',
     refrigerant: 'R410A',
     powerKw: 5.5,
     voltage: '380-415 V',
     availability: 'Sifarişlə',
-    image: '/images/products/example.webp',
-  }
+    image: '/images/products/copeland-zr72.webp',
+    description: 'HVAC sistemləri üçün scroll kompressor.',
+    specifications: [
+      { label: 'Brend', value: 'Copeland' },
+      { label: 'Model', value: 'ZR72' },
+      { label: 'Soyuducu qaz', value: 'R410A' },
+      { label: 'Gərginlik', value: '380-415 V' },
+    ],
+  },
+  */
+];
 
-  Yalnız təsdiqlənmiş real məhsulları daxil edəcəyik.
-*/
-
-export const CATALOG_PRODUCTS = []

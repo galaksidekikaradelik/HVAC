@@ -1,10 +1,6 @@
 
 import { useMemo } from 'react'
-import {
-  Link,
-  useSearchParams,
-} from 'react-router-dom'
-
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   ChevronRight,
   Search,
@@ -27,31 +23,23 @@ const normalizeSearch = (value = '') =>
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // URL parametrləri
   const query = searchParams.get('search') || ''
   const shouldOpenRfq = searchParams.get('rfq') === 'true'
 
-  // Axtarış inputu URL-dən idarə olunur
-  const searchInput = query
-
-  // Kateqoriyaların filtrasiyası
   const filteredCategories = useMemo(() => {
     const normalizedQuery = normalizeSearch(query)
 
-    if (!normalizedQuery) {
-      return PRODUCT_CATEGORIES
-    }
+    if (!normalizedQuery) return PRODUCT_CATEGORIES
 
     return PRODUCT_CATEGORIES.filter((category) => {
       const searchableText = normalizeSearch(
-        `${category.title} ${category.description} ${category.slug}`
+        `${category.title} ${category.description || ''} ${category.slug}`
       )
 
       return searchableText.includes(normalizedQuery)
     })
   }, [query])
 
-  // Axtarış inputu dəyişdikdə URL-i yenilə
   const handleSearchInputChange = (value) => {
     const nextParams = new URLSearchParams(searchParams)
 
@@ -64,89 +52,72 @@ export default function Products() {
     setSearchParams(nextParams, { replace: true })
   }
 
-  // Axtarış formunun submit edilməsi
   const handleSearch = (event) => {
     event.preventDefault()
   }
 
-  // Axtarışı təmizlə
   const clearSearch = () => {
     const nextParams = new URLSearchParams(searchParams)
     nextParams.delete('search')
-
     setSearchParams(nextParams)
   }
 
-  // RFQ modalını aç
   const openQuote = () => {
     const nextParams = new URLSearchParams(searchParams)
     nextParams.set('rfq', 'true')
-
     setSearchParams(nextParams)
   }
 
-  // RFQ modalını bağla
   const closeQuote = () => {
     const nextParams = new URLSearchParams(searchParams)
     nextParams.delete('rfq')
-
     setSearchParams(nextParams, { replace: true })
   }
 
   return (
     <main className="products-page">
-      <div className="container">
-
-        {/* BREADCRUMB */}
+      <div className="container products-page__container">
         <nav
           className="products-page__breadcrumb"
           aria-label="Səhifə yolu"
         >
-          <Link to="/">Ana səhifə</Link>
-          <ChevronRight size={14} />
-          <span>Məhsul kataloqu</span>
+          
         </nav>
 
-        {/* INTRO */}
-        <div className="products-page__intro">
-          <div>
-            <span className="products-page__eyebrow">
-              SPAREHVAC KATALOQ
-            </span>
+        <section className="products-page__intro">
+          <div className="products-page__intro-copy">
+            
 
             <h1>
               {query
-                ? 'Axtarış nəticələri'
-                : 'Bütün ehtiyat hissələri bir yerdə'}
+                ? 'Axtardığınız hissəni tapın'
+                : 'HVAC ehtiyat hissələri, bir məkanda.'}
             </h1>
 
-            <p>
-              {query
-                ? `"${query}" üzrə məhsul kateqoriyalarında axtarış.`
-                : 'HVAC sistemləri üçün ehtiyat hissələrini kateqoriyalar üzrə kəşf edin.'}
-            </p>
+            
           </div>
-        </div>
 
-        {/* SEARCH */}
+          
+        </section>
+
         <form
           className="products-search"
           role="search"
           onSubmit={handleSearch}
         >
-          <Search size={20} />
+          <Search size={19} aria-hidden="true" />
 
           <input
             type="search"
-            value={searchInput}
+            value={query}
             onChange={(event) =>
               handleSearchInputChange(event.target.value)
             }
             placeholder="OEM kodu, cihaz modeli, brend və ya məhsul adı..."
-            aria-label="Məhsul kataloqunda axtar"
+            aria-label="Məhsul kataloğunda axtar"
           />
 
-          {searchInput && (
+          {query && (
             <button
               type="button"
               className="products-search__clear"
@@ -160,56 +131,59 @@ export default function Products() {
           <button
             type="submit"
             className="products-search__button"
-            disabled={!searchInput.trim()}
+            disabled={!query.trim()}
           >
             Axtar
-            <Search size={17} />
+            <ArrowUpRight size={17} />
           </button>
         </form>
 
-        {/* SEARCH STATUS */}
         {query && (
           <div className="products-search-status">
             <div>
-              <span>Axtarış:</span>
-              <strong>{query}</strong>
+              <span>Axtarış nəticələri:</span>
+              <strong>“{query}”</strong>
             </div>
 
-            <button
-              type="button"
-              onClick={clearSearch}
-            >
-              Axtarışı təmizlə
+            <button type="button" onClick={clearSearch}>
+              Təmizlə
               <X size={14} />
             </button>
           </div>
         )}
 
-        {/* RESULTS */}
         {filteredCategories.length > 0 ? (
           <>
-            {query && (
-              <div className="products-results-heading">
-                <h2>Uyğun kateqoriyalar</h2>
+            <div className="products-results-heading">
+              <div>
+                
 
-                <span>
-                  {filteredCategories.length} kateqoriya
-                </span>
+                <h2>
+                  {query ? 'Uyğun kateqoriyalar' : 'Kateqoriyalar üzrə kəşf edin'}
+                </h2>
               </div>
-            )}
+
+              <span className="products-results-heading__count">
+                {filteredCategories.length} kateqoriya
+              </span>
+            </div>
 
             <CategoryBentoGrid categories={filteredCategories} />
           </>
         ) : (
           <section className="products-no-results">
             <div className="products-no-results__icon">
-              <PackageSearch size={30} />
+              <PackageSearch size={29} />
             </div>
+
+            <span className="products-page__section-label">
+              AXTARIŞ NƏTİCƏSİ
+            </span>
 
             <h2>Uyğun kateqoriya tapılmadı</h2>
 
             <p>
-              “{query}” üzrə kataloqda uyğun kateqoriya tapmadıq.
+              “{query}” üzrə uyğun kateqoriya tapa bilmədik.
               Bu, ehtiyat hissəsinin mövcud olmadığı demək deyil.
               Kod və ya model üzrə texniki komandamızdan qiymət
               təklifi istəyə bilərsiniz.
@@ -220,7 +194,7 @@ export default function Products() {
               className="products-no-results__button"
               onClick={openQuote}
             >
-              Bu kod üzrə qiymət təklifi istəyin
+              Qiymət təklifi istəyin
               <ArrowUpRight size={18} />
             </button>
 
@@ -233,10 +207,8 @@ export default function Products() {
             </button>
           </section>
         )}
-
       </div>
 
-      {/* RFQ MODAL */}
       <QuoteRequestModal
         isOpen={shouldOpenRfq}
         onClose={closeQuote}

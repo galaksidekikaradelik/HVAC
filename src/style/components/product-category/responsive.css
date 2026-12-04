@@ -1,0 +1,257 @@
+@media (min-width: 1600px) {
+  .pc-layout {
+    padding-left: 4%;
+    padding-right: 4%;
+    grid-template-columns: 275px minmax(0, 1fr);
+  }
+
+  .pc-products {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1400px) {
+  .pc-header-main {
+    gap: 13px;
+  }
+
+  .pc-logo {
+    flex-basis: 140px;
+  }
+
+  .pc-logo img {
+    width: 135px;
+  }
+
+  .pc-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .pc-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pc-category-hero {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 1100px) {
+  .pc-header-action span {
+    display: none;
+  }
+
+  .pc-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .pc-benefits {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pc-benefits div {
+    border-right: 0;
+  }
+
+  .pc-subcategories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pc-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-toolbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+@media (max-width: 800px) {
+  .pc-header-main {
+    flex-wrap: wrap;
+    padding: 12px 4%;
+  }
+
+  .pc-logo {
+    flex: 1;
+  }
+
+  .pc-search {
+    order: 5;
+    flex-basis: 100%;
+  }
+
+  .pc-nav {
+    padding: 0 4%;
+    gap: 18px;
+  }
+
+  .pc-breadcrumb {
+    padding: 15px 4%;
+  }
+
+  .pc-layout {
+    grid-template-columns: 1fr;
+    padding: 0 4% 35px;
+  }
+
+  .pc-sidebar {
+    position: static;
+    order: 2;
+    max-height: none;
+  }
+
+  .pc-main {
+    order: 1;
+  }
+
+  .pc-category-hero {
+    grid-template-columns: 100px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .pc-hero-image img {
+    height: 90px;
+  }
+
+  .pc-hero-content h1 {
+    font-size: 24px;
+  }
+
+  .pc-subcategories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pc-products.list-view .pc-product-card {
+    grid-template-columns: 20px 100px minmax(0, 1fr);
+  }
+
+  .pc-products.list-view .pc-product-status,
+  .pc-products.list-view .pc-product-info,
+  .pc-products.list-view .pc-product-buttons {
+    grid-column: 3;
+  }
+
+  .pc-products.list-view .pc-product-status {
+    grid-row: 1;
+  }
+
+  .pc-products.list-view .pc-product-info {
+    grid-row: 2;
+    padding-top: 0;
+  }
+
+  .pc-products.list-view .pc-product-buttons {
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 520px) {
+  .pc-header-main {
+    gap: 10px;
+  }
+
+  .pc-logo img {
+    width: 125px;
+  }
+
+  .pc-language {
+    font-size: 11px;
+  }
+
+  .pc-header-action svg {
+    width: 19px;
+  }
+
+  .pc-category-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-hero-image {
+    max-height: 110px;
+  }
+
+  .pc-hero-image img {
+    width: 85px;
+    height: 100px;
+  }
+
+  .pc-hero-content {
+    text-align: center;
+  }
+
+  .pc-hero-content h1 {
+    font-size: 23px;
+  }
+
+  .pc-benefits {
+    padding: 14px 0;
+  }
+
+  .pc-subcategories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pc-subcategories button {
+    min-height: 125px;
+  }
+
+  .pc-subcategories img {
+    height: 65px;
+  }
+
+  .pc-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pc-product-card {
+    padding: 9px;
+  }
+
+  .pc-product-image {
+    height: 115px;
+  }
+
+  .pc-product-info h3 {
+    font-size: 12px;
+  }
+
+  .pc-product-buttons button {
+    font-size: 10px;
+  }
+
+  .pc-toolbar-actions {
+    width: 100%;
+  }
+
+  .pc-toolbar-actions select {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .pc-products.list-view .pc-product-card {
+    grid-template-columns: 18px 75px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .pc-products.list-view .pc-product-image {
+    height: 95px;
+  }
+}
+
+
+@media (max-width: 360px) {
+  .pc-products {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-products.list-view .pc-product-card {
+    grid-template-columns: 18px 65px minmax(0, 1fr);
+  }
+}
