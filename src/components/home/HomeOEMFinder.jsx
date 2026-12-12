@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Search, Settings2, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Search, ShieldCheck } from 'lucide-react'
 import '../../style/pages/home-oem-finder.css'
 
 const BRANDS = [

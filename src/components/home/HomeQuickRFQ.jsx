@@ -7,7 +7,6 @@ import {
   Plus,
   Trash2,
   Upload,
-  ClipboardList,
   CheckCircle2,
 } from 'lucide-react'
 import '../../style/pages/home-quick-rfq.css'

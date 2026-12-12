@@ -1,0 +1,67 @@
+.pd-specifications {
+  margin-top: 110px;
+}
+
+.pd-section-heading {
+  margin-bottom: 35px;
+}
+
+.pd-section-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pd-section-heading h2,
+.pd-related-heading h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.8px;
+}
+
+.pd-section-heading p,
+.pd-related-heading p {
+  margin: 12px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.pd-specifications-table {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.pd-specification-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pd-specification-row:last-child {
+  border-bottom: none;
+}
+
+.pd-specification-row:nth-child(even) {
+  background: var(--color-surface-2);
+}
+
+.pd-specification-key {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.pd-specification-value {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -6,13 +5,11 @@ import {
   CircuitBoard,
   Fan,
   Package,
-  Search,
   Thermometer,
 } from 'lucide-react'
 import '../../style/pages/home-featured-products.css'
 
-// Müvəqqəti vizual demo məlumatları.
-// Backend inteqrasiyasından sonra API-dən gələn məhsullarla əvəz ediləcək.
+
 const FEATURED_PRODUCTS = [
   {
     id: 'demo-compressor',

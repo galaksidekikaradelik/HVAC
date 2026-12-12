@@ -16,7 +16,6 @@ import {
   ArrowUpRight,
   X,
   Tag,
-  Settings2,
 } from 'lucide-react'
 
 const normalizeSearch = (value = '') =>

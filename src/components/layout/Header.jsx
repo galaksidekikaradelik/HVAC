@@ -26,7 +26,6 @@ const MAIN_LINKS = [
   { label: 'Texniki mərkəz', path: '/technical-center' },
   { label: 'Korporativ müştərilər', path: '/contact' },
   { label: 'TVS', path: '/faq' },
-
 ]
 
 export default function Header() {
@@ -53,7 +52,6 @@ export default function Header() {
     setCategoriesOpen(false)
     setFinderOpen(false)
   }
-
 
   const openQuote = () => {
     closeMenus()
@@ -86,34 +84,37 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site-header ${heroPassed ? 'is-compact' : ''}`}>
-        <div className="site-header__top">
-          <div className="container site-header__top-inner">
-            <span className="site-header__top-caption">
-              B2B HVAC Ehtiyat Hissələri
+      {/* UTILITY BAR - sticky deyil */}
+      <div className="site-header__top">
+        <div className="container site-header__top-inner">
+          <span className="site-header__top-caption">
+            Aeroclima ilə peşəkar HVAC ehtiyat hissələri təchizatı
+          </span>
+
+          <div className="site-header__top-links">
+            <span className="site-header__top-item site-header__tracking">
+              <Truck size={14} />
+              Sorğunu izlə
             </span>
 
-            <div className="site-header__top-links">
-              <span className="site-header__top-item site-header__tracking">
-                <Truck size={14} />
-                Sifarişin izlənməsi
-              </span>
+            <span className="site-header__top-divider" />
 
-              <span className="site-header__top-divider" />
+            <span className="site-header__top-item">
+              <span className="is-current">AZ</span> / EN / RU
+            </span>
 
-              <span className="site-header__top-item">
-                <span className="is-current">AZ</span> / EN / RU
-              </span>
+            <span className="site-header__top-divider" />
 
-              <span className="site-header__top-divider" />
-
-              <span className="site-header__top-item">
-                <span className="is-current">AZN</span> / USD / EUR
-              </span>
-            </div>
+            <span className="site-header__top-item">
+              <span className="is-current">AZN</span> / USD / EUR
+            </span>
           </div>
         </div>
+      </div>
 
+      {/* STICKY HEADER */}
+      <header className={`site-header ${heroPassed ? 'is-compact' : ''}`}>
+        {/* MAIN BAR */}
         <div className="site-header__main">
           <div
             className={`container site-header__main-inner ${
@@ -216,6 +217,7 @@ export default function Header() {
           </div>
         </div>
 
+        {/* SELECTED FILE STATUS */}
         {selectedFile && heroPassed && (
           <div className="site-header__file-status">
             <Camera size={14} />
@@ -230,6 +232,7 @@ export default function Header() {
           </div>
         )}
 
+        {/* NAVIGATION */}
         <div className="site-header__navigation">
           <div className="container site-header__navigation-inner">
             <nav
@@ -237,6 +240,7 @@ export default function Header() {
               className={`site-header__nav ${menuOpen ? 'is-open' : ''}`}
               aria-label="Əsas naviqasiya"
             >
+              {/* CATEGORIES */}
               <div className="site-header__dropdown">
                 <button
                   type="button"
@@ -315,6 +319,7 @@ export default function Header() {
                 )}
               </div>
 
+              {/* FINDER */}
               <div className="site-header__dropdown">
                 <button
                   type="button"
@@ -352,6 +357,7 @@ export default function Header() {
                 )}
               </div>
 
+              {/* MAIN LINKS */}
               {MAIN_LINKS.map((item) => {
                 const active =
                   location.pathname === item.path ||

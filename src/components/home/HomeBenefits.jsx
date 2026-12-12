@@ -9,23 +9,23 @@ import '../../style/pages/home-benefits.css'
 const BENEFITS = [
   {
     icon: Search,
-    title: 'OEM üzrə axtarış',
-    description: 'Məhsul kodu ilə tapın',
+    title: 'Uyğun hissəni tap',
+    description: 'Cihazın brendi və modelinə görə uyğun ehtiyat hissələrini axtarın.',
   },
   {
     icon: FileText,
-    title: 'Texniki məlumat',
-    description: 'Uyğun sənədlərə baxın',
+    title: 'OEM koduna görə analoq axtarışı',
+    description: 'Orijinal hissənin OEM kodunu daxil edin və digər brendlərin əvəzedici hissə kodlarını tapın.',
   },
   {
     icon: ClipboardList,
-    title: 'Sürətli RFQ',
-    description: 'Çoxlu məhsula sorğu',
+    title: 'Hissələrin müqayisəsi',
+    description: 'Ehtiyat hissələrinin texniki göstəricilərini yan-yana müqayisə edin.',
   },
   {
     icon: Headset,
-    title: 'Peşəkar dəstək',
-    description: 'Məhsul seçiminə yardım',
+    title: 'Toplu qiymət sorğusu',
+    description: 'Hissə siyahısını yükləyin və ya hissələri əl ilə əlavə edib hamısı üçün bir qiymət təklifi istəyin.',
   },
 ]
 
