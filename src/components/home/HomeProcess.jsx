@@ -5,7 +5,6 @@ import { ArrowRight } from 'lucide-react'
 import processImage1 from '../../assets/images/process/doc.png'
 import processImage2 from '../../assets/images/process/settings.png'
 import processImage3 from '../../assets/images/process/price.png'
-import processImage4 from '../../assets/images/process/box.png'
 
 import '../../style/pages/home-process.css'
 
@@ -13,30 +12,23 @@ const PROCESS_STEPS = [
   {
     number: '01',
     image: processImage1,
-    title: 'Məlumatı göndərin',
+    title: 'Hissələri siyahıya əlavə edin',
     description:
-      'OEM kodunu, cihaz modelini, şəkil və tələb olunan məlumatları paylaşın.',
+      'Kataloqdan hissələri seçin və lazım olan miqdarı qeyd edin.',
   },
   {
     number: '02',
     image: processImage2,
-    title: 'Texniki yoxlama',
+    title: 'Sorğunu göndərin',
     description:
-      'Məhsul kodu, texniki uyğunluq və mümkün alternativlər araşdırılır.',
+      'RFQ siyahısını yoxlayın və əlaqə məlumatlarınızı daxil edin.',
   },
   {
     number: '03',
     image: processImage3,
-    title: 'Təklifi alın',
+    title: 'Qiymət təklifinizi alın',
     description:
-      'Məhsul üzrə qiymət və mövcud təchizat məlumatı təqdim edilir.',
-  },
-  {
-    number: '04',
-    image: processImage4,
-    title: 'Təchizat mərhələsi',
-    description:
-      'Razılaşdırılmış sifarişin hazırlanması və çatdırılması koordinasiya olunur.',
+      'SpareHVAC qiyməti, mövcudluğu və çatdırılma müddətini yoxlayaraq sizə təklif göndərir.',
   },
 ]
 
@@ -48,18 +40,18 @@ export default function HomeProcess() {
           <span className="home-process__accent-line" aria-hidden="true" />
 
           <h2 id="home-process-title">
-            Sorğudan
+            Qiymət sorğusu
             <br />
-            təchizata qədər
+            necə işləyir?
           </h2>
 
           <p className="home-process__intro">
-            Ehtiyacınız olan HVAC ehtiyat hissəsinin müəyyənləşdirilməsi,
-            texniki araşdırılması və təklif prosesini daha rahat edin.
+            Kataloqdan ehtiyat hissələrini seçin, sorğunuzu göndərin
+            və uyğun qiymət təklifini rahatlıqla əldə edin.
           </p>
 
-          <Link to="/contact" className="home-process__cta">
-            Sorğu göndərin
+          <Link to="/products" className="home-process__cta">
+            Kataloqa bax
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -77,8 +69,7 @@ export default function HomeProcess() {
             />
 
             <circle cx="0" cy="142" r="7" />
-            <circle cx="330" cy="125" r="7" />
-            <circle cx="670" cy="115" r="7" />
+            <circle cx="500" cy="125" r="7" />
             <circle cx="1000" cy="110" r="7" />
           </svg>
 

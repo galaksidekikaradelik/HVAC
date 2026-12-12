@@ -1,6 +1,12 @@
 
 import { useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import {
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
+
 import {
   Menu,
   X,
@@ -10,10 +16,9 @@ import {
   ShoppingCart,
   ArrowUpRight,
   ChevronDown,
-  PackageSearch,
-  Wrench,
-  Truck,
+
   Camera,
+  Truck,
 } from 'lucide-react'
 
 import logo from '../../assets/images/logo.webp'
@@ -21,17 +26,21 @@ import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 import QuoteRequestModal from '../modals/QuoteRequestModal'
 import { useSearchContext } from '../../context/useSearchContext'
 
-const MAIN_LINKS = [
+const NAV_LINKS = [
   { label: 'Brendlər', path: '/brands' },
-  { label: 'Texniki mərkəz', path: '/technical-center' },
-  { label: 'Korporativ müştərilər', path: '/contact' },
-  { label: 'TVS', path: '/faq' },
+  { label: 'Uyğunluq', path: '/compatibility' },
+  {
+    label: 'Qiymət sorğusu necə işləyir?',
+    path: '/how-rfq-works',
+  },
+  { label: 'Tez-tez verilən suallar', path: '/faq' },
+  { label: 'Əlaqə', path: '/contact' },
 ]
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
-  const [finderOpen, setFinderOpen] = useState(false)
+  const [ setFinderOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
 
   const fileInputRef = useRef(null)
@@ -84,43 +93,43 @@ export default function Header() {
 
   return (
     <>
-      {/* UTILITY BAR - sticky deyil */}
+      {/* UTILITY BAR */}
       <div className="site-header__top">
         <div className="container site-header__top-inner">
           <span className="site-header__top-caption">
-            Aeroclima ilə peşəkar HVAC ehtiyat hissələri təchizatı
+            HVAC ehtiyat hissələri üzrə etibarlı təchizat tərəfdaşınız
           </span>
 
           <div className="site-header__top-links">
-            <span className="site-header__top-item site-header__tracking">
-              <Truck size={14} />
+            <span className="site-header__top-item">
+              <Truck size={15} />
               Sorğunu izlə
             </span>
 
             <span className="site-header__top-divider" />
 
             <span className="site-header__top-item">
-              <span className="is-current">AZ</span> / EN / RU
+              <span className="is-current">AZ</span>
             </span>
 
             <span className="site-header__top-divider" />
 
             <span className="site-header__top-item">
-              <span className="is-current">AZN</span> / USD / EUR
+              <span className="is-current">AZN</span>
             </span>
           </div>
         </div>
       </div>
 
       {/* STICKY HEADER */}
-      <header className={`site-header ${heroPassed ? 'is-compact' : ''}`}>
-        {/* MAIN BAR */}
+      <header
+        className={`site-header ${
+          heroPassed ? 'is-compact' : ''
+        }`}
+      >
+        {/* MAIN HEADER */}
         <div className="site-header__main">
-          <div
-            className={`container site-header__main-inner ${
-              heroPassed ? 'has-compact-search' : ''
-            }`}
-          >
+          <div className="container site-header__main-inner">
             <Link
               to="/"
               className="site-header__logo"
@@ -130,40 +139,40 @@ export default function Header() {
               <img src={logo} alt="SpareHVAC" />
             </Link>
 
-            {heroPassed && (
-              <form
-                className="site-header__search site-header__search--compact"
-                role="search"
-                onSubmit={handleSearch}
+            <form
+              className={`site-header__search ${
+                heroPassed ? 'site-header__search--compact' : ''
+              }`}
+              role="search"
+              onSubmit={handleSearch}
+            >
+              <Search size={19} />
+
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="OEM kodu, model və ya məhsul axtarın..."
+                aria-label="Məhsul axtarışı"
+              />
+
+              <button
+                type="button"
+                className="site-header__search-camera"
+                onClick={() => fileInputRef.current?.click()}
+                aria-label="Şəkil seç"
               >
-                <Search size={19} />
+                <Camera size={17} />
+              </button>
 
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="OEM kodu, model və ya məhsul..."
-                  aria-label="Məhsul axtarışı"
-                />
-
-                <button
-                  type="button"
-                  className="site-header__search-camera"
-                  onClick={() => fileInputRef.current?.click()}
-                  aria-label="Foto seç"
-                >
-                  <Camera size={17} />
-                </button>
-
-                <button
-                  type="submit"
-                  aria-label="Axtar"
-                  disabled={!search.trim()}
-                >
-                  <ArrowUpRight size={18} />
-                </button>
-              </form>
-            )}
+              <button
+                type="submit"
+                aria-label="Axtar"
+                disabled={!search.trim()}
+              >
+                <ArrowUpRight size={18} />
+              </button>
+            </form>
 
             <input
               ref={fileInputRef}
@@ -180,7 +189,7 @@ export default function Header() {
                 disabled
                 title="Hesab bölməsi hazırlanır"
               >
-                <UserRound size={22} />
+                <UserRound size={21} />
                 <span>Hesabım</span>
               </button>
 
@@ -189,7 +198,7 @@ export default function Header() {
                 className="site-header__quick-action"
                 onClick={openQuote}
               >
-                <ClipboardList size={22} />
+                <ClipboardList size={21} />
                 <span>RFQ</span>
               </button>
 
@@ -199,7 +208,7 @@ export default function Header() {
                 disabled
                 title="Səbət hazırlanır"
               >
-                <ShoppingCart size={23} />
+                <ShoppingCart size={21} />
                 <span>Səbət</span>
               </button>
             </div>
@@ -217,11 +226,12 @@ export default function Header() {
           </div>
         </div>
 
-        {/* SELECTED FILE STATUS */}
-        {selectedFile && heroPassed && (
+        {/* SELECTED IMAGE */}
+        {selectedFile && (
           <div className="site-header__file-status">
             <Camera size={14} />
             <span>{selectedFile.name} seçildi</span>
+
             <button
               type="button"
               onClick={() => setSelectedFile(null)}
@@ -237,14 +247,16 @@ export default function Header() {
           <div className="container site-header__navigation-inner">
             <nav
               id="main-navigation"
-              className={`site-header__nav ${menuOpen ? 'is-open' : ''}`}
+              className={`site-header__nav ${
+                menuOpen ? 'is-open' : ''
+              }`}
               aria-label="Əsas naviqasiya"
             >
               {/* CATEGORIES */}
-              <div className="site-header__dropdown">
+              <div className="site-header__dropdown site-header__categories">
                 <button
                   type="button"
-                  className={`site-header__nav-link ${
+                  className={`site-header__categories-button ${
                     productsActive ? 'is-active' : ''
                   }`}
                   onClick={() => {
@@ -254,10 +266,12 @@ export default function Header() {
                   aria-expanded={categoriesOpen}
                   aria-controls="header-categories-menu"
                 >
-                  <Menu size={17} />
-                  Kateqoriyalar
+                  <Menu size={19} />
+
+                  <span>Bütün kateqoriyalar</span>
+
                   <ChevronDown
-                    size={15}
+                    size={17}
                     className={categoriesOpen ? 'is-rotated' : ''}
                   />
                 </button>
@@ -319,46 +333,8 @@ export default function Header() {
                 )}
               </div>
 
-              {/* FINDER */}
-              <div className="site-header__dropdown">
-                <button
-                  type="button"
-                  className="site-header__nav-link"
-                  onClick={() => {
-                    setFinderOpen((prev) => !prev)
-                    setCategoriesOpen(false)
-                  }}
-                  aria-expanded={finderOpen}
-                >
-                  Ehtiyat hissəsini tap
-                  <ChevronDown
-                    size={15}
-                    className={finderOpen ? 'is-rotated' : ''}
-                  />
-                </button>
-
-                {finderOpen && (
-                  <div className="site-header__dropdown-panel site-header__dropdown-panel--finder">
-                    <Link to="/products" onClick={closeMenus}>
-                      <PackageSearch size={17} />
-                      OEM kodu ilə axtarış
-                    </Link>
-
-                    <Link to="/products" onClick={closeMenus}>
-                      <Wrench size={17} />
-                      Məhsul kataloqu
-                    </Link>
-
-                    <Link to="/technical-center" onClick={closeMenus}>
-                      <ClipboardList size={17} />
-                      Texniki sənədlər
-                    </Link>
-                  </div>
-                )}
-              </div>
-
               {/* MAIN LINKS */}
-              {MAIN_LINKS.map((item) => {
+              {NAV_LINKS.map((item) => {
                 const active =
                   location.pathname === item.path ||
                   location.pathname.startsWith(`${item.path}/`)
@@ -377,6 +353,7 @@ export default function Header() {
                 )
               })}
 
+              {/* MOBILE RFQ */}
               <button
                 type="button"
                 className="site-header__mobile-rfq"
@@ -386,15 +363,6 @@ export default function Header() {
                 <ArrowUpRight size={18} />
               </button>
             </nav>
-
-            <button
-              type="button"
-              className="site-header__cta"
-              onClick={openQuote}
-            >
-              Qiymət təklifi al
-              <ArrowUpRight size={18} />
-            </button>
           </div>
         </div>
       </header>

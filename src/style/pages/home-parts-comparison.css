@@ -1,0 +1,248 @@
+.home-comparison {
+  padding: 20px 0 75px;
+  background: #fff;
+}
+
+.home-comparison__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-height: 300px;
+  padding: 32px 36px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(104, 193, 115, 0.09),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #ffffff 0%, #f8faf8 100%);
+
+  border: 1px solid #e0e8e1;
+  border-radius: 20px;
+
+  text-decoration: none;
+  color: inherit;
+
+  box-shadow: 0 8px 30px rgba(25, 54, 37, 0.035);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.home-comparison__card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+
+  background: linear-gradient(
+    180deg,
+    #7acb80,
+    #216440
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.home-comparison__card:hover {
+  transform: translateY(-5px);
+  border-color: #b9d5bd;
+
+  box-shadow:
+    0 18px 45px rgba(24, 61, 43, 0.09),
+    0 3px 10px rgba(24, 61, 43, 0.025);
+}
+
+.home-comparison__card:hover::before {
+  opacity: 1;
+}
+
+/* TOP */
+
+.home-comparison__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-comparison__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 17px;
+  background: #e8f4eb;
+  color: #216744;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.home-comparison__card:hover .home-comparison__icon {
+  background: #d8eddd;
+  transform: rotate(-4deg);
+}
+
+.home-comparison__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  color: #7d8980;
+  background: #f2f5f2;
+  border-radius: 50%;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.home-comparison__card:hover .home-comparison__arrow {
+  background: #216440;
+  color: #fff;
+  transform: translate(3px, -3px);
+}
+
+/* CONTENT */
+
+.home-comparison__content {
+  margin-top: 27px;
+}
+
+.home-comparison__eyebrow {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #7b927f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.home-comparison__content h3 {
+  margin: 0;
+
+  color: #1c3024;
+  font-size: clamp(23px, 2.5vw, 29px);
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.home-comparison__content h3 span {
+  color: #59865e;
+}
+
+.home-comparison__content p {
+  max-width: 650px;
+  margin: 14px 0 0;
+
+  color: #738078;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* BOTTOM */
+
+.home-comparison__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 27px;
+}
+
+.home-comparison__bottom > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #216440;
+  font-size: 14px;
+  font-weight: 650;
+
+  transition: gap 0.25s ease;
+}
+
+.home-comparison__card:hover
+.home-comparison__bottom > span {
+  gap: 15px;
+}
+
+.home-comparison__mini {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.home-comparison__mini span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8cdbb;
+}
+
+.home-comparison__mini span:first-child {
+  background: #579464;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .home-comparison {
+    padding: 15px 0 55px;
+  }
+
+  .home-comparison__card {
+    min-height: auto;
+    padding: 26px 24px;
+    border-radius: 17px;
+  }
+
+  .home-comparison__content {
+    margin-top: 23px;
+  }
+
+  .home-comparison__content h3 {
+    font-size: 24px;
+  }
+
+  .home-comparison__content p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-comparison__card {
+    padding: 22px 19px;
+  }
+
+  .home-comparison__icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .home-comparison__bottom {
+    margin-top: 22px;
+  }
+
+  .home-comparison__bottom > span {
+    font-size: 13px;
+  }
+}

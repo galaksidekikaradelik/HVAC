@@ -1,7 +1,13 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Search, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  CheckCircle2,
+} from 'lucide-react'
 import '../../style/pages/home-oem-finder.css'
 
 const BRANDS = [
@@ -32,20 +38,19 @@ const EQUIPMENT_TYPES = [
 export default function HomeOEMFinder() {
   const navigate = useNavigate()
 
+  const [searchType, setSearchType] = useState('model')
   const [brand, setBrand] = useState('')
   const [equipment, setEquipment] = useState('')
   const [model, setModel] = useState('')
-  const [serial, setSerial] = useState('')
+  const [partNumber, setPartNumber] = useState('')
 
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    const searchInfo = [
-      brand,
-      equipment,
-      model,
-      serial,
-    ].filter(Boolean).join(' ')
+    const searchInfo =
+      searchType === 'model'
+        ? [brand, equipment, model].filter(Boolean).join(' ')
+        : partNumber.trim()
 
     if (!searchInfo) return
 
@@ -53,99 +58,150 @@ export default function HomeOEMFinder() {
   }
 
   return (
-    <section className="home-oem section">
+    <section className="home-oem">
       <div className="container">
         <div className="home-oem__wrapper">
-
           <div className="home-oem__content">
+            
+
             <h2>
               Lazım olan ehtiyat hissəsini
               <span> daha asan tapın.</span>
             </h2>
 
             <p className="home-oem__description">
-              Avadanlığınızın istehsalçısını və modelini qeyd edin.
-              Ehtiyacınız olan OEM hissəsinin müəyyənləşdirilməsində
-              sizə kömək edək.
+              Avadanlığınızın modelini və ya OEM kodunu daxil edin.
+              Doğru ehtiyat hissəsini müəyyənləşdirməkdə sizə
+              dəstək olaq.
             </p>
 
             <div className="home-oem__features">
               <div>
-                <ShieldCheck size={18} />
+                <CheckCircle2 size={18} />
                 <span>Model üzrə axtarış</span>
               </div>
+
               <div>
-                <ShieldCheck size={18} />
+                <CheckCircle2 size={18} />
                 <span>OEM kodunun yoxlanılması</span>
               </div>
+
+              <div>
+                <CheckCircle2 size={18} />
+                <span>Texniki dəstək</span>
+              </div>
+            </div>
+
+            <div className="home-oem__trust">
+              <ShieldCheck size={20} />
+              <span>
+                Dəqiq identifikasiya üçün texniki dəstək
+              </span>
             </div>
           </div>
 
           <form className="home-oem__form" onSubmit={handleSubmit}>
             <div className="home-oem__form-heading">
               <div>
-                <h3>Axtarışa başlayın</h3>
+                
+                <h3>Avadanlığınızı müəyyən edin</h3>
+                <p>Uyğun ehtiyat hissəsini tapmağa başlayın.</p>
               </div>
-              <Search size={22} />
+
+              <div className="home-oem__heading-icon">
+                <Search size={22} />
+              </div>
             </div>
 
-            <label>
-              İstehsalçı
-              <select
-                value={brand}
-                onChange={(e) => setBrand(e.target.value)}
+            <div className="home-oem__tabs">
+              <button
+                type="button"
+                className={searchType === 'model' ? 'is-active' : ''}
+                onClick={() => setSearchType('model')}
               >
-                <option value="">Brend seçin</option>
-                {BRANDS.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-            </label>
+                <span className="home-oem__radio" />
+                Model üzrə axtarış
+              </button>
 
-            <label>
-              Avadanlıq növü
-              <select
-                value={equipment}
-                onChange={(e) => setEquipment(e.target.value)}
+              <button
+                type="button"
+                className={searchType === 'part' ? 'is-active' : ''}
+                onClick={() => setSearchType('part')}
               >
-                <option value="">Avadanlıq növünü seçin</option>
-                {EQUIPMENT_TYPES.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-            </label>
+                <span className="home-oem__radio" />
+                OEM kodu ilə axtarış
+              </button>
+            </div>
 
-            <label>
-              Model kodu
-              <input
-                type="text"
-                placeholder="Məs: model kodunu daxil edin"
-                value={model}
-                onChange={(e) => setModel(e.target.value)}
-              />
-            </label>
+            {searchType === 'model' ? (
+              <>
+                <label className="home-oem__field">
+                  <span>Avadanlıq istehsalçısı</span>
+                  <select
+                    value={brand}
+                    onChange={(e) => setBrand(e.target.value)}
+                    required
+                  >
+                    <option value="">İstehsalçı seçin</option>
+                    {BRANDS.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-            <label>
-              Serial nömrəsi
-              <span className="home-oem__optional">İstəyə bağlı</span>
-              <input
-                type="text"
-                placeholder="Serial nömrəsini daxil edin"
-                value={serial}
-                onChange={(e) => setSerial(e.target.value)}
-              />
-            </label>
+                <label className="home-oem__field">
+                  <span>Avadanlıq növü</span>
+                  <select
+                    value={equipment}
+                    onChange={(e) => setEquipment(e.target.value)}
+                    required
+                  >
+                    <option value="">Avadanlıq növünü seçin</option>
+                    {EQUIPMENT_TYPES.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-            <button type="submit" disabled={!brand && !equipment && !model && !serial}>
-              Məlumatları göndər
-              <ArrowRight size={17} />
+                <label className="home-oem__field">
+                  <span>Model kodu</span>
+                  <input
+                    type="text"
+                    placeholder="Model nömrəsini daxil edin"
+                    value={model}
+                    onChange={(e) => setModel(e.target.value)}
+                    required
+                  />
+                </label>
+              </>
+            ) : (
+              <label className="home-oem__field home-oem__part-field">
+                <span>OEM ehtiyat hissəsi kodu</span>
+                <input
+                  type="text"
+                  placeholder="OEM kodunu daxil edin"
+                  value={partNumber}
+                  onChange={(e) => setPartNumber(e.target.value)}
+                  required
+                />
+              </label>
+            )}
+
+            <button className="home-oem__submit" type="submit">
+              <span>
+                {searchType === 'model'
+                  ? 'Avadanlıq hissələrini tap'
+                  : 'OEM kodunu yoxla'}
+              </span>
+              <ArrowRight size={19} />
             </button>
 
-            <p className="home-oem__note">
-              Daxil etdiyiniz məlumatlar əsasında texniki dəstək üçün sorğu yaradılır.
-            </p>
+            
           </form>
-
         </div>
       </div>
     </section>
