@@ -9,7 +9,7 @@ import '../../style/pages/home-parts-comparison.css'
 
 export default function HomePartsComparison() {
   return (
-    <section className="home-comparison">
+    <section className="home-comparison"  id="part-comparison">
       <div className="container">
         <Link
           to="/parts-comparison"

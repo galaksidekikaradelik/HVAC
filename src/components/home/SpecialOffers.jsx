@@ -64,9 +64,7 @@ export default function SpecialOffers({
       <div className="container">
         <div className="special-offers__heading">
           <div className="special-offers__heading-content">
-            <span className="special-offers__eyebrow">
-              MÜDDƏTLİ TƏKLİFLƏR
-            </span>
+         
 
             <h2>Xüsusi Təkliflər və Stokda Olan Məhsullar</h2>
 

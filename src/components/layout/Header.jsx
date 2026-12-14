@@ -16,9 +16,19 @@ import {
   ShoppingCart,
   ArrowUpRight,
   ChevronDown,
-
   Camera,
   Truck,
+  Fan,
+  Snowflake,
+  Thermometer,
+  Settings,
+  Cog,
+  CircuitBoard,
+  Wrench,
+  Wind,
+  Flame,
+  Droplets,
+  Package,
 } from 'lucide-react'
 
 import logo from '../../assets/images/logo.webp'
@@ -35,6 +45,20 @@ const NAV_LINKS = [
   },
   { label: 'Tez-tez verilən suallar', path: '/faq' },
   { label: 'Əlaqə', path: '/contact' },
+]
+
+const CATEGORY_ICONS = [
+  Fan,
+  Snowflake,
+  Thermometer,
+  Settings,
+  Cog,
+  CircuitBoard,
+  Wrench,
+  Wind,
+  Flame,
+  Droplets,
+  Package,
 ]
 
 export default function Header() {
@@ -283,18 +307,10 @@ export default function Header() {
                   >
                     <div className="site-header__category-menu-heading">
                       <div>
-                        <span>SPAREHVAC KATALOQ</span>
                         <h3>Məhsul kateqoriyaları</h3>
                       </div>
 
-                      <Link
-                        to="/products"
-                        onClick={closeMenus}
-                        className="site-header__all-categories"
-                      >
-                        Hamısına bax
-                        <ArrowUpRight size={15} />
-                      </Link>
+                      
                     </div>
 
                     <div className="site-header__category-grid">
@@ -305,8 +321,17 @@ export default function Header() {
                           className="site-header__category-item"
                           onClick={closeMenus}
                         >
-                          <span className="site-header__category-number">
-                            {String(category.id).padStart(2, '0')}
+                          <span className="site-header__category-icon">
+                            {(() => {
+                              const Icon =
+                                CATEGORY_ICONS[
+                                  PRODUCT_CATEGORIES.findIndex(
+                                    (item) => item.id === category.id
+                                  )
+                                ] || Package
+
+                              return <Icon size={19} strokeWidth={1.7} />
+                            })()}
                           </span>
 
                           <span className="site-header__category-name">

@@ -19,9 +19,7 @@ body {
   margin-inline: auto;
 }
 
-.section {
-  padding-block: var(--space-4xl);
-}
+
 
 .section--light {
   background: var(--color-background);

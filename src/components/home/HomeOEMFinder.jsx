@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Search,
   ShieldCheck,
-  Sparkles,
   CheckCircle2,
 } from 'lucide-react'
 import '../../style/pages/home-oem-finder.css'
@@ -58,7 +57,7 @@ export default function HomeOEMFinder() {
   }
 
   return (
-    <section className="home-oem">
+    <section className="home-oem"  id="oem-finder">
       <div className="container">
         <div className="home-oem__wrapper">
           <div className="home-oem__content">
