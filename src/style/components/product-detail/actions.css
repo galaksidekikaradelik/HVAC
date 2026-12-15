@@ -1,67 +1,138 @@
-.pd-actions {
+.pd-product-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 35px;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 24px;
 }
 
-.pd-primary-button,
-.pd-secondary-button {
+.pd-product-links a,
+.pd-product-links button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 11px;
-  min-height: 54px;
-  padding: 0 23px;
-  border-radius: var(--radius-md);
-  font-size: 14px;
+  gap: 10px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pd-green-dark);
+  font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
-  transition:
-    background var(--transition-normal),
-    color var(--transition-normal),
-    transform var(--transition-normal),
-    box-shadow var(--transition-normal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
-.pd-primary-button {
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-  box-shadow: var(--shadow-md);
+.pd-product-links a:hover,
+.pd-product-links button:hover {
+  color: #00875a;
 }
 
-.pd-primary-button:hover {
-  transform: translateY(-3px);
-  background: var(--color-primary-hover);
-  box-shadow: var(--shadow-lg);
+.pd-quote-panel {
+  position: sticky;
+  top: 110px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--pd-green);
+  border-radius: 12px;
 }
 
-.pd-secondary-button {
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-primary);
+.pd-quote-panel h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 0 0 24px;
+  letter-spacing: -0.5px;
 }
 
-.pd-secondary-button:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-primary);
+.pd-quote-panel > label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
 
-.pd-assurance {
+.pd-quantity-control {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  height: 48px;
+  border: 1px solid #cbd5cf;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.pd-quantity-control button {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #f8faf8;
+  color: var(--pd-green);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pd-quantity-control button:hover {
+  background: var(--pd-green-light);
+}
+
+.pd-quantity-control span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-left: 1px solid var(--pd-border);
+  border-right: 1px solid var(--pd-border);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pd-rfq-button {
+  min-height: 50px;
+  width: 100%;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 28px;
-  padding: 17px;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 13px;
-  line-height: 1.7;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: var(--pd-green);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
-.pd-assurance svg {
-  flex-shrink: 0;
-  color: var(--color-primary);
+.pd-rfq-button:hover {
+  background: var(--pd-green-dark);
+  transform: translateY(-1px);
+}
+
+.pd-quote-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--pd-green-dark);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pd-availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid var(--pd-border);
+  color: var(--pd-muted);
+  font-size: 13px;
+}
+
+.pd-availability-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0d9b63;
 }

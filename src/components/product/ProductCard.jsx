@@ -1,4 +1,10 @@
-import { ShoppingCart } from "lucide-react";
+
+import { Link } from "react-router-dom";
+import {
+  ShoppingCart,
+  ArrowUpRight,
+} from "lucide-react";
+
 import compressorsImg from "../../assets/images/categories/compressors.png";
 
 export default function ProductCard({
@@ -7,25 +13,15 @@ export default function ProductCard({
   onCompare,
   isCompared,
 }) {
-
   const image = product.image || compressorsImg;
   const brand = product.brand || "OEM";
   const title = product.title || product.name || "HVAC məhsulu";
+  const productSlug = product.slug || product.id;
 
   return (
     <article className="pc-product-card">
-      <div className="pc-product-image">
-        <img
-          src={image}
-          alt={title}
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = compressorsImg;
-          }}
-        />
-      </div>
-
-      <div className="pc-product-content">
+      {/* Product heading */}
+      <div className="pc-product-heading">
         <span className="pc-product-brand">{brand}</span>
 
         <h3 className="pc-product-model">
@@ -33,9 +29,25 @@ export default function ProductCard({
         </h3>
 
         <p className="pc-product-title">{title}</p>
+      </div>
 
-        <div className="pc-product-divider" />
+      {/* Product image */}
+      <div className="pc-product-image">
+        <Link to={`/products/${productSlug}`}>
+          <img
+            src={image}
+            alt={title}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = compressorsImg;
+            }}
+          />
+        </Link>
+      </div>
 
+      {/* Product content */}
+      <div className="pc-product-content">
+        {/* Specifications */}
         <div className="pc-product-specs">
           <div className="pc-product-spec">
             <span>Soyuducu agent</span>
@@ -55,24 +67,37 @@ export default function ProductCard({
           )}
         </div>
 
+        {/* Compare */}
         <label className="pc-product-compare">
           <input
             type="checkbox"
-            checked={isCompared}
+            checked={Boolean(isCompared)}
             onChange={() => onCompare(product)}
           />
+
           <span className="pc-custom-checkbox" />
           Müqayisə et
         </label>
 
-        <button
-          type="button"
-          className="pc-product-rfq"
-          onClick={() => onAddRFQ(product)}
-        >
-          <ShoppingCart size={19} />
-          RFQ siyahısına əlavə et
-        </button>
+        {/* Buttons */}
+        <div className="pc-product-actions">
+          <Link
+            to={`/products/${productSlug}`}
+            className="pc-product-details"
+          >
+            Məhsula bax
+            <ArrowUpRight size={17} />
+          </Link>
+
+          <button
+            type="button"
+            className="pc-product-rfq"
+            onClick={() => onAddRFQ(product)}
+          >
+            <ShoppingCart size={17} />
+            RFQ siyahısına əlavə et
+          </button>
+        </div>
       </div>
     </article>
   );
