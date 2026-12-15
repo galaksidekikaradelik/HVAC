@@ -75,9 +75,9 @@ function PartsFinder() {
         <div>
           
 
-          <h2>Hissəni necə tapmaq istəyirsiniz?</h2>
+          <h2>Ehtiyat hissəsinin kodunu bilmirsiniz?</h2>
 
-          <p>Avadanlığınız haqqında məlumatları daxil edin.</p>
+          <p>Avadanlığınızın məlumatlarını daxil edin, uyğun hissəni müəyyənləşdirməkdə sizə kömək edək.</p>
         </div>
 
         <span className="home-parts-finder__badge">
@@ -276,9 +276,7 @@ export default function HomeHero() {
             </h1>
 
             <p className="home-hero__description">
-              OEM kodu, cihaz modeli, brend və ya məhsul adı ilə
-              axtarın. Ehtiyacınıza uyğun ehtiyat hissəsini
-              asanlıqla tapın.
+              OEM kodu, cihaz modeli, brend və ya məhsul adı ilə axtarın. Uyğun hissələri sorğu siyahınıza əlavə edin və SpareHVAC-dan qiymət, mövcudluq və çatdırılma müddəti barədə təklif alın.
             </p>
 
             <div className="home-hero__search-wrapper">

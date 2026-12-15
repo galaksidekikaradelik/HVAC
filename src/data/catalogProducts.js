@@ -1,6 +1,5 @@
 export const CATALOG_PRODUCTS = [
-  /*
-  Real məhsul əlavə ediləndə nümunə:
+  
 
   {
     id: 'copeland-scroll-zr72',
@@ -23,6 +22,6 @@ export const CATALOG_PRODUCTS = [
       { label: 'Gərginlik', value: '380-415 V' },
     ],
   },
-  */
+  
 ];
 

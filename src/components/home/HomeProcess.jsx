@@ -40,7 +40,7 @@ export default function HomeProcess() {
           <span className="home-process__accent-line" aria-hidden="true" />
 
           <h2 id="home-process-title">
-            Qiymət sorğusu
+            RFQ 
             <br />
             necə işləyir?
           </h2>

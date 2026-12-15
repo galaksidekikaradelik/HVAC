@@ -1,8 +1,7 @@
 
 import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import {
-  ChevronRight,
   Search,
   X,
   ArrowUpRight,

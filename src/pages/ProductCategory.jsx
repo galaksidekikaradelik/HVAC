@@ -1,21 +1,16 @@
-
 import { useMemo, useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "../style/pages/product-category.css";
+import "../style/components/product-card.css";
 
 import {
   Search,
-  Heart,
   ShoppingCart,
   ChevronRight,
   SlidersHorizontal,
   Grid2X2,
   List,
   Scale,
-  FileText,
-  Clock,
-  Zap,
-  Thermometer,
 } from "lucide-react";
 
 import {
@@ -26,6 +21,7 @@ import {
 
 import { CATALOG_PRODUCTS } from "../data/catalogProducts";
 import ProductFilters from "../components/product/ProductFilters";
+import ProductCard from "../components/product/ProductCard";
 
 // Category images
 import airFiltersImg from "../assets/images/categories/air-filters.png";
@@ -43,11 +39,26 @@ import serviceToolsImg from "../assets/images/categories/service-tools.png";
 
 const MAIN_CATEGORIES = [
   { title: "Kompressorlar", slug: "kompressorlar" },
-  { title: "Soyuducu kontur", slug: "soyuducu-kontur-komponentleri" },
-  { title: "Elektrik hissələri", slug: "elektron-kartlar-elektrik-hisseleri" },
-  { title: "Fanlar və mühərriklər", slug: "fanlar-ve-muherrikler" },
-  { title: "Sensorlar və avtomatika", slug: "sensorlar-ve-avtomatika" },
-  { title: "İstilik mübadilə aparatları", slug: "istilik-mubadile-aparatlari" },
+  {
+    title: "Soyuducu kontur",
+    slug: "soyuducu-kontur-komponentleri",
+  },
+  {
+    title: "Elektrik hissələri",
+    slug: "elektron-kartlar-elektrik-hisseleri",
+  },
+  {
+    title: "Fanlar və mühərriklər",
+    slug: "fanlar-ve-muherrikler",
+  },
+  {
+    title: "Sensorlar və avtomatika",
+    slug: "sensorlar-ve-avtomatika",
+  },
+  {
+    title: "İstilik mübadilə aparatları",
+    slug: "istilik-mubadile-aparatlari",
+  },
 ];
 
 const CATEGORY_IMAGES = {
@@ -59,7 +70,6 @@ const CATEGORY_IMAGES = {
   "istilik-mubadile-aparatlari": heatExchangersImg,
 };
 
-// Qrup ikonlarının adı assets-də varsa, burada uyğunlaşdır.
 const GROUP_IMAGES = {
   "air-filters": airFiltersImg,
   compressors: compressorsImg,
@@ -83,128 +93,6 @@ function normalize(value = "") {
     .trim();
 }
 
-function ProductCard({
-  product,
-  onAddRFQ,
-  onCompare,
-  isCompared,
-}) {
-  const [favorite, setFavorite] = useState(false);
-
-  const image = product.image || compressorsImg;
-  const brand = product.brand || "OEM";
-
-  const inStock =
-    product.stock === true ||
-    product.availability === "in_stock";
-
-  return (
-    <article className="pc-product-card">
-      <div className="pc-card-top">
-        <label className="pc-compare-checkbox">
-          <input
-            type="checkbox"
-            aria-label="Müqayisəyə əlavə et"
-            checked={isCompared}
-            onChange={() => onCompare(product)}
-          />
-          <span />
-        </label>
-
-        <div className="pc-card-actions">
-          <button
-            type="button"
-            aria-label="Favorit"
-            className={favorite ? "is-favorite" : ""}
-            onClick={() => setFavorite((value) => !value)}
-          >
-            <Heart
-              size={19}
-              fill={favorite ? "currentColor" : "none"}
-            />
-          </button>
-
-          <button type="button" aria-label="Sənədlər">
-            <FileText size={18} />
-          </button>
-        </div>
-      </div>
-
-      <div className="pc-product-image">
-        <img
-          src={image}
-          alt={product.title || product.name || "Məhsul"}
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = compressorsImg;
-          }}
-        />
-      </div>
-
-      <div className="pc-product-status">
-        <span className={inStock ? "in-stock" : "order-status"}>
-          <span className="status-dot" />
-          {inStock ? "Stokda" : "Sorğu əsasında"}
-        </span>
-
-        <strong>{brand}</strong>
-      </div>
-
-      <div className="pc-product-info">
-        <h3>{product.title || product.name}</h3>
-        <p>{product.type || "HVAC məhsulu"}</p>
-
-        <ul className="pc-specs">
-          <li>
-            <Thermometer size={14} />
-            {product.refrigerant || "—"}
-          </li>
-
-          <li>
-            <Zap size={14} />
-            {product.voltage || "—"}
-          </li>
-
-          <li>
-            <Clock size={14} />
-            {product.powerKw
-              ? `${product.powerKw} kW`
-              : product.power || "—"}
-          </li>
-
-          <li>
-            <FileText size={14} />
-            MPN: {product.oemCode || product.mpn || "—"}
-          </li>
-        </ul>
-      </div>
-
-      <div className="pc-product-buttons">
-        <button
-          type="button"
-          className="pc-rfq-button"
-          onClick={() => onAddRFQ(product)}
-        >
-          <ShoppingCart size={14} />
-          RFQ siyahısına əlavə et
-        </button>
-
-        <button
-          type="button"
-          className="pc-details-button"
-          onClick={() => {
-            if (product.slug) {
-              window.location.href = `/products/${product.slug}`;
-            }
-          }}
-        >
-          Detallara bax
-        </button>
-      </div>
-    </article>
-  );
-}
-
 export default function ProductCategory() {
   const navigate = useNavigate();
   const { slug, "*": wildcard } = useParams();
@@ -215,6 +103,8 @@ export default function ProductCategory() {
   const [rfq, setRfq] = useState([]);
   const [compare, setCompare] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState({});
+
+  const isCompressorCategory = slug === "kompressorlar";
 
   const pathParts = (wildcard || "").split("/").filter(Boolean);
   const groupSlug = pathParts[0] || "";
@@ -258,13 +148,11 @@ export default function ProductCategory() {
   };
 
   const categoryProducts = useMemo(() => {
-    const result = Array.isArray(CATALOG_PRODUCTS)
-      ? [...CATALOG_PRODUCTS]
+    return Array.isArray(CATALOG_PRODUCTS)
+      ? CATALOG_PRODUCTS.filter(
+          (product) => product.categorySlug === slug
+        )
       : [];
-
-    return result.filter(
-      (product) => product.categorySlug === slug
-    );
   }, [slug]);
 
   const scopedProducts = useMemo(() => {
@@ -288,6 +176,7 @@ export default function ProductCategory() {
   const filteredProducts = useMemo(() => {
     let result = [...scopedProducts];
 
+    // Search
     if (search.trim()) {
       const query = normalize(search);
 
@@ -300,6 +189,7 @@ export default function ProductCategory() {
             product.model,
             product.oemCode,
             product.description,
+            product.compressorType,
           ]
             .filter(Boolean)
             .join(" ")
@@ -307,6 +197,7 @@ export default function ProductCategory() {
       );
     }
 
+    // Filters
     Object.entries(selectedFilters).forEach(([key, values]) => {
       if (!values?.length) return;
 
@@ -329,6 +220,7 @@ export default function ProductCategory() {
       });
     });
 
+    // Sorting
     if (sort === "name") {
       result.sort((a, b) =>
         (a.title || a.name || "").localeCompare(
@@ -388,9 +280,7 @@ export default function ProductCategory() {
         </nav>
       </header>
 
-      <div className="pc-breadcrumb">
-        
-      </div>
+      <div className="pc-breadcrumb" />
 
       <div className="pc-layout">
         <aside className="pc-sidebar">
@@ -404,14 +294,13 @@ export default function ProductCategory() {
         </aside>
 
         <main className="pc-main">
+          {/* Category Hero */}
           <section className="pc-category-hero">
             <div className="pc-hero-image">
               <img src={heroImage} alt={categoryTitle} />
             </div>
 
             <div className="pc-hero-content">
-              
-
               <h1>
                 {activeChild?.title ||
                   activeGroup?.title ||
@@ -425,7 +314,8 @@ export default function ProductCategory() {
             </div>
           </section>
 
-          {groups.length > 0 && (
+          {/* Subcategory cards: compressor category excluded */}
+          {!isCompressorCategory && groups.length > 0 && (
             <section className="pc-subcategories">
               {groups.map((group) => {
                 const groupImage =
@@ -444,11 +334,7 @@ export default function ProductCategory() {
                       )
                     }
                   >
-                    <img
-                      src={groupImage}
-                      alt={group.title}
-                    />
-
+                    <img src={groupImage} alt={group.title} />
                     <span>{group.title}</span>
                   </button>
                 );
@@ -456,25 +342,28 @@ export default function ProductCategory() {
             </section>
           )}
 
-          {activeGroup?.children?.length > 0 && (
-            <section className="pc-child-categories">
-              {activeGroup.children.map((child) => (
-                <button
-                  type="button"
-                  key={child.id}
-                  className={child.slug === childSlug ? "active" : ""}
-                  onClick={() =>
-                    navigate(
-                      `/products/category/${slug}/${activeGroup.slug}/${child.slug}`
-                    )
-                  }
-                >
-                  {child.title}
-                </button>
-              ))}
-            </section>
-          )}
+          {/* Child categories: compressor category excluded */}
+          {!isCompressorCategory &&
+            activeGroup?.children?.length > 0 && (
+              <section className="pc-child-categories">
+                {activeGroup.children.map((child) => (
+                  <button
+                    type="button"
+                    key={child.id}
+                    className={child.slug === childSlug ? "active" : ""}
+                    onClick={() =>
+                      navigate(
+                        `/products/category/${slug}/${activeGroup.slug}/${child.slug}`
+                      )
+                    }
+                  >
+                    {child.title}
+                  </button>
+                ))}
+              </section>
+            )}
 
+          {/* Toolbar */}
           <div className="pc-toolbar">
             <div className="pc-toolbar-search">
               <Search size={17} />
@@ -544,6 +433,7 @@ export default function ProductCategory() {
             </div>
           </div>
 
+          {/* Active Filters */}
           <div className="pc-active-filters">
             <span>Seçilmiş filtrlər:</span>
 
@@ -559,7 +449,7 @@ export default function ProductCategory() {
               ))
             )}
 
-            {activeGroup && (
+            {!isCompressorCategory && activeGroup && (
               <button
                 type="button"
                 onClick={() => navigate(`/products/category/${slug}`)}
@@ -568,7 +458,7 @@ export default function ProductCategory() {
               </button>
             )}
 
-            {activeChild && (
+            {!isCompressorCategory && activeChild && (
               <button
                 type="button"
                 onClick={() =>
@@ -588,6 +478,7 @@ export default function ProductCategory() {
             )}
           </div>
 
+          {/* Results */}
           <div className="pc-results-count">
             <strong>{filteredProducts.length} məhsul tapıldı</strong>
           </div>
@@ -596,6 +487,7 @@ export default function ProductCategory() {
             <div className="pc-empty-state">
               <Search size={35} />
               <h3>Məhsul tapılmadı</h3>
+
               <p>
                 Seçilmiş filterlərə uyğun məhsul yoxdur və ya
                 bu kateqoriyada məhsullar hələ əlavə edilməyib.

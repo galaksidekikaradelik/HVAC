@@ -40,10 +40,10 @@ const NAV_LINKS = [
   { label: 'Brendlər', path: '/brands' },
   { label: 'Uyğunluq', path: '/compatibility' },
   {
-    label: 'Qiymət sorğusu necə işləyir?',
+    label: 'RFQ necə işləyir?',
     path: '/how-rfq-works',
   },
-  { label: 'Tez-tez verilən suallar', path: '/faq' },
+  { label: 'FAQ', path: '/faq' },
   { label: 'Əlaqə', path: '/contact' },
 ]
 
@@ -121,7 +121,7 @@ export default function Header() {
       <div className="site-header__top">
         <div className="container site-header__top-inner">
           <span className="site-header__top-caption">
-            HVAC ehtiyat hissələri üzrə etibarlı təchizat tərəfdaşınız
+            Aeroclima tərəfindən peşəkar HVAC ehtiyat hissələrinin təchizatı
           </span>
 
           <div className="site-header__top-links">
