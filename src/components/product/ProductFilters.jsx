@@ -5,6 +5,7 @@ import "../../style/components/product-filters.css";
 
 export default function ProductFilters({
   category,
+  groups = [],
   filters = {},
   onFilterChange,
   onClearFilters,
@@ -32,19 +33,22 @@ export default function ProductFilters({
         )}
       </div>
 
-      {config.length === 0 ? (
+      {/* Mövcud filterlər */}
+      {config.map((filter) => (
+        <FilterGroup
+          key={filter.key}
+          filter={filter}
+          selected={filters[filter.key] || []}
+          onChange={onFilterChange}
+        />
+      ))}
+
+      
+
+      {config.length === 0 && groups.length === 0 && (
         <p className="filters-empty">
           Bu kateqoriya üçün filterlər hazırlanır.
         </p>
-      ) : (
-        config.map((filter) => (
-          <FilterGroup
-            key={filter.key}
-            filter={filter}
-            selected={filters[filter.key] || []}
-            onChange={onFilterChange}
-          />
-        ))
       )}
     </aside>
   );

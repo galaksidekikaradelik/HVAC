@@ -13,7 +13,6 @@ import {
   Search,
   UserRound,
   ClipboardList,
-  ShoppingCart,
   ArrowUpRight,
   ChevronDown,
   Camera,
@@ -29,6 +28,7 @@ import {
   Flame,
   Droplets,
   Package,
+  Scale,
 } from 'lucide-react'
 
 import logo from '../../assets/images/logo.webp'
@@ -39,10 +39,7 @@ import { useSearchContext } from '../../context/useSearchContext'
 const NAV_LINKS = [
   { label: 'Brendlər', path: '/brands' },
   { label: 'Uyğunluq', path: '/compatibility' },
-  {
-    label: 'RFQ necə işləyir?',
-    path: '/how-rfq-works',
-  },
+  { label: 'RFQ necə işləyir?', path: '/how-rfq-works' },
   { label: 'FAQ', path: '/faq' },
   { label: 'Əlaqə', path: '/contact' },
 ]
@@ -61,11 +58,22 @@ const CATEGORY_ICONS = [
   Package,
 ]
 
+const LANGUAGES = [
+  { code: 'AZ', label: 'Azərbaycan' },
+  { code: 'EN', label: 'English' },
+  { code: 'RU', label: 'Русский' },
+]
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
-  const [ setFinderOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
+
+  // Language
+  const [languageOpen, setLanguageOpen] = useState(false)
+  const [language, setLanguage] = useState(
+    () => localStorage.getItem('site-language') || 'AZ'
+  )
 
   const fileInputRef = useRef(null)
 
@@ -80,10 +88,18 @@ export default function Header() {
   const location = useLocation()
   const navigate = useNavigate()
 
+  const isHomePage = location.pathname === '/'
+  const showHeaderSearch = !isHomePage || heroPassed
+
   const closeMenus = () => {
     setMenuOpen(false)
     setCategoriesOpen(false)
-    setFinderOpen(false)
+  }
+
+  const changeLanguage = (code) => {
+    setLanguage(code)
+    localStorage.setItem('site-language', code)
+    setLanguageOpen(false)
   }
 
   const openQuote = () => {
@@ -132,28 +148,50 @@ export default function Header() {
 
             <span className="site-header__top-divider" />
 
-            <span className="site-header__top-item">
-              <span className="is-current">AZ</span>
-            </span>
+            {/* LANGUAGE SELECTOR */}
+            <div className="site-header__language">
+              <button
+                type="button"
+                className="site-header__language-button"
+                onClick={() => setLanguageOpen((prev) => !prev)}
+                aria-expanded={languageOpen}
+                aria-haspopup="true"
+              >
+                <span className="is-current">{language}</span>
+                <ChevronDown
+                  size={14}
+                  className={languageOpen ? 'is-rotated' : ''}
+                />
+              </button>
 
-            <span className="site-header__top-divider" />
-
-            <span className="site-header__top-item">
-              <span className="is-current">AZN</span>
-            </span>
+              {languageOpen && (
+                <div className="site-header__language-menu">
+                  {LANGUAGES.map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      className={
+                        language === item.code ? 'is-active' : ''
+                      }
+                      onClick={() => changeLanguage(item.code)}
+                    >
+                      <span>{item.code}</span>
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
       {/* STICKY HEADER */}
-      <header
-        className={`site-header ${
-          heroPassed ? 'is-compact' : ''
-        }`}
-      >
-        {/* MAIN HEADER */}
+      <header className="site-header">
         <div className="site-header__main">
           <div className="container site-header__main-inner">
+
+            {/* LOGO */}
             <Link
               to="/"
               className="site-header__logo"
@@ -163,9 +201,10 @@ export default function Header() {
               <img src={logo} alt="SpareHVAC" />
             </Link>
 
+            {/* SEARCH */}
             <form
               className={`site-header__search ${
-                heroPassed ? 'site-header__search--compact' : ''
+                showHeaderSearch ? 'site-header__search--compact' : ''
               }`}
               role="search"
               onSubmit={handleSearch}
@@ -198,6 +237,20 @@ export default function Header() {
               </button>
             </form>
 
+            {/* COMPARE */}
+            <Link
+              to="/compare"
+              className={`site-header__compare ${
+                showHeaderSearch ? 'site-header__compare--visible' : ''
+              }`}
+              onClick={closeMenus}
+              aria-label="Məhsulları müqayisə et"
+            >
+              <Scale size={19} />
+              <span>Müqayisə</span>
+            </Link>
+
+            {/* FILE INPUT */}
             <input
               ref={fileInputRef}
               type="file"
@@ -206,12 +259,11 @@ export default function Header() {
               onChange={handleFileChange}
             />
 
+            {/* QUICK ACTIONS */}
             <div className="site-header__quick-actions">
               <button
                 type="button"
-                className="site-header__quick-action is-disabled"
-                disabled
-                title="Hesab bölməsi hazırlanır"
+                className="site-header__quick-action"
               >
                 <UserRound size={21} />
                 <span>Hesabım</span>
@@ -225,18 +277,9 @@ export default function Header() {
                 <ClipboardList size={21} />
                 <span>RFQ</span>
               </button>
-
-              <button
-                type="button"
-                className="site-header__quick-action is-disabled"
-                disabled
-                title="Səbət hazırlanır"
-              >
-                <ShoppingCart size={21} />
-                <span>Səbət</span>
-              </button>
             </div>
 
+            {/* MOBILE TOGGLE */}
             <button
               type="button"
               className="site-header__mobile-toggle"
@@ -283,17 +326,12 @@ export default function Header() {
                   className={`site-header__categories-button ${
                     productsActive ? 'is-active' : ''
                   }`}
-                  onClick={() => {
-                    setCategoriesOpen((prev) => !prev)
-                    setFinderOpen(false)
-                  }}
+                  onClick={() => setCategoriesOpen((prev) => !prev)}
                   aria-expanded={categoriesOpen}
                   aria-controls="header-categories-menu"
                 >
                   <Menu size={19} />
-
                   <span>Bütün kateqoriyalar</span>
-
                   <ChevronDown
                     size={17}
                     className={categoriesOpen ? 'is-rotated' : ''}
@@ -309,41 +347,34 @@ export default function Header() {
                       <div>
                         <h3>Məhsul kateqoriyaları</h3>
                       </div>
-
-                      
                     </div>
 
                     <div className="site-header__category-grid">
-                      {PRODUCT_CATEGORIES.map((category) => (
-                        <Link
-                          key={category.id}
-                          to={`/products/category/${category.slug}`}
-                          className="site-header__category-item"
-                          onClick={closeMenus}
-                        >
-                          <span className="site-header__category-icon">
-                            {(() => {
-                              const Icon =
-                                CATEGORY_ICONS[
-                                  PRODUCT_CATEGORIES.findIndex(
-                                    (item) => item.id === category.id
-                                  )
-                                ] || Package
+                      {PRODUCT_CATEGORIES.map((category, index) => {
+                        const Icon = CATEGORY_ICONS[index] || Package
 
-                              return <Icon size={19} strokeWidth={1.7} />
-                            })()}
-                          </span>
+                        return (
+                          <Link
+                            key={category.id}
+                            to={`/products/category/${category.slug}`}
+                            className="site-header__category-item"
+                            onClick={closeMenus}
+                          >
+                            <span className="site-header__category-icon">
+                              <Icon size={19} strokeWidth={1.7} />
+                            </span>
 
-                          <span className="site-header__category-name">
-                            {category.title}
-                          </span>
+                            <span className="site-header__category-name">
+                              {category.title}
+                            </span>
 
-                          <ArrowUpRight
-                            size={15}
-                            className="site-header__category-arrow"
-                          />
-                        </Link>
-                      ))}
+                            <ArrowUpRight
+                              size={15}
+                              className="site-header__category-arrow"
+                            />
+                          </Link>
+                        )
+                      })}
                     </div>
 
                     <Link
@@ -392,6 +423,7 @@ export default function Header() {
         </div>
       </header>
 
+      {/* RFQ MODAL */}
       <QuoteRequestModal
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}

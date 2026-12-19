@@ -1,11 +1,13 @@
 
 import { Link } from "react-router-dom";
 import {
-  ShoppingCart,
+  ShoppingBag,
   ArrowUpRight,
+  Copy,
 } from "lucide-react";
 
 import compressorsImg from "../../assets/images/categories/compressors.png";
+import "../../style/components/product-card.css";
 
 export default function ProductCard({
   product,
@@ -16,58 +18,103 @@ export default function ProductCard({
   const image = product.image || compressorsImg;
   const brand = product.brand || "OEM";
   const title = product.title || product.name || "HVAC məhsulu";
-  const productSlug = product.slug || product.id;
+  const model = product.model || product.oemCode || title;
+  const slug = product.slug || product.id;
+
+  const specs = [
+    {
+      label: "Soyuducu agent",
+      value: product.refrigerant,
+    },
+    {
+      label: "Elektrik təchizatı",
+      value: product.voltage,
+    },
+    {
+      label: "Sürət",
+      value: product.speed,
+    },
+    {
+      label: "Güc",
+      value: product.powerKw ? `${product.powerKw} kW` : null,
+    },
+  ].filter((spec) => spec.value);
+
+  const mpn = product.mpn || product.oemCode;
+
+  const copyMPN = () => {
+    if (mpn) {
+      navigator.clipboard?.writeText(String(mpn));
+    }
+  };
 
   return (
     <article className="pc-product-card">
-      {/* Product heading */}
-      <div className="pc-product-heading">
+
+      {/* Header */}
+      <div className="pc-product-top">
         <span className="pc-product-brand">{brand}</span>
 
-        <h3 className="pc-product-model">
-          {product.model || product.oemCode || title}
-        </h3>
+        {product.inStock && (
+          <span className="pc-stock-badge">
+            <span className="pc-stock-dot" />
+            Stokda var
+          </span>
+        )}
+      </div>
+
+      {/* Product Image */}
+      <Link
+        to={`/products/${slug}`}
+        className="pc-product-image"
+      >
+        <img
+          src={image}
+          alt={title}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = compressorsImg;
+          }}
+        />
+      </Link>
+
+      {/* Product Information */}
+      <div className="pc-product-info">
+        <h3 className="pc-product-model">{model}</h3>
 
         <p className="pc-product-title">{title}</p>
+
+        {mpn && (
+          <button
+            type="button"
+            className="pc-product-mpn"
+            onClick={copyMPN}
+            title="MPN kodunu kopyala"
+          >
+            <span>MPN: {mpn}</span>
+            <Copy size={13} />
+          </button>
+        )}
       </div>
 
-      {/* Product image */}
-      <div className="pc-product-image">
-        <Link to={`/products/${productSlug}`}>
-          <img
-            src={image}
-            alt={title}
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = compressorsImg;
-            }}
-          />
-        </Link>
-      </div>
-
-      {/* Product content */}
-      <div className="pc-product-content">
-        {/* Specifications */}
-        <div className="pc-product-specs">
-          <div className="pc-product-spec">
-            <span>Soyuducu agent</span>
-            <strong>{product.refrigerant || "—"}</strong>
-          </div>
-
-          <div className="pc-product-spec">
-            <span>Elektrik təchizatı</span>
-            <strong>{product.voltage || "—"}</strong>
-          </div>
-
-          {product.powerKw && (
-            <div className="pc-product-spec">
-              <span>Güc</span>
-              <strong>{product.powerKw} kW</strong>
+      {/* Specifications */}
+      <div className="pc-product-specs">
+        {specs.length > 0 ? (
+          specs.map((spec) => (
+            <div className="pc-product-spec" key={spec.label}>
+              <span>{spec.label}</span>
+              <strong>{spec.value}</strong>
             </div>
-          )}
-        </div>
+          ))
+        ) : (
+          <div className="pc-product-empty">
+            Texniki məlumat yoxdur
+          </div>
+        )}
+      </div>
 
-        {/* Compare */}
+      {/* Compare and Details */}
+      <div className="pc-product-bottom">
         <label className="pc-product-compare">
           <input
             type="checkbox"
@@ -79,26 +126,25 @@ export default function ProductCard({
           Müqayisə et
         </label>
 
-        {/* Buttons */}
-        <div className="pc-product-actions">
-          <Link
-            to={`/products/${productSlug}`}
-            className="pc-product-details"
-          >
-            Məhsula bax
-            <ArrowUpRight size={17} />
-          </Link>
-
-          <button
-            type="button"
-            className="pc-product-rfq"
-            onClick={() => onAddRFQ(product)}
-          >
-            <ShoppingCart size={17} />
-            RFQ siyahısına əlavə et
-          </button>
-        </div>
+        <Link
+          to={`/products/${slug}`}
+          className="pc-product-details"
+        >
+          Məhsula bax
+          <ArrowUpRight size={15} />
+        </Link>
       </div>
+
+      {/* RFQ Button */}
+      <button
+        type="button"
+        className="pc-product-rfq"
+        onClick={() => onAddRFQ(product)}
+      >
+        <ShoppingBag size={17} />
+        Sorğuya əlavə et
+      </button>
+
     </article>
   );
 }

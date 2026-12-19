@@ -1,142 +1,210 @@
+/* Toolbar */
+
 .pc-toolbar {
+  min-height: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin: 24px 0 15px;
+  gap: 16px;
+  padding: 9px 14px;
+  background: #fff;
+  border: 1px solid #dce3df;
+  border-radius: 11px;
 }
 
-.pc-active-filters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
+.pc-results-count strong {
+  color: #27342e;
+  font-size: 15px;
+  font-weight: 600;
 }
-
-.pc-active-filters > span {
-  margin-right: 5px;
-  color: var(--color-text-secondary);
-}
-
-.pc-active-filters button {
-  padding: 7px 11px;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-2);
-  color: var(--color-graphite-light);
-  font-size: 11px;
-}
-
-.pc-active-filters button:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
 
 .pc-toolbar-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
+}
+
+.pc-toolbar-actions select {
+  height: 40px;
+  min-width: 180px;
+  padding: 0 35px 0 13px;
+  border: 1px solid #cbd5cf;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #28352e;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pc-toolbar-actions select:focus {
+  border-color: #08734f;
 }
 
 .pc-toolbar-actions > button {
-  min-height: 36px;
+  width: 42px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce3df;
+  border-radius: 8px;
+  background: #fff;
+  color: #46544c;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pc-toolbar-actions > button:hover {
+  border-color: #08734f;
+  color: #08734f;
+}
+
+.pc-toolbar-actions > button.active {
+  border-color: #08734f;
+  background: #08734f;
+  color: #fff;
+}
+
+/* Search */
+
+.pc-toolbar-search {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 0 14px;
+  border: 1px solid #dce3df;
+  border-radius: 9px;
+  background: #fff;
+  color: #78847d;
+}
+
+.pc-toolbar-search:focus-within {
+  border-color: #08734f;
+  box-shadow: 0 0 0 3px rgba(8, 115, 79, 0.07);
+}
+
+.pc-toolbar-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17211d;
+  font-size: 14px;
+}
+
+.pc-toolbar-search input::placeholder {
+  color: #929c96;
+}
+
+/* Active filters */
+
+.pc-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+  color: #78847d;
+  font-size: 13px;
+}
+
+.pc-active-filters button {
+  padding: 6px 10px;
+  border: 1px solid #d5e7dc;
+  border-radius: 6px;
+  background: #eff8f2;
+  color: #075c40;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pc-active-filters button:hover {
+  background: #dff1e5;
+}
+
+/* Compare and RFQ */
+
+.pc-utility-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin: 0 0 14px;
+}
+
+.pc-compare,
+.pc-toolbar-rfq {
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 0 11px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  background: var(--color-surface);
-  color: var(--color-graphite-light);
+  padding: 8px 12px;
+  border: 1px solid #dce3df;
+  border-radius: 7px;
+  background: #fff;
+  color: #34443b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.pc-toolbar-actions > button:hover {
-  border-color: var(--color-primary);
+.pc-compare:hover {
+  border-color: #08734f;
+  color: #08734f;
 }
 
-.pc-toolbar-actions > button.active {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
+.pc-toolbar-rfq {
+  border-color: #006344;
+  background: #006344;
+  color: #fff;
 }
 
-.pc-toolbar-actions select {
-  height: 36px;
-  max-width: 190px;
-  padding: 0 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  background: var(--color-surface);
-  color: var(--color-graphite-light);
+.pc-toolbar-rfq:hover {
+  background: #004d35;
 }
 
-.pc-toolbar-actions .pc-toolbar-rfq {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-}
+/* Empty state */
 
-.pc-toolbar-actions .pc-toolbar-rfq:hover {
-  background: var(--color-primary-hover);
-}
-
-.pc-results-count {
-  margin: 18px 0 12px;
-  color: var(--color-graphite-light);
-  font-size: 14px;
-}
-
-.pc-toolbar-search {
+.pc-empty-state {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  width: 100%;
+  justify-content: center;
+  min-height: 300px;
+  padding: 35px;
+  border: 1px solid #dce3df;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.pc-empty-state > svg {
+  color: #08734f;
+}
+
+.pc-empty-state h3 {
+  margin: 16px 0 7px;
+  font-size: 21px;
+}
+
+.pc-empty-state p {
   max-width: 420px;
-  height: 46px;
-  padding: 0 14px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
-  transition: border-color var(--transition-fast),
-              box-shadow var(--transition-fast);
+  margin: 0 0 20px;
+  color: #78847d;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-.pc-toolbar-search:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(138, 150, 48, 0.12);
-}
-
-.pc-toolbar-search svg {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-}
-
-.pc-toolbar-search input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--font-size-sm);
-  box-shadow: none;
-}
-
-.pc-toolbar-search input::placeholder {
-  color: var(--color-text-muted);
-}
-
-.pc-toolbar-search input:focus {
-  outline: none;
-  border: none;
-  box-shadow: none;
+.pc-empty-state button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #08734f;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }

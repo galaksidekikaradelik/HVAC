@@ -1,22 +1,24 @@
 export const CATEGORY_FILTER_CONFIG = {
   kompressorlar: [
     {
-      key: "brand",
-      label: "Marka",
-      type: "checkbox",
-      options: ["Danfoss", "Copeland", "Bitzer", "Mitsubishi"],
-    },
-    {
       key: "compressorType",
       label: "Kompressor tipi",
       type: "checkbox",
-      options: ["Scroll", "Rotary", "Pistonlu", "Vintli"],
+      options: ["Scroll", "Rotary", "Pistonlu", "Vintli", "Mərkəzdənqaçma"],
     },
+    
+    {
+      key: "brand",
+      label: "Marka",
+      type: "checkbox",
+      options: ["Bitzer", "Copeland", "Daikin", "Danfoss", "GMCC", "Gree", "Hitachi", "LG", "Mitsubishi Electric", "Mitsubishi Heavy Industries", "Panasonic", "Samsung", "Toshiba"],
+    },
+    
     {
       key: "refrigerant",
-      label: "Soyuducu qaz",
+      label: "Soyuducu agent",
       type: "checkbox",
-      options: ["R32", "R410A", "R404A", "R134a"],
+      options: ["R22", "R32", "R134a", "R290", "R404A", "R407C", "R410A", "R448A", "R449A", "R507A", "R600a", "R744 (CO2)"],
     },
   ],
 

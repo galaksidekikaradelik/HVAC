@@ -35,7 +35,7 @@ const BENEFITS = [
     title: 'Toplu qiymət sorğusu',
     description:
       'Hissə siyahısını yükləyin və ya hissələri əl ilə əlavə edib hamısı üçün bir qiymət təklifi istəyin.',
-    target: 'quick-rfq',
+    target: 'bulk-quote',
   },
 ]
 

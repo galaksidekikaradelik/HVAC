@@ -1,147 +1,97 @@
-.pc-layout {
-  display: grid;
-  grid-template-columns: 255px minmax(0, 1fr);
-  align-items: start;
-  gap: 22px;
-  padding: 0 3% 50px;
-}
+/* Sidebar container */
 
 .pc-sidebar {
-  position: sticky;
-  top: 145px;
-  max-height: calc(100vh - 165px);
-  overflow-y: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  scrollbar-width: thin;
-}
-
-.pc-sidebar-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 17px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.pc-sidebar-title h3 {
-  margin: 0;
-  font-size: 16px;
-}
-
-.pc-sidebar-title button {
-  border: 0;
-  background: transparent;
-  color: var(--color-primary);
-  font-size: 11px;
-}
-
-.pc-filter-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.pc-filter-tabs button {
-  padding: 13px 5px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-size: 12px;
-}
-
-.pc-filter-tabs button.active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
-  font-weight: 600;
-}
-
-.pc-filter-section {
-  padding: 0 15px 14px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.pc-filter-heading {
   width: 100%;
+}
+
+/* ProductFilters component */
+
+.product-filters {
+  padding: 17px 16px;
+  border: 1px solid #dce3df;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.product-filters-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 16px 0;
-  border: 0;
-  background: var(--color-surface);
-  text-align: left;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5eae7;
+}
+
+.product-filters-header h3 {
+  margin: 0;
+  color: #17211d;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.filters-clear {
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: #08734f;
+  font-size: 12px;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.pc-filter-heading svg {
-  transition: transform var(--transition-fast);
+.filters-empty {
+  color: #78847d;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.pc-filter-heading svg.rotated {
-  transform: rotate(-90deg);
+/* Filter groups */
+
+.filter-group {
+  padding: 14px 0;
+  border-bottom: 1px solid #e5eae7;
 }
 
-.pc-filter-options {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
+.filter-group:last-child {
+  border-bottom: none;
 }
 
-.pc-filter-search {
+.filter-group-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 5px;
-  padding: 9px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  color: var(--color-text-muted);
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #17211d;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.pc-filter-search input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
+.filter-group-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.pc-checkbox-row {
+.filter-option {
   display: flex;
   align-items: center;
   gap: 9px;
+  color: #46544c;
+  font-size: 13px;
   cursor: pointer;
-  color: var(--color-graphite-light);
 }
 
-.pc-checkbox-row input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+.filter-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: #08734f;
+  cursor: pointer;
 }
 
-.pc-custom-check {
-  width: 17px;
-  height: 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid #cbd0c5;
-  border-radius: 3px;
-  color: white;
-}
+/* Empty filter options */
 
-.pc-checkbox-row input:checked + .pc-custom-check {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-}
-
-.pc-checkbox-row input:focus-visible + .pc-custom-check {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+.filters-empty-options {
+  color: #8a9690;
+  font-size: 12px;
 }
