@@ -1,15 +1,19 @@
-/* Sidebar container */
+
+/* =========================================
+   PRODUCT SIDEBAR
+========================================= */
 
 .pc-sidebar {
   width: 100%;
+  min-width: 0;
+  align-self: stretch;
 }
 
-/* ProductFilters component */
-
 .product-filters {
-  padding: 17px 16px;
-  border: 1px solid #dce3df;
-  border-radius: 12px;
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #d8dfdc;
+  border-radius: 11px;
   background: #fff;
 }
 
@@ -18,7 +22,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 15px;
+  padding-bottom: 13px;
   border-bottom: 1px solid #e5eae7;
 }
 
@@ -33,7 +37,7 @@
   padding: 5px 8px;
   border: none;
   background: transparent;
-  color: #08734f;
+  color: #087451;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -45,10 +49,10 @@
   line-height: 1.5;
 }
 
-/* Filter groups */
+/* FILTER GROUP */
 
 .filter-group {
-  padding: 14px 0;
+  padding: 13px 0;
   border-bottom: 1px solid #e5eae7;
 }
 
@@ -57,39 +61,85 @@
 }
 
 .filter-group-header {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: #17211d;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 750;
+  cursor: pointer;
 }
+
+.filter-arrow {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.filter-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* FILTER OPTIONS */
 
 .filter-group-options {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-top: 12px;
 }
 
 .filter-option {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #46544c;
+  color: #34443b;
   font-size: 13px;
   cursor: pointer;
 }
 
 .filter-option input {
-  width: 16px;
-  height: 16px;
-  accent-color: #08734f;
-  cursor: pointer;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-/* Empty filter options */
+.filter-checkbox {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #929e97;
+  border-radius: 4px;
+  transition: 0.2s ease;
+}
+
+.filter-option input:checked + .filter-checkbox {
+  background: #087b5b;
+  border-color: #087b5b;
+}
+
+.filter-option input:checked + .filter-checkbox::after {
+  content: "✓";
+  color: #fff;
+  font-size: 13px;
+}
+
+.filter-option input:focus-visible + .filter-checkbox {
+  outline: 3px solid rgba(8, 123, 91, 0.2);
+  outline-offset: 2px;
+}
+
+.filter-option:hover .filter-option-label {
+  color: #087451;
+}
 
 .filters-empty-options {
   color: #8a9690;

@@ -1,27 +1,45 @@
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ShoppingBag,
   ArrowUpRight,
+  Check,
   Copy,
+  ClipboardPlus,
 } from "lucide-react";
-
-import compressorsImg from "../../assets/images/categories/compressors.png";
-import "../../style/components/product-card.css";
 
 export default function ProductCard({
   product,
   onAddRFQ,
   onCompare,
-  isCompared,
+  isCompared = false,
 }) {
-  const image = product.image || compressorsImg;
-  const brand = product.brand || "OEM";
-  const title = product.title || product.name || "HVAC məhsulu";
-  const model = product.model || product.oemCode || title;
-  const slug = product.slug || product.id;
+  const [imageError, setImageError] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const specs = [
+  const productName =
+    product.model || product.title || product.name || "Məhsul";
+
+  const productType =
+    product.title || product.description || "HVAC komponenti";
+
+  const mpn = product.oemCode || product.mpn || "—";
+
+  const availability =
+    product.stock === true || product.availability === "in_stock"
+      ? "Stokda var"
+      : product.availability === "limited"
+        ? "Məhdud sayda"
+        : "Sifarişlə";
+
+  const availabilityClass =
+    availability === "Stokda var"
+      ? "in-stock"
+      : availability === "Məhdud sayda"
+        ? "limited-stock"
+        : "on-order";
+
+  const specifications = [
     {
       label: "Soyuducu agent",
       value: product.refrigerant,
@@ -32,117 +50,142 @@ export default function ProductCard({
     },
     {
       label: "Sürət",
-      value: product.speed,
+      value: product.driveType || "Sabit",
     },
-    {
-      label: "Güc",
-      value: product.powerKw ? `${product.powerKw} kW` : null,
-    },
-  ].filter((spec) => spec.value);
+  ];
 
-  const mpn = product.mpn || product.oemCode;
+  const handleCopy = async () => {
+    if (!mpn || mpn === "—") return;
 
-  const copyMPN = () => {
-    if (mpn) {
-      navigator.clipboard?.writeText(String(mpn));
+    try {
+      await navigator.clipboard.writeText(mpn);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
     }
   };
 
   return (
-    <article className="pc-product-card">
+    <article className="product-card">
 
-      {/* Header */}
-      <div className="pc-product-top">
-        <span className="pc-product-brand">{brand}</span>
+      {/* CARD HEADER */}
+      <div className="product-card__header">
+        <span className="product-card__brand">
+          {product.brand || "İstehsalçı"}
+        </span>
 
-        {product.inStock && (
-          <span className="pc-stock-badge">
-            <span className="pc-stock-dot" />
-            Stokda var
-          </span>
-        )}
+        <span
+          className={`product-card__status ${availabilityClass}`}
+        >
+          {availability}
+        </span>
       </div>
 
-      {/* Product Image */}
+      {/* PRODUCT IMAGE */}
       <Link
-        to={`/products/${slug}`}
-        className="pc-product-image"
+        to={`/products/${product.slug}`}
+        className="product-card__image"
+        aria-label={`${productName} məhsuluna bax`}
       >
-        <img
-          src={image}
-          alt={title}
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = compressorsImg;
-          }}
-        />
-      </Link>
-
-      {/* Product Information */}
-      <div className="pc-product-info">
-        <h3 className="pc-product-model">{model}</h3>
-
-        <p className="pc-product-title">{title}</p>
-
-        {mpn && (
-          <button
-            type="button"
-            className="pc-product-mpn"
-            onClick={copyMPN}
-            title="MPN kodunu kopyala"
-          >
-            <span>MPN: {mpn}</span>
-            <Copy size={13} />
-          </button>
-        )}
-      </div>
-
-      {/* Specifications */}
-      <div className="pc-product-specs">
-        {specs.length > 0 ? (
-          specs.map((spec) => (
-            <div className="pc-product-spec" key={spec.label}>
-              <span>{spec.label}</span>
-              <strong>{spec.value}</strong>
-            </div>
-          ))
+        {product.image && !imageError ? (
+          <img
+            src={product.image}
+            alt={`${product.brand || ""} ${productName}`}
+            loading="lazy"
+            onError={() => setImageError(true)}
+          />
         ) : (
-          <div className="pc-product-empty">
-            Texniki məlumat yoxdur
+          <div className="product-card__image-placeholder">
+            <span>Məhsul şəkli</span>
           </div>
         )}
+      </Link>
+
+      {/* PRODUCT INFORMATION */}
+      <div className="product-card__information">
+
+        <h3 className="product-card__model">
+          {productName}
+        </h3>
+
+        <p className="product-card__type">
+          {productType}
+        </p>
+
+        <div className="product-card__mpn">
+          <span>MPN: {mpn}</span>
+
+          {mpn !== "—" && (
+            <button
+              type="button"
+              className="product-card__copy"
+              onClick={handleCopy}
+              aria-label="MPN kodunu kopyala"
+              title={copied ? "Kopyalandı" : "Kopyala"}
+            >
+              {copied ? (
+                <Check size={15} />
+              ) : (
+                <Copy size={15} />
+              )}
+            </button>
+          )}
+        </div>
+
       </div>
 
-      {/* Compare and Details */}
-      <div className="pc-product-bottom">
-        <label className="pc-product-compare">
+      {/* SPECIFICATIONS */}
+      <div className="product-card__specifications">
+        {specifications.map((specification) => (
+          <div
+            className="product-card__specification"
+            key={specification.label}
+          >
+            <span>{specification.label}</span>
+
+            <strong>
+              {specification.value || "—"}
+            </strong>
+          </div>
+        ))}
+      </div>
+
+      {/* CARD ACTIONS */}
+      <div className="product-card__actions">
+
+        <label className="product-card__compare">
           <input
             type="checkbox"
-            checked={Boolean(isCompared)}
-            onChange={() => onCompare(product)}
+            checked={isCompared}
+            onChange={() => onCompare?.(product)}
           />
 
-          <span className="pc-custom-checkbox" />
-          Müqayisə et
+          <span className="product-card__checkbox">
+            {isCompared && <Check size={13} />}
+          </span>
+
+          <span>Müqayisə et</span>
         </label>
 
         <Link
-          to={`/products/${slug}`}
-          className="pc-product-details"
+          to={`/products/${product.slug}`}
+          className="product-card__view"
         >
           Məhsula bax
           <ArrowUpRight size={15} />
         </Link>
+
       </div>
 
-      {/* RFQ Button */}
+      {/* RFQ */}
       <button
         type="button"
-        className="pc-product-rfq"
-        onClick={() => onAddRFQ(product)}
+        className="product-card__rfq"
+        onClick={() => onAddRFQ?.(product)}
       >
-        <ShoppingBag size={17} />
-        Sorğuya əlavə et
+        <ClipboardPlus size={19} />
+        <span>Sorğuya əlavə et</span>
       </button>
 
     </article>

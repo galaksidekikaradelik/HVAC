@@ -111,3 +111,23 @@
   color: #888;
   line-height: 1.5;
 }
+
+
+.filter-show-more {
+  width: fit-content;
+  margin-top: 4px;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  color: #08734f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.filter-show-more:hover {
+  color: #064e39;
+  text-decoration: underline;
+}
