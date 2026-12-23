@@ -24,7 +24,8 @@ const categoryImages = import.meta.glob(
   }
 )
 
-const CATEGORY_ORDER = [1, 3, 4, 5, 2, 6, 7, 8]
+// Soldan sağa, yuxarıdan aşağıya ardıcıllıq
+const CATEGORY_ORDER = [1, 2, 3, 4, 5, 6, 7, 8]
 
 const ICONS = {
   1: Cylinder,
@@ -40,7 +41,9 @@ const ICONS = {
 export default function HomeCatalog() {
   const categories = CATEGORY_ORDER
     .map((id) =>
-      PRODUCT_CATEGORIES.find((category) => category.id === id)
+      PRODUCT_CATEGORIES.find(
+        (category) => Number(category.id) === id
+      )
     )
     .filter(Boolean)
 
@@ -50,8 +53,6 @@ export default function HomeCatalog() {
       aria-labelledby="home-catalog-title"
     >
       <div className="container">
-
-        {/* SECTION HEADER */}
 
         <div className="home-catalog__header">
           <div className="home-catalog__heading">
@@ -73,8 +74,6 @@ export default function HomeCatalog() {
             <ArrowRight size={17} />
           </Link>
         </div>
-
-        {/* CATEGORY GRID */}
 
         <div className="home-catalog__grid">
           {categories.map((category) => {

@@ -14,39 +14,44 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--pd-green-dark);
+  color: var(--color-primary-hover);
+  font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
 .pd-product-links a:hover,
 .pd-product-links button:hover {
-  color: #00875a;
+  color: var(--color-primary);
 }
 
 .pd-quote-panel {
   position: sticky;
   top: 110px;
   padding: 24px;
-  background: #fff;
-  border: 1px solid var(--pd-green);
-  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
 }
 
 .pd-quote-panel h2 {
+  margin: 0 0 24px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
   font-size: 24px;
   line-height: 1.25;
-  margin: 0 0 24px;
   letter-spacing: -0.5px;
 }
 
 .pd-quote-panel > label {
   display: block;
-  font-size: 14px;
   margin-bottom: 10px;
+  color: var(--color-text);
+  font-size: 14px;
 }
 
 .pd-quantity-control {
@@ -54,10 +59,10 @@
   grid-template-columns: 48px 1fr 48px;
   align-items: center;
   height: 48px;
-  border: 1px solid #cbd5cf;
-  border-radius: 9px;
-  overflow: hidden;
   margin-bottom: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 .pd-quantity-control button {
@@ -65,24 +70,25 @@
   display: grid;
   place-items: center;
   border: 0;
-  background: #f8faf8;
-  color: var(--pd-green);
+  background: var(--color-surface-2);
+  color: var(--color-primary);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--transition-fast);
 }
 
 .pd-quantity-control button:hover {
-  background: var(--pd-green-light);
+  background: var(--color-primary-light);
 }
 
 .pd-quantity-control span {
   display: grid;
   place-items: center;
   height: 100%;
-  border-left: 1px solid var(--pd-border);
-  border-right: 1px solid var(--pd-border);
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  color: var(--color-text);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .pd-rfq-button {
@@ -93,18 +99,19 @@
   justify-content: center;
   gap: 10px;
   padding: 13px 16px;
-  border-radius: 8px;
-  background: var(--pd-green);
-  color: #fff;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
   text-align: center;
   text-decoration: none;
+  font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 700;
-  transition: 0.2s;
+  font-weight: var(--font-weight-bold);
+  transition: all var(--transition-fast);
 }
 
 .pd-rfq-button:hover {
-  background: var(--pd-green-dark);
+  background: var(--color-primary-hover);
   transform: translateY(-1px);
 }
 
@@ -113,7 +120,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 22px;
-  color: var(--pd-green-dark);
+  color: var(--color-primary-hover);
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -125,14 +132,15 @@
   gap: 9px;
   margin-top: 22px;
   padding-top: 17px;
-  border-top: 1px solid var(--pd-border);
-  color: var(--pd-muted);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
 .pd-availability-dot {
   width: 9px;
   height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #0d9b63;
+  background: var(--color-primary);
 }

@@ -10,6 +10,7 @@ import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
 import ProductCategory from './pages/ProductCategory'
 import ProductDetail from "./pages/ProductDetail";
+import Brands from "./pages/Brands"
 
 
 const Placeholder = ({ title }) => (
@@ -38,8 +39,8 @@ export default function App() {
               element={<Placeholder title="Məhsul detalları" />}
             />
             <Route
-              path="brands"
-              element={<Placeholder title="Brendlər" />}
+                path="/brands"
+                element={<Brands />}
             />
             <Route
               path="technical-center"

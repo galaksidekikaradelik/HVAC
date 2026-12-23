@@ -40,10 +40,6 @@ export default function HomeFAQ() {
       <div className="container">
         <div className="home-faq__layout">
           <div className="home-faq__intro">
-            <span className="home-faq__eyebrow">
-              SİZƏ KÖMƏK LAZIMDIR?
-            </span>
-
             <h2>
               Tez-tez verilən
               <span> suallar</span>

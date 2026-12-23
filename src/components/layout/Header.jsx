@@ -1,5 +1,4 @@
-
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import {
   Link,
   NavLink,
@@ -39,7 +38,7 @@ import { useSearchContext } from '../../context/useSearchContext'
 const NAV_LINKS = [
   { label: 'Brendlər', path: '/brands' },
   { label: 'Uyğunluq', path: '/compatibility' },
-  { label: 'RFQ necə işləyir?', path: '/how-rfq-works' },
+  { label: 'RFQ necə işləyir?', path: '/#home-process' },
   { label: 'FAQ', path: '/faq' },
   { label: 'Əlaqə', path: '/contact' },
 ]
@@ -69,7 +68,6 @@ export default function Header() {
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
 
-  // Language
   const [languageOpen, setLanguageOpen] = useState(false)
   const [language, setLanguage] = useState(
     () => localStorage.getItem('site-language') || 'AZ'
@@ -94,6 +92,7 @@ export default function Header() {
   const closeMenus = () => {
     setMenuOpen(false)
     setCategoriesOpen(false)
+    setLanguageOpen(false)
   }
 
   const changeLanguage = (code) => {
@@ -127,6 +126,41 @@ export default function Header() {
     event.target.value = ''
   }
 
+  // Ana səhifədə RFQ bölməsinə keçid
+  const handleProcessNavigation = (event) => {
+    event.preventDefault()
+    closeMenus()
+
+    if (location.pathname !== '/') {
+      navigate('/#home-process')
+      return
+    }
+
+    document.getElementById('home-process')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+
+    window.history.replaceState(null, '', '/#home-process')
+  }
+
+  // Başqa səhifədən ana səhifəyə gələndə bölməyə sürüş
+  useEffect(() => {
+    if (location.pathname !== '/') return
+    if (location.hash !== '#home-process') return
+
+    const scrollToProcess = () => {
+      document.getElementById('home-process')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    }
+
+    const timer = setTimeout(scrollToProcess, 150)
+
+    return () => clearTimeout(timer)
+  }, [location.pathname, location.hash])
+
   const productsActive =
     location.pathname === '/products' ||
     location.pathname.startsWith('/products/')
@@ -148,7 +182,6 @@ export default function Header() {
 
             <span className="site-header__top-divider" />
 
-            {/* LANGUAGE SELECTOR */}
             <div className="site-header__language">
               <button
                 type="button"
@@ -391,6 +424,22 @@ export default function Header() {
 
               {/* MAIN LINKS */}
               {NAV_LINKS.map((item) => {
+                const isProcessLink =
+                  item.path === '/#home-process'
+
+                if (isProcessLink) {
+                  return (
+                    <a
+                      key={item.path}
+                      href="/#home-process"
+                      onClick={handleProcessNavigation}
+                      className="site-header__nav-link"
+                    >
+                      {item.label}
+                    </a>
+                  )
+                }
+
                 const active =
                   location.pathname === item.path ||
                   location.pathname.startsWith(`${item.path}/`)

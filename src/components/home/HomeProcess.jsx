@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
@@ -34,13 +33,20 @@ const PROCESS_STEPS = [
 
 export default function HomeProcess() {
   return (
-    <section className="home-process" aria-labelledby="home-process-title">
+    <section
+      id="home-process"
+      className="home-process"
+      aria-labelledby="home-process-title"
+    >
       <div className="home-process__shell">
         <div className="home-process__content">
-          <span className="home-process__accent-line" aria-hidden="true" />
+          <span
+            className="home-process__accent-line"
+            aria-hidden="true"
+          />
 
           <h2 id="home-process-title">
-            RFQ 
+            RFQ
             <br />
             necə işləyir?
           </h2>
@@ -75,7 +81,10 @@ export default function HomeProcess() {
 
           <div className="home-process__steps">
             {PROCESS_STEPS.map((step) => (
-              <article className="home-process__step" key={step.number}>
+              <article
+                className="home-process__step"
+                key={step.number}
+              >
                 <div className="home-process__paper">
                   <div
                     className="home-process__paper-top"

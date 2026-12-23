@@ -1,8 +1,3 @@
-
-/* =========================================
-   PRODUCT SIDEBAR
-========================================= */
-
 .pc-sidebar {
   width: 100%;
   min-width: 0;
@@ -12,9 +7,9 @@
 .product-filters {
   width: 100%;
   padding: 15px 16px;
-  border: 1px solid #d8dfdc;
-  border-radius: 11px;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .product-filters-header {
@@ -23,37 +18,40 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 13px;
-  border-bottom: 1px solid #e5eae7;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .product-filters-header h3 {
   margin: 0;
-  color: #17211d;
+  color: var(--color-text);
   font-size: 19px;
-  font-weight: 750;
+  font-weight: var(--font-weight-bold);
 }
 
 .filters-clear {
   padding: 5px 8px;
   border: none;
   background: transparent;
-  color: #087451;
+  color: var(--color-primary);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.filters-clear:hover {
+  color: var(--color-primary-hover);
 }
 
 .filters-empty {
-  color: #78847d;
+  color: var(--color-text-secondary);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: var(--line-height-normal);
 }
-
-/* FILTER GROUP */
 
 .filter-group {
   padding: 13px 0;
-  border-bottom: 1px solid #e5eae7;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .filter-group:last-child {
@@ -69,22 +67,20 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #17211d;
+  color: var(--color-text);
   font-size: 14px;
-  font-weight: 750;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
 .filter-arrow {
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-fast);
 }
 
 .filter-arrow.open {
   transform: rotate(180deg);
 }
-
-/* FILTER OPTIONS */
 
 .filter-group-options {
   display: flex;
@@ -97,7 +93,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #34443b;
+  color: var(--color-graphite-light);
   font-size: 13px;
   cursor: pointer;
 }
@@ -116,32 +112,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #929e97;
-  border-radius: 4px;
-  transition: 0.2s ease;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
 }
 
 .filter-option input:checked + .filter-checkbox {
-  background: #087b5b;
-  border-color: #087b5b;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .filter-option input:checked + .filter-checkbox::after {
   content: "✓";
-  color: #fff;
+  color: var(--color-text-inverse);
   font-size: 13px;
 }
 
 .filter-option input:focus-visible + .filter-checkbox {
-  outline: 3px solid rgba(8, 123, 91, 0.2);
+  outline: 3px solid rgba(28, 86, 57, 0.2);
   outline-offset: 2px;
 }
 
 .filter-option:hover .filter-option-label {
-  color: #087451;
+  color: var(--color-primary);
 }
 
 .filters-empty-options {
-  color: #8a9690;
+  color: var(--color-text-muted);
   font-size: 12px;
 }

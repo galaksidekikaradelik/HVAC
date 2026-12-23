@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 export default function FilterGroup({
@@ -9,7 +8,7 @@ export default function FilterGroup({
   const [expanded, setExpanded] = useState(true);
   const [showAll, setShowAll] = useState(false);
 
-  const options = filter.options || [];
+  const options = filter?.options || [];
 
   if (!options.length) return null;
 
@@ -22,13 +21,14 @@ export default function FilterGroup({
       <button
         type="button"
         className="filter-group-header"
-        onClick={() => setExpanded(!expanded)}
+        onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
       >
         <span>{filter.label}</span>
 
         <span
           className={`filter-arrow ${expanded ? "open" : ""}`}
+          aria-hidden="true"
         >
           ⌄
         </span>
@@ -36,7 +36,6 @@ export default function FilterGroup({
 
       {expanded && (
         <div className="filter-group-options">
-
           {visibleOptions.map((option) => {
             const value =
               typeof option === "string"
@@ -58,9 +57,7 @@ export default function FilterGroup({
                 <input
                   type="checkbox"
                   checked={checked}
-                  onChange={() =>
-                    onChange(filter.key, value)
-                  }
+                  onChange={() => onChange?.(filter.key, value)}
                 />
 
                 <span className="filter-checkbox" />
@@ -76,14 +73,13 @@ export default function FilterGroup({
             <button
               type="button"
               className="filter-show-more"
-              onClick={() => setShowAll(!showAll)}
+              onClick={() => setShowAll((prev) => !prev)}
             >
               {showAll
                 ? "Daha az göstər"
                 : `Daha çox göstər (+${options.length - 6})`}
             </button>
           )}
-
         </div>
       )}
     </section>

@@ -22,15 +22,18 @@ import { CATALOG_PRODUCTS } from "../data/catalogProducts";
 import ProductFilters from "../components/product/ProductFilters";
 import ProductCard from "../components/product/ProductCard";
 
-
+// Bütün əsas kateqoriyaların adları və slug-ları
 const MAIN_CATEGORIES = [
-  { title: "Kompressorlar", slug: "kompressorlar" },
   {
-    title: "Soyuducu kontur",
+    title: "Kompressorlar",
+    slug: "kompressorlar",
+  },
+  {
+    title: "Soyuducu kontur komponentləri",
     slug: "soyuducu-kontur-komponentleri",
   },
   {
-    title: "Elektrik hissələri",
+    title: "Elektron kartlar və elektrik hissələri",
     slug: "elektron-kartlar-elektrik-hisseleri",
   },
   {
@@ -45,10 +48,31 @@ const MAIN_CATEGORIES = [
     title: "İstilik mübadilə aparatları",
     slug: "istilik-mubadile-aparatlari",
   },
+  {
+    title: "Filtrlər və hava komponentləri",
+    slug: "filtrler-ve-hava-komponentleri",
+  },
+  {
+    title: "Nasoslar və hidronika",
+    slug: "nasoslar-ve-hidronika",
+  },
+  {
+    title: "Qazan və isitmə ehtiyat hissələri",
+    slug: "qazan-ve-isitma-ehtiyat-hisseleri",
+  },
+  {
+    title: "Kondensat və drenaj sistemləri",
+    slug: "kondensat-ve-drenaj-sistemleri",
+  },
+  {
+    title: "Korpus və konstruktiv OEM hissələr",
+    slug: "korpus-ve-konstruktiv-oem-hisseler",
+  },
+  {
+    title: "Servis və ölçü avadanlıqları",
+    slug: "servis-ve-olcu-avadanliqlari",
+  },
 ];
-
-
-
 
 function normalize(value = "") {
   return String(value)
@@ -58,6 +82,15 @@ function normalize(value = "") {
     .trim();
 }
 
+// Kateqoriya adı tapılmadıqda slug-ı oxunaqlı formaya salır
+function formatCategoryTitle(slug = "") {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toLocaleUpperCase("az") + word.slice(1))
+    .join(" ");
+}
+
 export default function ProductCategory() {
   const navigate = useNavigate();
   const { slug, "*": wildcard } = useParams();
@@ -65,11 +98,15 @@ export default function ProductCategory() {
   const [view, setView] = useState("grid");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
-  const [ setRfq] = useState([]);
+
+  // RFQ setter-i düzgün indeksdən götürülür
+  const [, setRfq] = useState([]);
+
   const [compare, setCompare] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState({});
 
   const pathParts = (wildcard || "").split("/").filter(Boolean);
+
   const groupSlug = pathParts[0] || "";
   const childSlug = pathParts[1] || "";
 
@@ -81,10 +118,13 @@ export default function ProductCategory() {
     : null;
 
   const categoryTitle =
-    MAIN_CATEGORIES.find((item) => item.slug === slug)?.title || slug;
+    MAIN_CATEGORIES.find((item) => item.slug === slug)?.title ||
+    formatCategoryTitle(slug);
 
-
-
+  const pageTitle =
+    activeChild?.title ||
+    activeGroup?.title ||
+    categoryTitle;
 
   useEffect(() => {
     setSelectedFilters({});
@@ -140,7 +180,7 @@ export default function ProductCategory() {
   const filteredProducts = useMemo(() => {
     let result = [...scopedProducts];
 
-    // Search
+    // Axtarış
     if (search.trim()) {
       const query = normalize(search);
 
@@ -156,6 +196,7 @@ export default function ProductCategory() {
             product.description,
             product.compressorType,
             product.refrigerant,
+            product.productType,
           ]
             .filter(Boolean)
             .join(" ")
@@ -163,7 +204,7 @@ export default function ProductCategory() {
       );
     }
 
-    // Filters
+    // Filterlər
     Object.entries(selectedFilters).forEach(([key, values]) => {
       if (!values?.length) return;
 
@@ -182,13 +223,19 @@ export default function ProductCategory() {
 
         const productValue = product[key] ?? "";
 
+        const normalizedProductValue = Array.isArray(productValue)
+          ? productValue.map(normalize)
+          : [normalize(productValue)];
+
         return values.some((value) =>
-          normalize(productValue).includes(normalize(value))
+          normalizedProductValue.some((item) =>
+            item.includes(normalize(value))
+          )
         );
       });
     });
 
-    // Sorting
+    // Sıralama
     if (sort === "name") {
       result.sort((a, b) =>
         (a.title || a.name || "").localeCompare(
@@ -210,7 +257,7 @@ export default function ProductCategory() {
     );
   };
 
-  // Compare
+  // Müqayisə
   const toggleCompare = (product) => {
     setCompare((previous) =>
       previous.some((item) => item.id === product.id)
@@ -220,7 +267,8 @@ export default function ProductCategory() {
   };
 
   const activeFilterCount = Object.values(selectedFilters).reduce(
-    (total, values) => total + (values?.length || 0),
+    (total, values) =>
+      total + (Array.isArray(values) ? values.length : 0),
     0
   );
 
@@ -232,26 +280,17 @@ export default function ProductCategory() {
         <nav className="pc-breadcrumb">
           <Link to="/">Ana səhifə</Link>
           <ChevronRight size={15} />
+
           <Link to="/products">Məhsullar</Link>
           <ChevronRight size={15} />
-          <span>
-            {activeChild?.title ||
-              activeGroup?.title ||
-              categoryTitle}
-          </span>
+
+          <span>{pageTitle}</span>
         </nav>
 
         {/* Category heading */}
         <section className="pc-category-heading">
-          <h1>
-            {activeChild?.title ||
-              activeGroup?.title ||
-              categoryTitle}
-          </h1>
-
+          <h1>{pageTitle}</h1>
         </section>
-
-        
 
         {/* Main layout */}
         <div className="pc-layout">
@@ -270,8 +309,6 @@ export default function ProductCategory() {
           {/* Main products */}
           <main className="pc-main">
 
-            {/* Search */}
-            
             {/* Toolbar */}
             <div className="pc-toolbar">
               <div className="pc-results-count">
