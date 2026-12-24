@@ -264,7 +264,7 @@
   }
 },
 "oemCrossReference": {
-  "title": "OEM Cross Reference",
+  "title": "OEM koduna görə analoq axtarışı",
   "description": "Əvəzləyici ehtiyat hissələrinin kodlarını tapın, uyğunluqları yoxlayın və SpareHVAC-dan qiymət təklifi əldə edin.",
   "formTitle": "Hissə kodlarını axtarın",
   "partNumberLabel": "OEM / İstehsalçı hissə kodu",
