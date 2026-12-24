@@ -10,6 +10,7 @@ export async function createQuoteRequest({
   partCode,
   message,
   attachment,
+  t = (key, options) => options?.defaultValue || key,
 }) {
   const formData = new FormData()
 
@@ -35,7 +36,9 @@ export async function createQuoteRequest({
     )
   } catch {
     throw new Error(
-      'Serverlə əlaqə qurulmadı. Bir az sonra yenidən cəhd edin.'
+      t('quoteApi.connectionError', {
+        defaultValue: 'Serverlə əlaqə qurulmadı. Bir az sonra yenidən cəhd edin.',
+      })
     )
   }
 
@@ -46,7 +49,9 @@ export async function createQuoteRequest({
   if (!response.ok) {
     throw new Error(
       result.message ||
-      'Sorğu göndərilərkən xəta baş verdi.'
+      t('quoteApi.submitError', {
+        defaultValue: 'Sorğu göndərilərkən xəta baş verdi.',
+      })
     )
   }
 

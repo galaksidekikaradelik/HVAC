@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Phone, Mail, MapPin, ArrowRight, Wrench } from 'lucide-react'
 import CtaBanner from '../components/ui/CtaBanner'
 import '../style/pages/contact.css'
@@ -8,27 +9,27 @@ const contactInfo = [
   {
     icon: Phone,
     value: '+994 50 201 83 93',
-    label: 'Zəng edin',
+    labelKey: 'phone',
     href: 'tel:+994502018393',
   },
   {
     icon: Mail,
     value: 'info@aeroclima.az',
-    label: 'E-poçt',
+    labelKey: 'email',
     href: 'mailto:info@aeroclima.az',
   },
   {
     icon: MapPin,
     value: 'Bakı, Azərbaycan',
-    label: 'Ünvan',
+    labelKey: 'address',
   },
 ]
 
 const requestTypes = [
-  'Qiymət təklifi (RFQ)',
-  'Texniki dəstək',
-  'Məhsul uyğunluğu',
-  'Digər',
+  'rfq',
+  'technical',
+  'compatibility',
+  'other',
 ]
 
 const initialForm = {
@@ -41,6 +42,8 @@ const initialForm = {
 }
 
 export default function Contact() {
+  const { t } = useTranslation()
+
   const [form, setForm] = useState(initialForm)
   const [status, setStatus] = useState('idle')
 
@@ -56,7 +59,6 @@ export default function Contact() {
     setStatus('sending')
 
     try {
-
       await new Promise((resolve) => setTimeout(resolve, 600))
 
       setForm(initialForm)
@@ -73,19 +75,13 @@ export default function Contact() {
         {/* HERO */}
         <section className="contact-hero">
           <div className="contact-hero-content">
-
-
             <h1>
-              Bizimlə <span>əlaqə</span>
+              {t('contact.heroTitle')}{' '}
+              <span>{t('contact.heroTitleHighlight')}</span>
             </h1>
 
-            <p>
-              Sualınız, qiymət sorğunuz və ya texniki dəstək
-              ehtiyacınız varsa, komandamız sizin üçün buradadır.
-            </p>
+            <p>{t('contact.heroDescription')}</p>
           </div>
-
-          
         </section>
 
         <div className="contact-stack">
@@ -95,11 +91,11 @@ export default function Contact() {
 
             {/* CONTACT INFO */}
             <aside className="contact-card">
-              <h2>Bizimlə əlaqə</h2>
+              <h2>{t('contact.infoTitle')}</h2>
 
               <ul className="contact-info">
-                {contactInfo.map(({ icon: Icon, value, label, href }) => (
-                  <li key={label}>
+                {contactInfo.map(({ icon: Icon, value, labelKey, href }) => (
+                  <li key={labelKey}>
                     <span className="contact-icon-circle">
                       <Icon size={22} />
                     </span>
@@ -113,7 +109,7 @@ export default function Contact() {
                         <strong>{value}</strong>
                       )}
 
-                      <small>{label}</small>
+                      <small>{t(`contact.infoLabels.${labelKey}`)}</small>
                     </div>
                   </li>
                 ))}
@@ -122,12 +118,12 @@ export default function Contact() {
 
             {/* FORM */}
             <section className="contact-card" id="sorgu-formu">
-              <h2>Sorğu göndərin</h2>
+              <h2>{t('contact.formTitle')}</h2>
 
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="contact-field">
                   <label htmlFor="name">
-                    Ad və soyad <span>*</span>
+                    {t('contact.fields.name')} <span>*</span>
                   </label>
 
                   <input
@@ -143,7 +139,7 @@ export default function Contact() {
 
                 <div className="contact-field">
                   <label htmlFor="company">
-                    Şirkət <span>*</span>
+                    {t('contact.fields.company')} <span>*</span>
                   </label>
 
                   <input
@@ -159,7 +155,7 @@ export default function Contact() {
 
                 <div className="contact-field">
                   <label htmlFor="email">
-                    E-poçt <span>*</span>
+                    {t('contact.fields.email')} <span>*</span>
                   </label>
 
                   <input
@@ -175,7 +171,7 @@ export default function Contact() {
 
                 <div className="contact-field">
                   <label htmlFor="phone">
-                    Telefon <span>*</span>
+                    {t('contact.fields.phone')} <span>*</span>
                   </label>
 
                   <input
@@ -191,7 +187,7 @@ export default function Contact() {
 
                 <div className="contact-field contact-field--full">
                   <label htmlFor="type">
-                    Sorğu növü <span>*</span>
+                    {t('contact.fields.type')} <span>*</span>
                   </label>
 
                   <select
@@ -202,12 +198,12 @@ export default function Contact() {
                     required
                   >
                     <option value="" disabled>
-                      Seçim edin
+                      {t('contact.selectPlaceholder')}
                     </option>
 
                     {requestTypes.map((type) => (
                       <option key={type} value={type}>
-                        {type}
+                        {t(`contact.requestTypes.${type}`)}
                       </option>
                     ))}
                   </select>
@@ -215,13 +211,13 @@ export default function Contact() {
 
                 <div className="contact-field contact-field--full">
                   <label htmlFor="message">
-                    Mesaj <span>*</span>
+                    {t('contact.fields.message')} <span>*</span>
                   </label>
 
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="Nə axtardığınızı qısa qeyd edin..."
+                    placeholder={t('contact.messagePlaceholder')}
                     value={form.message}
                     onChange={handleChange}
                     required
@@ -234,8 +230,8 @@ export default function Contact() {
                   disabled={status === 'sending'}
                 >
                   {status === 'sending'
-                    ? 'Göndərilir...'
-                    : 'Sorğunu göndər'}
+                    ? t('contact.sending')
+                    : t('contact.submit')}
 
                   <ArrowRight size={18} />
                 </button>
@@ -245,7 +241,7 @@ export default function Contact() {
                     className="contact-status contact-status--ok"
                     role="status"
                   >
-                    Sorğunuz göndərildi. Tezliklə sizinlə əlaqə saxlayacağıq.
+                    {t('contact.successMessage')}
                   </p>
                 )}
 
@@ -254,7 +250,7 @@ export default function Contact() {
                     className="contact-status contact-status--err"
                     role="alert"
                   >
-                    Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.
+                    {t('contact.errorMessage')}
                   </p>
                 )}
               </form>
@@ -264,12 +260,12 @@ export default function Contact() {
           {/* MAP */}
           <section className="contact-map">
             <div className="contact-map__text">
-              <p>Ünvanımız</p>
-              <strong>Bakı, Azərbaycan</strong>
+              <p>{t('contact.mapTitle')}</p>
+              <strong>{t('contact.mapAddress')}</strong>
             </div>
 
             <iframe
-              title="Bakı xəritəsi"
+              title={t('contact.mapIframeTitle')}
               src="https://www.google.com/maps?q=Baku,+Azerbaijan&z=11&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -279,9 +275,9 @@ export default function Contact() {
           {/* CTA */}
           <CtaBanner
             icon={Wrench}
-            title="Texniki dəstəyə ehtiyacınız var?"
-            text="Komandamız uyğunluq yoxlaması, OEM alternativləri və RFQ prosesi üzrə sizə kömək etməyə hazırdır."
-            label="Qiymət təklifi al"
+            title={t('contact.cta.title')}
+            text={t('contact.cta.text')}
+            label={t('contact.cta.label')}
             to="#sorgu-formu"
           />
 

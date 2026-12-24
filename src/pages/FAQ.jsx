@@ -1,44 +1,69 @@
 
-import { useState } from 'react'
-import {
-  Search,
-  ChevronDown,
-  Headphones,
-  X,
-} from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Search, ChevronDown } from 'lucide-react'
 
-import CtaBanner from '../components/ui/CtaBanner'
 import { faqCategories, faqData } from '../data/faqData'
-
 import '../style/pages/faq.css'
 
 export default function FAQ() {
+  const { t, i18n } = useTranslation()
+
   const [activeCategory, setActiveCategory] = useState('all')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [openQuestion, setOpenQuestion] = useState(null)
+  const [search, setSearch] = useState('')
+  const [openFaq, setOpenFaq] = useState(null)
 
-  const filteredFAQs = faqData.filter((faq) => {
-    const matchesCategory =
-      activeCategory === 'all' ||
-      faq.category === activeCategory
+  const currentLanguage = i18n.resolvedLanguage || i18n.language
 
-    const query = searchQuery.toLowerCase().trim()
+  const translatedCategories = useMemo(() => {
+    return faqCategories.map((category) => ({
+      ...category,
+      label: t(`faq.categories.${category.key}`, {
+        defaultValue: '',
+      }),
+    }))
+  }, [t, currentLanguage])
 
-    const matchesSearch =
-      faq.question.toLowerCase().includes(query) ||
-      faq.answer.toLowerCase().includes(query)
+  const translatedFaqs = useMemo(() => {
+    return faqData.map((item) => ({
+      ...item,
+      question: t(`faq.items.${item.key}.question`, {
+        defaultValue: '',
+      }),
+      answer: t(`faq.items.${item.key}.answer`, {
+        defaultValue: '',
+      }),
+    }))
+  }, [t, currentLanguage])
 
-    return matchesCategory && matchesSearch
-  })
+  const filteredFaqs = useMemo(() => {
+    const searchTerm = search.trim().toLocaleLowerCase()
 
-  const handleCategoryChange = (category) => {
-    setActiveCategory(category)
-    setOpenQuestion(null)
+    return translatedFaqs.filter((item) => {
+      const matchesCategory =
+        activeCategory === 'all' ||
+        item.category === activeCategory
+
+      const question = String(item.question || '').toLocaleLowerCase()
+      const answer = String(item.answer || '').toLocaleLowerCase()
+
+      const matchesSearch =
+        !searchTerm ||
+        question.includes(searchTerm) ||
+        answer.includes(searchTerm)
+
+      return matchesCategory && matchesSearch
+    })
+  }, [translatedFaqs, activeCategory, search])
+
+  const toggleFaq = (id) => {
+    setOpenFaq((current) => (current === id ? null : id))
   }
 
-  const handleSearch = (value) => {
-    setSearchQuery(value)
-    setOpenQuestion(null)
+  const clearSearch = () => {
+    setSearch('')
+    setActiveCategory('all')
+    setOpenFaq(null)
   }
 
   return (
@@ -48,51 +73,57 @@ export default function FAQ() {
         <section className="faq-hero">
           <div className="faq-hero__content">
 
-
             <h1 className="faq-hero__title">
-              Tez-tez verilən <span>suallar</span>
+              {t('faq.pageTitle')}
             </h1>
 
             <p className="faq-hero__description">
-              SpareHVAC məhsulları, sifariş prosesi və texniki
-              dəstək haqqında ən çox verilən suallara cavab tapın.
+              {t('faq.pageDescription')}
             </p>
 
             <div className="faq-search">
-              <Search size={21} />
+              <Search size={19} />
 
               <input
                 type="text"
-                placeholder="Sualınızı axtarın..."
-                value={searchQuery}
-                onChange={(e) => handleSearch(e.target.value)}
-                aria-label="FAQ suallarında axtarış"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setOpenFaq(null)
+                }}
+                placeholder={t('faq.searchPlaceholder')}
+                aria-label={t('faq.searchPlaceholder')}
               />
 
-              {searchQuery && (
+              {search && (
                 <button
                   type="button"
                   className="faq-search__clear"
-                  onClick={() => handleSearch('')}
-                  aria-label="Axtarışı təmizlə"
+                  onClick={() => setSearch('')}
+                  aria-label={t('faq.clearSearch')}
                 >
-                  <X size={18} />
+                  ×
                 </button>
               )}
             </div>
+
           </div>
         </section>
 
         <section className="faq-content">
+
           <div className="faq-categories">
-            {faqCategories.map((category) => (
+            {translatedCategories.map((category) => (
               <button
                 key={category.id}
                 type="button"
                 className={`faq-category ${
                   activeCategory === category.id ? 'active' : ''
                 }`}
-                onClick={() => handleCategoryChange(category.id)}
+                onClick={() => {
+                  setActiveCategory(category.id)
+                  setOpenFaq(null)
+                }}
               >
                 {category.label}
               </button>
@@ -100,45 +131,39 @@ export default function FAQ() {
           </div>
 
           <div className="faq-list">
-            {filteredFAQs.length > 0 ? (
-              filteredFAQs.map((faq, index) => {
-                const isOpen = openQuestion === faq.id
+            {filteredFaqs.length > 0 ? (
+              filteredFaqs.map((item) => {
+                const isOpen = openFaq === item.id
 
                 return (
                   <article
+                    key={item.id}
                     className={`faq-item ${
                       isOpen ? 'faq-item--open' : ''
                     }`}
-                    key={faq.id}
                   >
                     <button
                       type="button"
                       className="faq-item__question"
-                      onClick={() =>
-                        setOpenQuestion(isOpen ? null : faq.id)
-                      }
+                      onClick={() => toggleFaq(item.id)}
                       aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${faq.id}`}
                     >
                       <span className="faq-item__number">
-                        {String(index + 1).padStart(2, '0')}
+                        {String(item.id).padStart(2, '0')}
                       </span>
 
                       <span className="faq-item__title">
-                        {faq.question}
+                        {item.question}
                       </span>
 
                       <span className="faq-item__icon">
-                        <ChevronDown size={21} />
+                        <ChevronDown size={18} />
                       </span>
                     </button>
 
                     {isOpen && (
-                      <div
-                        className="faq-item__answer"
-                        id={`faq-answer-${faq.id}`}
-                      >
-                        <p>{faq.answer}</p>
+                      <div className="faq-item__answer">
+                        <p>{item.answer}</p>
                       </div>
                     )}
                   </article>
@@ -146,40 +171,24 @@ export default function FAQ() {
               })
             ) : (
               <div className="faq-empty">
-                <Search size={32} />
+                <Search size={28} />
 
-                <h3>Heç bir nəticə tapılmadı</h3>
+                <h3>{t('faq.emptyTitle')}</h3>
 
-                <p>
-                  Axtarış sözünü dəyişdirin və ya başqa
-                  kateqoriya seçin.
-                </p>
+                <p>{t('faq.noResults')}</p>
 
                 <button
                   type="button"
                   className="faq-empty__button"
-                  onClick={() => {
-                    handleSearch('')
-                    handleCategoryChange('all')
-                  }}
+                  onClick={clearSearch}
                 >
-                  Bütün sualları göstər
+                  {t('faq.clearFilters')}
                 </button>
               </div>
             )}
           </div>
-        </section>
 
-        <section className="faq-cta">
-          <CtaBanner
-            icon={Headphones}
-            title="Sualınıza cavab tapa bilmədiniz?"
-            text="Komandamızla əlaqə saxlayın. Sizə uyğun ehtiyat hissəsinin tapılmasında kömək etməyə hazırıq."
-            label="Bizimlə əlaqə saxlayın"
-            to="/contact"
-          />
         </section>
-
       </div>
     </main>
   )

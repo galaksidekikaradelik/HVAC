@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
 import {
@@ -24,6 +25,7 @@ import { PRODUCT_CATEGORIES } from "../data/productCategories";
 import "../style/pages/product-detail.css";
 
 const ProductDetail = () => {
+  const { t } = useTranslation();
   const { slug, id } = useParams();
 
   const [quantity, setQuantity] = useState(1);
@@ -69,16 +71,13 @@ const ProductDetail = () => {
         <div className="pd-not-found">
           <Package size={48} />
 
-          <h1>Məhsul tapılmadı</h1>
+          <h1>{t("productDetail.notFound.title")}</h1>
 
-          <p>
-            Axtardığınız məhsul mövcud deyil və ya
-            kataloqdan çıxarılıb.
-          </p>
+          <p>{t("productDetail.notFound.description")}</p>
 
           <Link to="/products" className="pd-primary-button">
             <ArrowLeft size={18} />
-            Məhsullara qayıt
+            {t("productDetail.notFound.back")}
           </Link>
         </div>
       </main>
@@ -86,17 +85,16 @@ const ProductDetail = () => {
   }
 
   const productName =
-    product.title || product.name || "Məhsul";
+    product.title || product.name || t("productDetail.productFallback");
 
   const brand = product.brand || "";
-
   const model = product.model || "";
 
   const mpn =
     product.oemCode ||
     product.mpn ||
     product.model ||
-    "Sorğu əsasında";
+    t("productDetail.mpnOnRequest");
 
   const images = product.images?.length
     ? product.images
@@ -118,7 +116,9 @@ const ProductDetail = () => {
         ).map(([label, value]) => ({ label, value }));
 
   const categoryName =
-    category?.name || category?.title || "Məhsullar";
+    category?.name ||
+    category?.title ||
+    t("productDetail.categoryFallback");
 
   const categoryLink = product.categorySlug
     ? `/products/category/${product.categorySlug}`
@@ -133,10 +133,10 @@ const ProductDetail = () => {
   const availability =
     product.availability === "in_stock" ||
     product.stock === true
-      ? "Stokda"
+      ? t("productDetail.availability.inStock")
       : product.availability === "Sifarişlə"
-        ? "Sifarişlə"
-        : product.availability || "Sorğu əsasında";
+        ? t("productDetail.availability.onOrder")
+        : product.availability || t("productDetail.availability.onRequest");
 
   const increaseQuantity = () => {
     setQuantity((current) => Math.min(current + 1, 999));
@@ -158,9 +158,9 @@ const ProductDetail = () => {
   };
 
   const summarySpecs = [
-    ["Kompressor tipi", product.compressorType],
-    ["Soyuducu agent", product.refrigerant],
-    ["Model", model],
+    [t("productDetail.summary.compressorType"), product.compressorType],
+    [t("productDetail.summary.refrigerant"), product.refrigerant],
+    [t("productDetail.summary.model"), model],
   ].filter(([, value]) => value);
 
   const changeImage = (direction) => {
@@ -175,13 +175,14 @@ const ProductDetail = () => {
       <div className="pd-container">
 
         {/* Breadcrumb */}
-
         <nav className="pd-breadcrumb">
-          <Link to="/">Ana səhifə</Link>
+          <Link to="/">{t("productDetail.breadcrumb.home")}</Link>
 
           <ChevronRight size={15} />
 
-          <Link to="/products">Məhsullar</Link>
+          <Link to="/products">
+            {t("productDetail.breadcrumb.products")}
+          </Link>
 
           <ChevronRight size={15} />
 
@@ -193,15 +194,11 @@ const ProductDetail = () => {
         </nav>
 
         {/* Main product section */}
-
         <section className="pd-product-layout">
 
           {/* Product gallery */}
-
           <div className="pd-gallery">
-
             <div className="pd-gallery-main">
-
               {product.badge && (
                 <span className="pd-product-badge">
                   {product.badge}
@@ -225,7 +222,7 @@ const ProductDetail = () => {
                     type="button"
                     className="pd-gallery-arrow pd-gallery-prev"
                     onClick={() => changeImage(-1)}
-                    aria-label="Əvvəlki şəkil"
+                    aria-label={t("productDetail.gallery.previous")}
                   >
                     <ArrowLeft size={19} />
                   </button>
@@ -234,7 +231,7 @@ const ProductDetail = () => {
                     type="button"
                     className="pd-gallery-arrow pd-gallery-next"
                     onClick={() => changeImage(1)}
-                    aria-label="Növbəti şəkil"
+                    aria-label={t("productDetail.gallery.next")}
                   >
                     <ArrowRight size={19} />
                   </button>
@@ -244,39 +241,36 @@ const ProductDetail = () => {
 
             {images.length > 1 && (
               <div className="pd-gallery-thumbnails">
-
                 {images.map((image, index) => (
                   <button
                     type="button"
                     key={image + index}
-                    className={
-                      activeImage === index ? "active" : ""
-                    }
+                    className={activeImage === index ? "active" : ""}
                     onClick={() => setActiveImage(index)}
-                    aria-label={`Şəkil ${index + 1}`}
+                    aria-label={t("productDetail.gallery.imageNumber", {
+                      number: index + 1,
+                    })}
                   >
                     <img
                       src={image}
-                      alt={`${productName} ${index + 1}`}
+                      alt={t("productDetail.gallery.imageAlt", {
+                        name: productName,
+                        number: index + 1,
+                      })}
                     />
                   </button>
                 ))}
-
               </div>
             )}
 
             <div className="pd-gallery-caption">
-              Nümunə şəkil
+              {t("productDetail.gallery.sampleImage")}
             </div>
           </div>
 
           {/* Product information */}
-
           <div className="pd-information">
-
-            <div className="pd-brand">
-              {brand}
-            </div>
+            <div className="pd-brand">{brand}</div>
 
             <h1>
               {brand ? `${brand} ` : ""}
@@ -285,7 +279,7 @@ const ProductDetail = () => {
             </h1>
 
             <div className="pd-mpn">
-              <span>MPN:</span>
+              <span>{t("productDetail.mpnLabel")}</span>
 
               <div className="pd-mpn-value">
                 <strong>{mpn}</strong>
@@ -293,8 +287,8 @@ const ProductDetail = () => {
                 <button
                   type="button"
                   onClick={copyMPN}
-                  aria-label="MPN kodunu kopyala"
-                  title="Kopyala"
+                  aria-label={t("productDetail.copyMpnAria")}
+                  title={t("productDetail.copy")}
                 >
                   {copied ? (
                     <Check size={17} />
@@ -306,10 +300,8 @@ const ProductDetail = () => {
             </div>
 
             {/* Main specifications */}
-
             {summarySpecs.length > 0 && (
               <div className="pd-spec-summary">
-
                 {summarySpecs.map(([label, value]) => (
                   <div
                     className="pd-spec-summary-row"
@@ -319,17 +311,14 @@ const ProductDetail = () => {
                     <strong>{value}</strong>
                   </div>
                 ))}
-
               </div>
             )}
 
             {/* Product actions */}
-
             <div className="pd-product-links">
-
               <Link to={contactLink}>
                 <Grid2X2 size={19} />
-                Cihaz uyğunluğunu yoxla
+                {t("productDetail.checkCompatibility")}
               </Link>
 
               <button
@@ -337,9 +326,8 @@ const ProductDetail = () => {
                 onClick={() => setActiveTab("alternatives")}
               >
                 <Scale size={19} />
-                Müqayisəyə əlavə et
+                {t("productDetail.compare")}
               </button>
-
             </div>
 
             {product.description && (
@@ -347,93 +335,71 @@ const ProductDetail = () => {
                 {product.description}
               </p>
             )}
-
           </div>
 
           {/* RFQ panel */}
-
           <aside className="pd-quote-panel">
-
             <div className="pd-quote-heading">
-              <h2>Qiymət təklifi al</h2>
+              <h2>{t("productDetail.quote.title")}</h2>
 
               <span className="pd-order-badge">
-                Sifarişlə
+                {t("productDetail.availability.onOrder")}
               </span>
             </div>
 
             <p className="pd-quote-description">
-              Qiymət və çatdırılma müddəti təklifdə
-              göstəriləcək.
+              {t("productDetail.quote.description")}
             </p>
 
             <label htmlFor="pd-quantity">
-              Miqdar
+              {t("productDetail.quantity")}
             </label>
 
             <div className="pd-quantity-control">
-
               <button
                 type="button"
                 onClick={decreaseQuantity}
-                aria-label="Azalt"
+                aria-label={t("productDetail.decrease")}
               >
                 <Minus size={18} />
               </button>
 
-              <span id="pd-quantity">
-                {quantity}
-              </span>
+              <span id="pd-quantity">{quantity}</span>
 
               <button
                 type="button"
                 onClick={increaseQuantity}
-                aria-label="Artır"
+                aria-label={t("productDetail.increase")}
               >
                 <Plus size={18} />
               </button>
-
             </div>
 
-            <Link
-              to={contactLink}
-              className="pd-rfq-button"
-            >
+            <Link to={contactLink} className="pd-rfq-button">
               <ShoppingBag size={19} />
-              Qiymət təklifi al
+              {t("productDetail.quote.getQuote")}
             </Link>
 
-            <Link
-              to={contactLink}
-              className="pd-rfq-secondary"
-            >
+            <Link to={contactLink} className="pd-rfq-secondary">
               <FileText size={19} />
-              Sorğu siyahısına əlavə et
+              {t("productDetail.quote.addToRequest")}
             </Link>
 
-            <Link
-              to={contactLink}
-              className="pd-quote-note"
-            >
+            <Link to={contactLink} className="pd-quote-note">
               <MessageCircle size={18} />
-              Qeyd əlavə et
+              {t("productDetail.quote.addNote")}
             </Link>
 
             <div className="pd-availability">
               <span className="pd-availability-dot" />
               {availability}
             </div>
-
           </aside>
-
         </section>
 
         {/* Product details tabs */}
-
         <section className="pd-details-section">
-
           <div className="pd-tabs">
-
             <button
               type="button"
               className={
@@ -441,7 +407,7 @@ const ProductDetail = () => {
               }
               onClick={() => setActiveTab("specifications")}
             >
-              Texniki göstəricilər
+              {t("productDetail.tabs.specifications")}
             </button>
 
             <button
@@ -451,7 +417,7 @@ const ProductDetail = () => {
               }
               onClick={() => setActiveTab("alternatives")}
             >
-              Uyğun cihazlar və alternativlər
+              {t("productDetail.tabs.alternatives")}
             </button>
 
             <button
@@ -461,21 +427,17 @@ const ProductDetail = () => {
               }
               onClick={() => setActiveTab("documents")}
             >
-              Sənədlər
+              {t("productDetail.tabs.documents")}
             </button>
-
           </div>
 
           {/* Specifications */}
-
           {activeTab === "specifications" && (
             <div className="pd-specifications-content">
-
-              <h2>Texniki göstəricilər</h2>
+              <h2>{t("productDetail.specifications.title")}</h2>
 
               {specs.length > 0 ? (
                 <div className="pd-specifications-table">
-
                   {specs.map((spec, index) => (
                     <div
                       className="pd-specification-row"
@@ -490,45 +452,35 @@ const ProductDetail = () => {
                       </strong>
                     </div>
                   ))}
-
                 </div>
               ) : (
                 <div className="pd-tab-empty">
-                  Texniki göstəricilər əlavə edilməyib.
+                  {t("productDetail.specifications.empty")}
                 </div>
               )}
-
             </div>
           )}
 
           {/* Alternatives */}
-
           {activeTab === "alternatives" && (
             <div className="pd-tab-content">
+              <h3>{t("productDetail.alternatives.title")}</h3>
 
-              <h3>Uyğun cihazlar və alternativlər</h3>
-
-              <p>
-                Bu məhsulun uyğunluğu və alternativ modelləri
-                ilə bağlı məlumat almaq üçün sorğu göndərin.
-              </p>
+              <p>{t("productDetail.alternatives.description")}</p>
 
               <Link
                 to={contactLink}
                 className="pd-outline-button"
               >
-                Uyğunluğu soruş
+                {t("productDetail.alternatives.ask")}
                 <ArrowRight size={17} />
               </Link>
-
             </div>
           )}
 
           {/* Documents */}
-
           {activeTab === "documents" && (
             <div className="pd-tab-content">
-
               {product.documents?.length ? (
                 product.documents.map((document, index) => (
                   <a
@@ -540,46 +492,38 @@ const ProductDetail = () => {
                   >
                     <FileText size={18} />
 
-                    {document.title || "Məhsul sənədi"}
+                    {document.title ||
+                      t("productDetail.documents.fallbackTitle")}
 
                     <ArrowRight size={16} />
                   </a>
                 ))
               ) : (
-                <p>
-                  Bu məhsul üçün sənədlər hələ əlavə edilməyib.
-                </p>
+                <p>{t("productDetail.documents.empty")}</p>
               )}
-
             </div>
           )}
-
         </section>
 
         {/* Related products */}
-
         {relatedProducts.length > 0 && (
           <section className="pd-related">
-
             <div className="pd-related-heading">
-
               <div>
                 <span className="pd-section-eyebrow">
-                  KATALOQ
+                  {t("productDetail.related.eyebrow")}
                 </span>
 
-                <h2>Oxşar məhsullar</h2>
+                <h2>{t("productDetail.related.title")}</h2>
               </div>
 
               <Link to={categoryLink}>
-                Hamısına bax
+                {t("productDetail.related.viewAll")}
                 <ArrowRight size={17} />
               </Link>
-
             </div>
 
             <div className="pd-related-grid">
-
               {relatedProducts.map((item) => (
                 <Link
                   to={`/products/${item.slug || item.id}`}
@@ -606,33 +550,28 @@ const ProductDetail = () => {
                   </h3>
 
                   <span>
-                    Ətraflı
+                    {t("productDetail.related.details")}
                     <ChevronRight size={15} />
                   </span>
-
                 </Link>
               ))}
-
             </div>
-
           </section>
         )}
 
         {/* Mobile RFQ */}
-
         <section className="pd-mobile-rfq">
-
           <div>
-            <small>Miqdar: {quantity}</small>
-            <strong>Qiymət təklifi al</strong>
+            <small>
+              {t("productDetail.quantity")}: {quantity}
+            </small>
+            <strong>{t("productDetail.quote.getQuote")}</strong>
           </div>
 
           <Link to={contactLink}>
-            RFQ göndər
+            {t("productDetail.quote.sendRfq")}
           </Link>
-
         </section>
-
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 
 import { useMemo, useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, Link } from "react-router-dom";
 
 import "../style/pages/product-category.css";
@@ -22,56 +23,19 @@ import { CATALOG_PRODUCTS } from "../data/catalogProducts";
 import ProductFilters from "../components/product/ProductFilters";
 import ProductCard from "../components/product/ProductCard";
 
-// Bütün əsas kateqoriyaların adları və slug-ları
 const MAIN_CATEGORIES = [
-  {
-    title: "Kompressorlar",
-    slug: "kompressorlar",
-  },
-  {
-    title: "Soyuducu kontur komponentləri",
-    slug: "soyuducu-kontur-komponentleri",
-  },
-  {
-    title: "Elektron kartlar və elektrik hissələri",
-    slug: "elektron-kartlar-elektrik-hisseleri",
-  },
-  {
-    title: "Fanlar və mühərriklər",
-    slug: "fanlar-ve-muherrikler",
-  },
-  {
-    title: "Sensorlar və avtomatika",
-    slug: "sensorlar-ve-avtomatika",
-  },
-  {
-    title: "İstilik mübadilə aparatları",
-    slug: "istilik-mubadile-aparatlari",
-  },
-  {
-    title: "Filtrlər və hava komponentləri",
-    slug: "filtrler-ve-hava-komponentleri",
-  },
-  {
-    title: "Nasoslar və hidronika",
-    slug: "nasoslar-ve-hidronika",
-  },
-  {
-    title: "Qazan və isitmə ehtiyat hissələri",
-    slug: "qazan-ve-isitma-ehtiyat-hisseleri",
-  },
-  {
-    title: "Kondensat və drenaj sistemləri",
-    slug: "kondensat-ve-drenaj-sistemleri",
-  },
-  {
-    title: "Korpus və konstruktiv OEM hissələr",
-    slug: "korpus-ve-konstruktiv-oem-hisseler",
-  },
-  {
-    title: "Servis və ölçü avadanlıqları",
-    slug: "servis-ve-olcu-avadanliqlari",
-  },
+  { slug: "kompressorlar", key: "compressors" },
+  { slug: "soyuducu-kontur-komponentleri", key: "refrigeration" },
+  { slug: "elektron-kartlar-elektrik-hisseleri", key: "electronics" },
+  { slug: "fanlar-ve-muherrikler", key: "fans" },
+  { slug: "sensorlar-ve-avtomatika", key: "sensors" },
+  { slug: "istilik-mubadile-aparatlari", key: "heatExchangers" },
+  { slug: "filtrler-ve-hava-komponentleri", key: "filters" },
+  { slug: "nasoslar-ve-hidronika", key: "pumps" },
+  { slug: "qazan-ve-isitma-ehtiyat-hisseleri", key: "boilers" },
+  { slug: "kondensat-ve-drenaj-sistemleri", key: "drainage" },
+  { slug: "korpus-ve-konstruktiv-oem-hisseler", key: "housings" },
+  { slug: "servis-ve-olcu-avadanliqlari", key: "serviceEquipment" },
 ];
 
 function normalize(value = "") {
@@ -82,7 +46,6 @@ function normalize(value = "") {
     .trim();
 }
 
-// Kateqoriya adı tapılmadıqda slug-ı oxunaqlı formaya salır
 function formatCategoryTitle(slug = "") {
   return slug
     .split("-")
@@ -92,6 +55,7 @@ function formatCategoryTitle(slug = "") {
 }
 
 export default function ProductCategory() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { slug, "*": wildcard } = useParams();
 
@@ -99,9 +63,7 @@ export default function ProductCategory() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
 
-  // RFQ setter-i düzgün indeksdən götürülür
   const [, setRfq] = useState([]);
-
   const [compare, setCompare] = useState([]);
   const [selectedFilters, setSelectedFilters] = useState({});
 
@@ -117,14 +79,37 @@ export default function ProductCategory() {
     ? getCategoryChild(slug, groupSlug, childSlug)
     : null;
 
-  const categoryTitle =
-    MAIN_CATEGORIES.find((item) => item.slug === slug)?.title ||
-    formatCategoryTitle(slug);
+  const mainCategory = MAIN_CATEGORIES.find(
+    (item) => item.slug === slug
+  );
 
-  const pageTitle =
-    activeChild?.title ||
-    activeGroup?.title ||
-    categoryTitle;
+  const categoryTitle = mainCategory
+    ? t(`productCategory.categories.${mainCategory.key}`, {
+        defaultValue: formatCategoryTitle(slug),
+      })
+    : formatCategoryTitle(slug);
+
+  const pageTitle = activeChild
+    ? t(`productCategory.tree.${slug}.${groupSlug}.${childSlug}`, {
+        defaultValue: activeChild.title,
+      })
+    : activeGroup
+      ? t(`productCategory.tree.${slug}.${groupSlug}`, {
+          defaultValue: activeGroup.title,
+        })
+      : categoryTitle;
+
+  const translatedGroupTitle = activeGroup
+    ? t(`productCategory.tree.${slug}.${groupSlug}`, {
+        defaultValue: activeGroup.title,
+      })
+    : "";
+
+  const translatedChildTitle = activeChild
+    ? t(`productCategory.tree.${slug}.${groupSlug}.${childSlug}`, {
+        defaultValue: activeChild.title,
+      })
+    : "";
 
   useEffect(() => {
     setSelectedFilters({});
@@ -180,7 +165,6 @@ export default function ProductCategory() {
   const filteredProducts = useMemo(() => {
     let result = [...scopedProducts];
 
-    // Axtarış
     if (search.trim()) {
       const query = normalize(search);
 
@@ -204,7 +188,6 @@ export default function ProductCategory() {
       );
     }
 
-    // Filterlər
     Object.entries(selectedFilters).forEach(([key, values]) => {
       if (!values?.length) return;
 
@@ -235,7 +218,6 @@ export default function ProductCategory() {
       });
     });
 
-    // Sıralama
     if (sort === "name") {
       result.sort((a, b) =>
         (a.title || a.name || "").localeCompare(
@@ -248,7 +230,6 @@ export default function ProductCategory() {
     return result;
   }, [scopedProducts, search, selectedFilters, sort]);
 
-  // RFQ
   const addToRFQ = (product) => {
     setRfq((previous) =>
       previous.some((item) => item.id === product.id)
@@ -257,7 +238,6 @@ export default function ProductCategory() {
     );
   };
 
-  // Müqayisə
   const toggleCompare = (product) => {
     setCompare((previous) =>
       previous.some((item) => item.id === product.id)
@@ -278,10 +258,12 @@ export default function ProductCategory() {
 
         {/* Breadcrumb */}
         <nav className="pc-breadcrumb">
-          <Link to="/">Ana səhifə</Link>
+          <Link to="/">{t("productCategory.breadcrumb.home")}</Link>
           <ChevronRight size={15} />
 
-          <Link to="/products">Məhsullar</Link>
+          <Link to="/products">
+            {t("productCategory.breadcrumb.products")}
+          </Link>
           <ChevronRight size={15} />
 
           <span>{pageTitle}</span>
@@ -313,24 +295,24 @@ export default function ProductCategory() {
             <div className="pc-toolbar">
               <div className="pc-results-count">
                 <strong>
-                  {filteredProducts.length} məhsul tapıldı
+                  {t("productCategory.resultsCount", {
+                    count: filteredProducts.length,
+                  })}
                 </strong>
               </div>
 
               <div className="pc-toolbar-actions">
                 <select
                   value={sort}
-                  onChange={(event) =>
-                    setSort(event.target.value)
-                  }
-                  aria-label="Məhsulları sırala"
+                  onChange={(event) => setSort(event.target.value)}
+                  aria-label={t("productCategory.sortAria")}
                 >
                   <option value="default">
-                    Tövsiyə olunanlar
+                    {t("productCategory.sort.recommended")}
                   </option>
 
                   <option value="name">
-                    Ada görə
+                    {t("productCategory.sort.name")}
                   </option>
                 </select>
 
@@ -338,7 +320,7 @@ export default function ProductCategory() {
                   type="button"
                   className={view === "grid" ? "active" : ""}
                   onClick={() => setView("grid")}
-                  aria-label="Grid görünüş"
+                  aria-label={t("productCategory.viewGrid")}
                 >
                   <Grid2X2 size={19} />
                 </button>
@@ -347,7 +329,7 @@ export default function ProductCategory() {
                   type="button"
                   className={view === "list" ? "active" : ""}
                   onClick={() => setView("list")}
-                  aria-label="List görünüş"
+                  aria-label={t("productCategory.viewList")}
                 >
                   <List size={19} />
                 </button>
@@ -357,7 +339,7 @@ export default function ProductCategory() {
             {/* Active filters */}
             {(activeFilterCount > 0 || activeGroup || activeChild) && (
               <div className="pc-active-filters">
-                <span>Seçilmiş filtrlər:</span>
+                <span>{t("productCategory.activeFilters")}</span>
 
                 {Object.entries(selectedFilters).flatMap(
                   ([key, values]) =>
@@ -379,7 +361,7 @@ export default function ProductCategory() {
                       navigate(`/products/category/${slug}`)
                     }
                   >
-                    {activeGroup.title} ×
+                    {translatedGroupTitle} ×
                   </button>
                 )}
 
@@ -392,7 +374,7 @@ export default function ProductCategory() {
                       )
                     }
                   >
-                    {activeChild.title} ×
+                    {translatedChildTitle} ×
                   </button>
                 )}
 
@@ -400,7 +382,7 @@ export default function ProductCategory() {
                   type="button"
                   onClick={clearFilters}
                 >
-                  Hamısını təmizlə
+                  {t("productCategory.clearAll")}
                 </button>
               </div>
             )}
@@ -410,18 +392,15 @@ export default function ProductCategory() {
               <div className="pc-empty-state">
                 <Search size={35} />
 
-                <h3>Məhsul tapılmadı</h3>
+                <h3>{t("productCategory.empty.title")}</h3>
 
-                <p>
-                  Seçilmiş filterlərə uyğun məhsul yoxdur və ya
-                  bu kateqoriyada məhsullar hələ əlavə edilməyib.
-                </p>
+                <p>{t("productCategory.empty.description")}</p>
 
                 <button
                   type="button"
                   onClick={clearFilters}
                 >
-                  Filterləri təmizlə
+                  {t("productCategory.empty.clearFilters")}
                 </button>
               </div>
             ) : (

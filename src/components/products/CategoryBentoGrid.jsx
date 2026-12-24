@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Package } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 
@@ -16,6 +17,8 @@ const categoryImages = import.meta.glob(
 export default function CategoryBentoGrid({
   categories = PRODUCT_CATEGORIES,
 }) {
+  const { t } = useTranslation()
+
   if (!categories.length) return null
 
   return (
@@ -27,6 +30,16 @@ export default function CategoryBentoGrid({
         const imageSrc = categoryImages[imagePath]
         const isFeatured = index === 0
 
+        const title = t(
+          `categoryBento.categories.${category.slug}.title`,
+          { defaultValue: category.title }
+        )
+
+        const description = t(
+          `categoryBento.categories.${category.slug}.description`,
+          { defaultValue: category.description || '' }
+        )
+
         return (
           <Link
             key={category.id}
@@ -37,7 +50,9 @@ export default function CategoryBentoGrid({
             ]
               .filter(Boolean)
               .join(' ')}
-            aria-label={`${category.title} kateqoriyasına bax`}
+            aria-label={t('categoryBento.viewCategoryAria', {
+              title,
+            })}
           >
             <div className="category-bento__content">
               <span className="category-bento__number">
@@ -45,22 +60,30 @@ export default function CategoryBentoGrid({
               </span>
 
               <h3 className="category-bento__title">
-                {category.title}
+                {title}
               </h3>
 
-              {isFeatured && category.description && (
+              {isFeatured && description && (
                 <p className="category-bento__description">
-                  {category.description}
+                  {description}
                 </p>
               )}
 
               <span className="category-bento__link">
-                <span>{isFeatured ? 'Kateqoriyaya bax' : 'Kəşf et'}</span>
+                <span>
+                  {isFeatured
+                    ? t('categoryBento.viewCategory')
+                    : t('categoryBento.discover')}
+                </span>
+
                 <ArrowUpRight size={16} />
               </span>
             </div>
 
-            <div className="category-bento__visual" aria-hidden="true">
+            <div
+              className="category-bento__visual"
+              aria-hidden="true"
+            >
               {imageSrc ? (
                 <img
                   src={imageSrc}

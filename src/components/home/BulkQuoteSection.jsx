@@ -1,5 +1,7 @@
 
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import {
   CloudUpload,
   FileSpreadsheet,
@@ -13,7 +15,6 @@ import {
 
 import "../../style/pages/bulk-quote-section.css";
 
-
 const emptyRow = {
   brand: "",
   mpn: "",
@@ -22,12 +23,15 @@ const emptyRow = {
 };
 
 export default function BulkQuoteSection() {
+  const { t } = useTranslation();
+
   const [activeTab, setActiveTab] = useState("file");
   const [file, setFile] = useState(null);
   const [pasteText, setPasteText] = useState("");
   const [rows, setRows] = useState([]);
   const [manualRows, setManualRows] = useState([{ ...emptyRow }]);
   const [checked, setChecked] = useState(false);
+
   const fileInputRef = useRef(null);
 
   const parseText = (text) => {
@@ -107,8 +111,11 @@ export default function BulkQuoteSection() {
   };
 
   const downloadTemplate = () => {
-    const csv =
-      "Brand,OEM / MPN,Məhsul adı,Miqdar\nGree,15013060,Fan motoru,3\nDaikin,5014625,İdarəetmə kartı,2";
+    const csv = [
+      t("bulkQuote.templateHeaders"),
+      "Gree,15013060,Fan motor,3",
+      "Daikin,5014625,Control board,2",
+    ].join("\n");
 
     const blob = new Blob(["\uFEFF" + csv], {
       type: "text/csv;charset=utf-8;",
@@ -133,31 +140,41 @@ export default function BulkQuoteSection() {
       <div className="bq-preview-heading">
         <strong>
           <CheckCircle2 size={17} />
-          Siyahı yoxlanıldı
+          {t("bulkQuote.listChecked")}
         </strong>
-        <span>{rows.length} məhsul</span>
+
+        <span>
+          {t("bulkQuote.productCount", { count: rows.length })}
+        </span>
       </div>
 
       {rows.length === 0 ? (
-        <p className="bq-empty">Siyahıda məhsul yoxdur.</p>
+        <p className="bq-empty">{t("bulkQuote.emptyList")}</p>
       ) : (
         <div className="bq-preview-list">
           {rows.map((row) => (
             <div className="bq-preview-row" key={row.id}>
               <div>
-                <strong>{row.brand || "Marka göstərilməyib"}</strong>
-                <span>{row.mpn || "MPN qeyd edilməyib"}</span>
+                <strong>
+                  {row.brand || t("bulkQuote.noBrand")}
+                </strong>
+
+                <span>
+                  {row.mpn || t("bulkQuote.noMpn")}
+                </span>
               </div>
 
-              <p>{row.name || "Məhsul adı göstərilməyib"}</p>
+              <p>{row.name || t("bulkQuote.noProductName")}</p>
 
               <span className="bq-quantity">
-                {row.quantity} ədəd
+                {t("bulkQuote.quantityValue", {
+                  count: row.quantity,
+                })}
               </span>
 
               <button
                 type="button"
-                aria-label="Sətiri sil"
+                aria-label={t("bulkQuote.removeRow")}
                 onClick={() => removeParsedRow(row.id)}
               >
                 <Trash2 size={16} />
@@ -173,10 +190,10 @@ export default function BulkQuoteSection() {
         disabled={!rows.length}
         onClick={() => {
           console.log("Bulk RFQ products:", rows);
-          alert("Siyahı hazırdır. Backend inteqrasiyası növbəti mərhələdə qoşulacaq.");
+          alert(t("bulkQuote.backendNotice"));
         }}
       >
-        Sorğunu göndər
+        {t("bulkQuote.submitRequest")}
         <ArrowRight size={18} />
       </button>
     </div>
@@ -186,31 +203,24 @@ export default function BulkQuoteSection() {
     <section className="bulk-quote-section" id="bulk-quote">
       <div className="bq-container">
         <div className="bq-intro">
-          <h2>
-            Toplu qiymət
-            <br />
-            sorğusu
-          </h2>
+          <h2>{t("bulkQuote.title")}</h2>
 
-          <p>
-            Hissələrin siyahısını göndərin. SpareHVAC sizin üçün
-            vahid qiymət təklifi hazırlasın.
-          </p>
+          <p>{t("bulkQuote.subtitle")}</p>
 
           <div className="bq-steps">
             <div className="bq-step">
               <span>1</span>
-              <strong>Siyahını əlavə edin</strong>
+              <strong>{t("bulkQuote.step1")}</strong>
             </div>
 
             <div className="bq-step">
               <span>2</span>
-              <strong>Hissələri yoxlayın</strong>
+              <strong>{t("bulkQuote.step2")}</strong>
             </div>
 
             <div className="bq-step">
               <span>3</span>
-              <strong>Sorğunu göndərin</strong>
+              <strong>{t("bulkQuote.step3")}</strong>
             </div>
           </div>
         </div>
@@ -226,7 +236,7 @@ export default function BulkQuoteSection() {
               }}
             >
               <FileSpreadsheet size={17} />
-              Fayl yüklə
+              {t("bulkQuote.uploadFile")}
             </button>
 
             <button
@@ -238,7 +248,7 @@ export default function BulkQuoteSection() {
               }}
             >
               <Clipboard size={17} />
-              Siyahını yapışdır
+              {t("bulkQuote.pasteList")}
             </button>
 
             <button
@@ -250,7 +260,7 @@ export default function BulkQuoteSection() {
               }}
             >
               <Plus size={17} />
-              Əl ilə əlavə et
+              {t("bulkQuote.addManually")}
             </button>
           </div>
 
@@ -279,13 +289,15 @@ export default function BulkQuoteSection() {
                 </div>
 
                 <h3>
-                  {file ? file.name : "Faylı buraya sürükləyin"}
+                  {file
+                    ? file.name
+                    : t("bulkQuote.dropFile")}
                 </h3>
 
                 <p>
                   {file
                     ? `${(file.size / 1024).toFixed(1)} KB`
-                    : "Excel, CSV, PDF və şəkil formatları"}
+                    : t("bulkQuote.supportedFormats")}
                 </p>
 
                 <button
@@ -293,7 +305,7 @@ export default function BulkQuoteSection() {
                   className="bq-choose-file"
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  Fayl seç
+                  {t("bulkQuote.chooseFile")}
                 </button>
 
                 <span className="bq-file-types">
@@ -307,7 +319,7 @@ export default function BulkQuoteSection() {
                 onClick={downloadTemplate}
               >
                 <Download size={17} />
-                Excel şablonunu yüklə
+                {t("bulkQuote.downloadTemplate")}
               </button>
 
               {file &&
@@ -315,8 +327,7 @@ export default function BulkQuoteSection() {
                   file.name.split(".").pop().toLowerCase()
                 ) && (
                   <p className="bq-file-note">
-                    Fayl seçildi. XLSX və PDF fayllarının avtomatik
-                    oxunması üçün parser/backend inteqrasiyası tələb olunur.
+                    {t("bulkQuote.fileParserNote")}
                   </p>
                 )}
 
@@ -328,7 +339,7 @@ export default function BulkQuoteSection() {
                 disabled={!rows.length}
                 onClick={() => setChecked(true)}
               >
-                Siyahını yoxla
+                {t("bulkQuote.checkList")}
                 <ArrowRight size={18} />
               </button>
             </div>
@@ -337,8 +348,7 @@ export default function BulkQuoteSection() {
           {activeTab === "paste" && (
             <div className="bq-tab-content">
               <p className="bq-instruction">
-                Siyahını Excel-dən və ya e-poçtdan köçürüb
-                buraya yapışdırın.
+                {t("bulkQuote.pasteInstruction")}
               </p>
 
               <textarea
@@ -348,14 +358,14 @@ export default function BulkQuoteSection() {
                   setPasteText(event.target.value);
                   setChecked(false);
                 }}
-                placeholder={`Gree\t15013060\tFan motoru\t3
-Daikin\t5014625\tİdarəetmə kartı\t2
-Danfoss\tKP15\tTəzyiq relesi\t5`}
+                placeholder={t("bulkQuote.pastePlaceholder")}
               />
 
               <div className="bq-textarea-footer">
                 <span>
-                  {pasteText.split(/\r?\n/).filter(Boolean).length} sətir
+                  {t("bulkQuote.lineCount", {
+                    count: pasteText.split(/\r?\n/).filter(Boolean).length,
+                  })}
                 </span>
 
                 <button
@@ -366,7 +376,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
                     setChecked(false);
                   }}
                 >
-                  Təmizlə
+                  {t("common.clear")}
                 </button>
               </div>
 
@@ -378,7 +388,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
                 onClick={handlePasteCheck}
                 disabled={!pasteText.trim()}
               >
-                Siyahını yoxla
+                {t("bulkQuote.checkList")}
                 <ArrowRight size={18} />
               </button>
             </div>
@@ -388,10 +398,10 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
             <div className="bq-tab-content">
               <div className="bq-manual-table">
                 <div className="bq-table-head">
-                  <span>Brand</span>
-                  <span>OEM / MPN</span>
-                  <span>Məhsul adı</span>
-                  <span>Miqdar</span>
+                  <span>{t("bulkQuote.brand")}</span>
+                  <span>{t("bulkQuote.mpn")}</span>
+                  <span>{t("bulkQuote.productName")}</span>
+                  <span>{t("bulkQuote.quantity")}</span>
                   <span />
                 </div>
 
@@ -399,7 +409,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
                   <div className="bq-table-row" key={index}>
                     <input
                       value={row.brand}
-                      placeholder="Marka"
+                      placeholder={t("bulkQuote.brandPlaceholder")}
                       onChange={(event) =>
                         updateManualRow(index, "brand", event.target.value)
                       }
@@ -407,7 +417,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
 
                     <input
                       value={row.mpn}
-                      placeholder="OEM kodu"
+                      placeholder={t("bulkQuote.mpnPlaceholder")}
                       onChange={(event) =>
                         updateManualRow(index, "mpn", event.target.value)
                       }
@@ -415,7 +425,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
 
                     <input
                       value={row.name}
-                      placeholder="Məhsul adı"
+                      placeholder={t("bulkQuote.namePlaceholder")}
                       onChange={(event) =>
                         updateManualRow(index, "name", event.target.value)
                       }
@@ -436,7 +446,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
 
                     <button
                       type="button"
-                      aria-label="Sətiri sil"
+                      aria-label={t("bulkQuote.removeRow")}
                       onClick={() => removeManualRow(index)}
                       disabled={manualRows.length === 1}
                     >
@@ -452,11 +462,11 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
                 onClick={addManualRow}
               >
                 <Plus size={17} />
-                Yeni sətir əlavə et
+                {t("bulkQuote.addRow")}
               </button>
 
               <p className="bq-instruction">
-                Hissə kodunu bilmirsinizsə, məhsulun adını yazın.
+                {t("bulkQuote.manualInstruction")}
               </p>
 
               {checked && renderRows()}
@@ -466,7 +476,7 @@ Danfoss\tKP15\tTəzyiq relesi\t5`}
                 className="bq-submit"
                 onClick={handleManualCheck}
               >
-                Siyahını yoxla
+                {t("bulkQuote.checkList")}
                 <ArrowRight size={18} />
               </button>
             </div>

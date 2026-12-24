@@ -1,6 +1,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+
 import heroBg from '../../assets/images/hero/hero-bg.png'
 import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 import { useSearchContext } from '../../context/useSearchContext'
@@ -20,7 +22,7 @@ import {
 
 const normalizeSearch = (value = '') =>
   value
-    .toLocaleLowerCase('az')
+    .toLocaleLowerCase()
     .replace(/[\s._/-]/g, '')
     .trim()
 
@@ -39,17 +41,18 @@ const BRANDS = [
 ]
 
 const EQUIPMENT_TYPES = [
-  'Kondisioner',
-  'VRF / VRV sistemi',
-  'Çiller',
-  'İstilik nasosu',
-  'Soyuducu sistem',
-  'Havalandırma sistemi',
-  'Qazan',
-  'Digər',
+  'airConditioner',
+  'vrf',
+  'chiller',
+  'heatPump',
+  'refrigeration',
+  'ventilation',
+  'boiler',
+  'other',
 ]
 
 function PartsFinder() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
 
   const [brand, setBrand] = useState('')
@@ -60,7 +63,11 @@ function PartsFinder() {
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    const searchInfo = [brand, equipment, model, serial]
+    const equipmentLabel = equipment
+      ? t(`homeHero.partsFinder.equipmentTypes.${equipment}`)
+      : ''
+
+    const searchInfo = [brand, equipmentLabel, model, serial]
       .filter(Boolean)
       .join(' ')
 
@@ -73,15 +80,13 @@ function PartsFinder() {
     <aside className="home-parts-finder">
       <div className="home-parts-finder__header">
         <div>
-          
+          <h2>{t('homeHero.partsFinder.title')}</h2>
 
-          <h2>Ehtiyat hissəsinin kodunu bilmirsiniz?</h2>
-
-          <p>Avadanlığınızın məlumatlarını daxil edin, uyğun hissəni müəyyənləşdirməkdə sizə kömək edək.</p>
+          <p>{t('homeHero.partsFinder.description')}</p>
         </div>
 
         <span className="home-parts-finder__badge">
-          OEM Axtarış
+          {t('homeHero.partsFinder.badge')}
         </span>
       </div>
 
@@ -90,12 +95,16 @@ function PartsFinder() {
         onSubmit={handleSubmit}
       >
         <label>
-          İstehsalçı / Brend
+          {t('homeHero.partsFinder.brandLabel')}
+
           <select
             value={brand}
             onChange={(event) => setBrand(event.target.value)}
           >
-            <option value="">Brend seçin</option>
+            <option value="">
+              {t('homeHero.partsFinder.brandPlaceholder')}
+            </option>
+
             {BRANDS.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -105,40 +114,47 @@ function PartsFinder() {
         </label>
 
         <label>
-          Avadanlıq növü
+          {t('homeHero.partsFinder.equipmentLabel')}
+
           <select
             value={equipment}
             onChange={(event) => setEquipment(event.target.value)}
           >
-            <option value="">Avadanlıq növünü seçin</option>
-            {EQUIPMENT_TYPES.map((item) => (
-              <option key={item} value={item}>
-                {item}
+            <option value="">
+              {t('homeHero.partsFinder.equipmentPlaceholder')}
+            </option>
+
+            {EQUIPMENT_TYPES.map((key) => (
+              <option key={key} value={key}>
+                {t(`homeHero.partsFinder.equipmentTypes.${key}`)}
               </option>
             ))}
           </select>
         </label>
 
         <label>
-          Model kodu
+          {t('homeHero.partsFinder.modelLabel')}
+
           <input
             type="text"
             value={model}
             onChange={(event) => setModel(event.target.value)}
-            placeholder="Model kodunu daxil edin"
+            placeholder={t('homeHero.partsFinder.modelPlaceholder')}
           />
         </label>
 
         <label>
-          Serial nömrəsi
+          {t('homeHero.partsFinder.serialLabel')}
+
           <span className="home-parts-finder__optional">
-            İstəyə bağlı
+            {t('homeHero.partsFinder.optional')}
           </span>
+
           <input
             type="text"
             value={serial}
             onChange={(event) => setSerial(event.target.value)}
-            placeholder="Serial nömrəsi"
+            placeholder={t('homeHero.partsFinder.serialPlaceholder')}
           />
         </label>
 
@@ -146,13 +162,12 @@ function PartsFinder() {
           type="submit"
           disabled={!brand && !equipment && !model && !serial}
         >
-          Hissəni tapmağa kömək edin
+          {t('homeHero.partsFinder.submit')}
           <ArrowRight size={17} />
         </button>
 
         <p className="home-parts-finder__note">
-          Məlumatlar texniki sorğuya əlavə edilir.
-          Uyğunluq ayrıca yoxlanılır.
+          {t('homeHero.partsFinder.note')}
         </p>
       </form>
     </aside>
@@ -160,6 +175,7 @@ function PartsFinder() {
 }
 
 export default function HomeHero() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const fileInputRef = useRef(null)
   const heroRef = useRef(null)
@@ -202,13 +218,18 @@ export default function HomeHero() {
     if (normalizedQuery.length < 2) return []
 
     return PRODUCT_CATEGORIES.filter((category) => {
+      const categoryTitle = t(
+        `homeCatalog.categories.${category.id}`,
+        { defaultValue: category.title }
+      )
+
       const searchableText = normalizeSearch(
-        `${category.title} ${category.description} ${category.slug}`
+        `${categoryTitle} ${category.slug}`
       )
 
       return searchableText.includes(normalizedQuery)
     }).slice(0, 5)
-  }, [normalizedQuery])
+  }, [normalizedQuery, t])
 
   const showSearchPanel =
     searchFocused && normalizedQuery.length >= 2
@@ -265,18 +286,16 @@ export default function HomeHero() {
           >
             <div className="home-hero__overlay" />
 
-            
-
             <h1
               id="home-hero-title"
               className="home-hero__title"
             >
-              HVAC ehtiyat hissələrini
-              <span>daha sürətli tapın.</span>
+              {t('homeHero.titleLine1')}
+              <span>{t('homeHero.titleLine2')}</span>
             </h1>
 
             <p className="home-hero__description">
-              OEM kodu, cihaz modeli, brend və ya məhsul adı ilə axtarın. Uyğun hissələri sorğu siyahınıza əlavə edin və SpareHVAC-dan qiymət, mövcudluq və çatdırılma müddəti barədə təklif alın.
+              {t('homeHero.description')}
             </p>
 
             <div className="home-hero__search-wrapper">
@@ -295,8 +314,8 @@ export default function HomeHero() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   onFocus={() => setSearchFocused(true)}
-                  placeholder="OEM kodu, model, brend və ya məhsul adı..."
-                  aria-label="Məhsul axtarışı"
+                  placeholder={t('homeHero.searchPlaceholder')}
+                  aria-label={t('homeHero.searchLabel')}
                   aria-expanded={showSearchPanel}
                   aria-controls="home-hero-search-results"
                   autoComplete="off"
@@ -307,7 +326,7 @@ export default function HomeHero() {
                     type="button"
                     className="home-hero__search-clear"
                     onClick={clearSearch}
-                    aria-label="Axtarışı təmizlə"
+                    aria-label={t('homeHero.clearSearch')}
                   >
                     <X size={16} />
                   </button>
@@ -318,7 +337,7 @@ export default function HomeHero() {
                   className="home-hero__search-button"
                   disabled={!search.trim()}
                 >
-                  Axtar
+                  {t('homeHero.searchButton')}
                   <ArrowRight size={16} />
                 </button>
               </form>
@@ -331,35 +350,54 @@ export default function HomeHero() {
                   {categoryResults.length > 0 ? (
                     <>
                       <div className="home-hero__results-heading">
-                        <span>Uyğun kateqoriyalar</span>
-                        <small>{categoryResults.length} nəticə</small>
+                        <span>
+                          {t('homeHero.matchingCategories')}
+                        </span>
+
+                        <small>
+                          {t('homeHero.resultCount', {
+                            count: categoryResults.length,
+                          })}
+                        </small>
                       </div>
 
-                      {categoryResults.map((category) => (
-                        <Link
-                          key={category.id}
-                          to={`/products/category/${category.slug}`}
-                          className="home-hero__result-item"
-                          onClick={() => setSearchFocused(false)}
-                        >
-                          <span className="home-hero__result-icon">
-                            <Tag size={16} />
-                          </span>
+                      {categoryResults.map((category) => {
+                        const categoryTitle = t(
+                          `homeCatalog.categories.${category.id}`,
+                          { defaultValue: category.title }
+                        )
 
-                          <span className="home-hero__result-content">
-                            <strong>{category.title}</strong>
-                            <small>{category.description}</small>
-                          </span>
+                        return (
+                          <Link
+                            key={category.id}
+                            to={`/products/category/${category.slug}`}
+                            className="home-hero__result-item"
+                            onClick={() => setSearchFocused(false)}
+                          >
+                            <span className="home-hero__result-icon">
+                              <Tag size={16} />
+                            </span>
 
-                          <ArrowUpRight size={16} />
-                        </Link>
-                      ))}
+                            <span className="home-hero__result-content">
+                              <strong>{categoryTitle}</strong>
+                              <small>
+                                {t('homeHero.categoryResultDescription')}
+                              </small>
+                            </span>
+
+                            <ArrowUpRight size={16} />
+                          </Link>
+                        )
+                      })}
                     </>
                   ) : (
                     <div className="home-hero__no-results">
-                      <strong>Uyğun kateqoriya tapılmadı</strong>
+                      <strong>
+                        {t('homeHero.noCategoryFound')}
+                      </strong>
+
                       <p>
-                        Kod üzrə texniki sorğu göndərə bilərsiniz.
+                        {t('homeHero.noResultsDescription')}
                       </p>
                     </div>
                   )}
@@ -369,7 +407,7 @@ export default function HomeHero() {
                     className="home-hero__search-rfq"
                     onClick={handleQuoteRequest}
                   >
-                    Bu kod üzrə qiymət təklifi istəyin
+                    {t('homeHero.requestQuoteForCode')}
                     <ArrowUpRight size={16} />
                   </button>
                 </div>
@@ -377,7 +415,7 @@ export default function HomeHero() {
             </div>
 
             <div className="home-hero__search-hint">
-              Məsələn: kompressor, fan motoru, sensor, OEM kodu
+              {t('homeHero.searchHint')}
             </div>
 
             <div className="home-hero__actions">
@@ -387,7 +425,7 @@ export default function HomeHero() {
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Camera size={18} />
-                <span>Foto ilə axtarış</span>
+                <span>{t('homeHero.photoSearch')}</span>
                 <ArrowRight size={16} />
               </button>
 
@@ -396,7 +434,7 @@ export default function HomeHero() {
                 className="home-hero__action"
               >
                 <ListFilter size={18} />
-                <span>Kataloqa baxın</span>
+                <span>{t('homeHero.viewCatalog')}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -408,7 +446,7 @@ export default function HomeHero() {
               onChange={handleFileChange}
               className="home-hero__file-input"
               tabIndex={-1}
-              aria-label="Məhsul şəklini seç"
+              aria-label={t('homeHero.selectProductImage')}
             />
 
             {selectedFile && (
@@ -417,9 +455,11 @@ export default function HomeHero() {
                 role="status"
               >
                 <CheckCircle2 size={16} />
+
                 <span>
-                  {selectedFile.name} seçildi. Foto axtarışı
-                  backend inteqrasiyasından sonra aktiv olacaq.
+                  {t('homeHero.fileSelected', {
+                    fileName: selectedFile.name,
+                  })}
                 </span>
               </div>
             )}
@@ -427,12 +467,12 @@ export default function HomeHero() {
             <div className="home-hero__trust">
               <div>
                 <ShieldCheck size={16} />
-                OEM / MPN üzrə axtarış
+                {t('homeHero.trustOem')}
               </div>
 
               <div>
                 <PackageCheck size={16} />
-                RFQ ilə qiymət təklifi
+                {t('homeHero.trustRfq')}
               </div>
             </div>
           </div>

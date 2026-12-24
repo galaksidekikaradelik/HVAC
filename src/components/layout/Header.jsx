@@ -1,3 +1,4 @@
+
 import { useRef, useState, useEffect } from 'react'
 import {
   Link,
@@ -5,6 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import {
   Menu,
@@ -35,14 +37,6 @@ import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 import QuoteRequestModal from '../modals/QuoteRequestModal'
 import { useSearchContext } from '../../context/useSearchContext'
 
-const NAV_LINKS = [
-  { label: 'Brendlər', path: '/brands' },
-  { label: 'Uyğunluq', path: '/compatibility' },
-  { label: 'RFQ necə işləyir?', path: '/#home-process' },
-  { label: 'FAQ', path: '/faq' },
-  { label: 'Əlaqə', path: '/contact' },
-]
-
 const CATEGORY_ICONS = [
   Fan,
   Snowflake,
@@ -58,22 +52,24 @@ const CATEGORY_ICONS = [
 ]
 
 const LANGUAGES = [
-  { code: 'AZ', label: 'Azərbaycan' },
-  { code: 'EN', label: 'English' },
-  { code: 'RU', label: 'Русский' },
+  { code: 'az', label: 'Azərbaycan' },
+  { code: 'en', label: 'English' },
+  { code: 'ru', label: 'Русский' },
 ]
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
-
   const [languageOpen, setLanguageOpen] = useState(false)
-  const [language, setLanguage] = useState(
-    () => localStorage.getItem('site-language') || 'AZ'
-  )
 
   const fileInputRef = useRef(null)
+
+  const { t, i18n } = useTranslation()
+
+  const currentLanguage = (
+    i18n.resolvedLanguage || i18n.language || 'az'
+  ).split('-')[0].toLowerCase()
 
   const {
     search,
@@ -89,15 +85,23 @@ export default function Header() {
   const isHomePage = location.pathname === '/'
   const showHeaderSearch = !isHomePage || heroPassed
 
+  const NAV_LINKS = [
+    { label: t('header.brands'), path: '/brands' },
+    { label: t('header.compatibility'), path: '/compatibility' },
+    { label: t('header.process'), path: '/#home-process' },
+    { label: t('header.faq'), path: '/faq' },
+    { label: t('header.contact'), path: '/contact' },
+  ]
+
   const closeMenus = () => {
     setMenuOpen(false)
     setCategoriesOpen(false)
     setLanguageOpen(false)
   }
 
-  const changeLanguage = (code) => {
-    setLanguage(code)
-    localStorage.setItem('site-language', code)
+  const changeLanguage = async (code) => {
+    await i18n.changeLanguage(code)
+    localStorage.setItem('language', code)
     setLanguageOpen(false)
   }
 
@@ -126,7 +130,6 @@ export default function Header() {
     event.target.value = ''
   }
 
-  // Ana səhifədə RFQ bölməsinə keçid
   const handleProcessNavigation = (event) => {
     event.preventDefault()
     closeMenus()
@@ -144,7 +147,6 @@ export default function Header() {
     window.history.replaceState(null, '', '/#home-process')
   }
 
-  // Başqa səhifədən ana səhifəyə gələndə bölməyə sürüş
   useEffect(() => {
     if (location.pathname !== '/') return
     if (location.hash !== '#home-process') return
@@ -167,17 +169,16 @@ export default function Header() {
 
   return (
     <>
-      {/* UTILITY BAR */}
       <div className="site-header__top">
         <div className="container site-header__top-inner">
           <span className="site-header__top-caption">
-            Aeroclima tərəfindən peşəkar HVAC ehtiyat hissələrinin təchizatı
+            {t('header.topCaption')}
           </span>
 
           <div className="site-header__top-links">
             <span className="site-header__top-item">
               <Truck size={15} />
-              Sorğunu izlə
+              {t('header.trackRequest')}
             </span>
 
             <span className="site-header__top-divider" />
@@ -190,7 +191,10 @@ export default function Header() {
                 aria-expanded={languageOpen}
                 aria-haspopup="true"
               >
-                <span className="is-current">{language}</span>
+                <span className="is-current">
+                  {currentLanguage.toUpperCase()}
+                </span>
+
                 <ChevronDown
                   size={14}
                   className={languageOpen ? 'is-rotated' : ''}
@@ -204,11 +208,11 @@ export default function Header() {
                       key={item.code}
                       type="button"
                       className={
-                        language === item.code ? 'is-active' : ''
+                        currentLanguage === item.code ? 'is-active' : ''
                       }
                       onClick={() => changeLanguage(item.code)}
                     >
-                      <span>{item.code}</span>
+                      <span>{item.code.toUpperCase()}</span>
                       {item.label}
                     </button>
                   ))}
@@ -219,22 +223,19 @@ export default function Header() {
         </div>
       </div>
 
-      {/* STICKY HEADER */}
       <header className="site-header">
         <div className="site-header__main">
           <div className="container site-header__main-inner">
 
-            {/* LOGO */}
             <Link
               to="/"
               className="site-header__logo"
-              aria-label="SpareHVAC ana səhifə"
+              aria-label="SpareHVAC"
               onClick={closeMenus}
             >
               <img src={logo} alt="SpareHVAC" />
             </Link>
 
-            {/* SEARCH */}
             <form
               className={`site-header__search ${
                 showHeaderSearch ? 'site-header__search--compact' : ''
@@ -248,42 +249,40 @@ export default function Header() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="OEM kodu, model və ya məhsul axtarın..."
-                aria-label="Məhsul axtarışı"
+                placeholder={t('header.searchPlaceholder')}
+                aria-label={t('header.searchLabel')}
               />
 
               <button
                 type="button"
                 className="site-header__search-camera"
                 onClick={() => fileInputRef.current?.click()}
-                aria-label="Şəkil seç"
+                aria-label={t('header.selectImage')}
               >
                 <Camera size={17} />
               </button>
 
               <button
                 type="submit"
-                aria-label="Axtar"
+                aria-label={t('common.search')}
                 disabled={!search.trim()}
               >
                 <ArrowUpRight size={18} />
               </button>
             </form>
 
-            {/* COMPARE */}
             <Link
               to="/compare"
               className={`site-header__compare ${
                 showHeaderSearch ? 'site-header__compare--visible' : ''
               }`}
               onClick={closeMenus}
-              aria-label="Məhsulları müqayisə et"
+              aria-label={t('header.compare')}
             >
               <Scale size={19} />
-              <span>Müqayisə</span>
+              <span>{t('header.compare')}</span>
             </Link>
 
-            {/* FILE INPUT */}
             <input
               ref={fileInputRef}
               type="file"
@@ -292,14 +291,13 @@ export default function Header() {
               onChange={handleFileChange}
             />
 
-            {/* QUICK ACTIONS */}
             <div className="site-header__quick-actions">
               <button
                 type="button"
                 className="site-header__quick-action"
               >
                 <UserRound size={21} />
-                <span>Hesabım</span>
+                <span>{t('header.account')}</span>
               </button>
 
               <button
@@ -312,12 +310,13 @@ export default function Header() {
               </button>
             </div>
 
-            {/* MOBILE TOGGLE */}
             <button
               type="button"
               className="site-header__mobile-toggle"
               onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? 'Menyunu bağla' : 'Menyunu aç'}
+              aria-label={
+                menuOpen ? t('header.closeMenu') : t('header.openMenu')
+              }
               aria-expanded={menuOpen}
               aria-controls="main-navigation"
             >
@@ -326,23 +325,23 @@ export default function Header() {
           </div>
         </div>
 
-        {/* SELECTED IMAGE */}
         {selectedFile && (
           <div className="site-header__file-status">
             <Camera size={14} />
-            <span>{selectedFile.name} seçildi</span>
+            <span>
+              {selectedFile.name} {t('header.fileSelected')}
+            </span>
 
             <button
               type="button"
               onClick={() => setSelectedFile(null)}
-              aria-label="Seçilmiş faylı sil"
+              aria-label={t('header.removeFile')}
             >
               <X size={14} />
             </button>
           </div>
         )}
 
-        {/* NAVIGATION */}
         <div className="site-header__navigation">
           <div className="container site-header__navigation-inner">
             <nav
@@ -350,9 +349,8 @@ export default function Header() {
               className={`site-header__nav ${
                 menuOpen ? 'is-open' : ''
               }`}
-              aria-label="Əsas naviqasiya"
+              aria-label={t('header.navigation')}
             >
-              {/* CATEGORIES */}
               <div className="site-header__dropdown site-header__categories">
                 <button
                   type="button"
@@ -364,7 +362,7 @@ export default function Header() {
                   aria-controls="header-categories-menu"
                 >
                   <Menu size={19} />
-                  <span>Bütün kateqoriyalar</span>
+                  <span>{t('header.allCategories')}</span>
                   <ChevronDown
                     size={17}
                     className={categoriesOpen ? 'is-rotated' : ''}
@@ -378,7 +376,7 @@ export default function Header() {
                   >
                     <div className="site-header__category-menu-heading">
                       <div>
-                        <h3>Məhsul kateqoriyaları</h3>
+                        <h3>{t('header.productCategories')}</h3>
                       </div>
                     </div>
 
@@ -398,7 +396,9 @@ export default function Header() {
                             </span>
 
                             <span className="site-header__category-name">
-                              {category.title}
+                              {t(`header.categoryNames.${category.slug}`, {
+                                defaultValue: category.title,
+                              })}
                             </span>
 
                             <ArrowUpRight
@@ -415,14 +415,13 @@ export default function Header() {
                       className="site-header__category-footer"
                       onClick={closeMenus}
                     >
-                      Bütün HVAC ehtiyat hissələrinə bax
+                      {t('header.viewAllParts')}
                       <ArrowUpRight size={16} />
                     </Link>
                   </div>
                 )}
               </div>
 
-              {/* MAIN LINKS */}
               {NAV_LINKS.map((item) => {
                 const isProcessLink =
                   item.path === '/#home-process'
@@ -458,13 +457,12 @@ export default function Header() {
                 )
               })}
 
-              {/* MOBILE RFQ */}
               <button
                 type="button"
                 className="site-header__mobile-rfq"
                 onClick={openQuote}
               >
-                Qiymət təklifi al
+                {t('header.getQuote')}
                 <ArrowUpRight size={18} />
               </button>
             </nav>
@@ -472,7 +470,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* RFQ MODAL */}
       <QuoteRequestModal
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}

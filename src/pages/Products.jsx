@@ -1,6 +1,7 @@
 
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   Search,
   X,
@@ -20,6 +21,7 @@ const normalizeSearch = (value = '') =>
     .trim()
 
 export default function Products() {
+  const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query = searchParams.get('search') || ''
@@ -78,25 +80,18 @@ export default function Products() {
       <div className="container products-page__container">
         <nav
           className="products-page__breadcrumb"
-          aria-label="Səhifə yolu"
+          aria-label={t('products.breadcrumb.aria')}
         >
-          
         </nav>
 
         <section className="products-page__intro">
           <div className="products-page__intro-copy">
-            
-
             <h1>
               {query
-                ? 'Axtardığınız hissəni tapın'
-                : 'HVAC ehtiyat hissələri, bir məkanda.'}
+                ? t('products.intro.searchTitle')
+                : t('products.intro.title')}
             </h1>
-
-            
           </div>
-
-          
         </section>
 
         <form
@@ -112,8 +107,8 @@ export default function Products() {
             onChange={(event) =>
               handleSearchInputChange(event.target.value)
             }
-            placeholder="OEM kodu, cihaz modeli, brend və ya məhsul adı..."
-            aria-label="Məhsul kataloğunda axtar"
+            placeholder={t('products.search.placeholder')}
+            aria-label={t('products.search.aria')}
           />
 
           {query && (
@@ -121,7 +116,7 @@ export default function Products() {
               type="button"
               className="products-search__clear"
               onClick={clearSearch}
-              aria-label="Axtarışı təmizlə"
+              aria-label={t('products.search.clear')}
             >
               <X size={17} />
             </button>
@@ -132,7 +127,7 @@ export default function Products() {
             className="products-search__button"
             disabled={!query.trim()}
           >
-            Axtar
+            {t('products.search.button')}
             <ArrowUpRight size={17} />
           </button>
         </form>
@@ -140,12 +135,12 @@ export default function Products() {
         {query && (
           <div className="products-search-status">
             <div>
-              <span>Axtarış nəticələri:</span>
+              <span>{t('products.search.resultsFor')}</span>
               <strong>“{query}”</strong>
             </div>
 
             <button type="button" onClick={clearSearch}>
-              Təmizlə
+              {t('products.search.clearButton')}
               <X size={14} />
             </button>
           </div>
@@ -155,15 +150,17 @@ export default function Products() {
           <>
             <div className="products-results-heading">
               <div>
-                
-
                 <h2>
-                  {query ? 'Uyğun kateqoriyalar' : 'Kateqoriyalar üzrə kəşf edin'}
+                  {query
+                    ? t('products.results.matchingCategories')
+                    : t('products.results.exploreCategories')}
                 </h2>
               </div>
 
               <span className="products-results-heading__count">
-                {filteredCategories.length} kateqoriya
+                {t('products.results.categoryCount', {
+                  count: filteredCategories.length,
+                })}
               </span>
             </div>
 
@@ -176,16 +173,13 @@ export default function Products() {
             </div>
 
             <span className="products-page__section-label">
-              AXTARIŞ NƏTİCƏSİ
+              {t('products.noResults.eyebrow')}
             </span>
 
-            <h2>Uyğun kateqoriya tapılmadı</h2>
+            <h2>{t('products.noResults.title')}</h2>
 
             <p>
-              “{query}” üzrə uyğun kateqoriya tapa bilmədik.
-              Bu, ehtiyat hissəsinin mövcud olmadığı demək deyil.
-              Kod və ya model üzrə texniki komandamızdan qiymət
-              təklifi istəyə bilərsiniz.
+              {t('products.noResults.description', { query })}
             </p>
 
             <button
@@ -193,7 +187,7 @@ export default function Products() {
               className="products-no-results__button"
               onClick={openQuote}
             >
-              Qiymət təklifi istəyin
+              {t('products.noResults.requestQuote')}
               <ArrowUpRight size={18} />
             </button>
 
@@ -202,7 +196,7 @@ export default function Products() {
               className="products-no-results__back"
               onClick={clearSearch}
             >
-              Bütün kateqoriyalara bax
+              {t('products.noResults.viewAll')}
             </button>
           </section>
         )}

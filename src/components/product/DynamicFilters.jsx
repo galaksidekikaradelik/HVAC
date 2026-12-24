@@ -362,8 +362,6 @@ export function getDynamicFilterGroups(selectedTypes = []) {
     (family) => DYNAMIC_FILTER_CONFIG[family] || []
   );
 
-  // Eyni filter birdən çox məhsul tipində varsa,
-  // onu yalnız bir dəfə göstər.
   const uniqueGroups = new Map();
 
   groups.forEach((group) => {

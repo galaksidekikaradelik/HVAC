@@ -1,45 +1,49 @@
 
-import { ArrowRight, ArrowUpRight, ShoppingCart, CheckCircle2 } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ShoppingCart,
+  CheckCircle2,
+} from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
 import '../../style/pages/special-offers.css'
 
 const mockOffers = [
   {
     id: 1,
-    status: 'Stokda var',
+    key: 'fanMotor',
     statusType: 'stock',
-    name: 'Ventilyator mühərriki',
     brand: 'GREE',
     partNumber: '15013060',
-    specs: ['Güc: 90 W', 'Gərginlik: 220–240 V'],
     image: '/images/offers/fan-motor.png',
+    specs: ['power', 'voltage'],
   },
   {
     id: 2,
-    status: 'Məhdud sayda',
+    key: 'controlBoard',
     statusType: 'limited',
-    name: 'Əsas idarəetmə platası',
     brand: 'DAIKIN',
     partNumber: '5014625',
-    specs: ['Tətbiq: VRV seriyası', 'Tip: İdarəetmə platası'],
     image: '/images/offers/control-pcb.png',
+    specs: ['application', 'type'],
   },
   {
     id: 3,
-    status: 'Son satış',
+    key: 'heatExchanger',
     statusType: 'clearance',
-    name: 'Plitəli istilik dəyişdiricisi',
     brand: 'MIDEA',
     partNumber: '122001000123',
-    specs: ['Güc: 60 kW', 'Birləşmə: DN32'],
     image: '/images/offers/heat-exchanger.png',
+    specs: ['capacity', 'connection'],
   },
 ]
 
-const campaignFeatures = [
-  'Seçilmiş modellər stokda',
-  'Sərfəli sorğu şərtləri',
-  'Sürətli qiymət təklifi və təchizat',
+const campaignFeatureKeys = [
+  'stockModels',
+  'favorableTerms',
+  'fastSupply',
 ]
 
 export default function SpecialOffers({
@@ -47,10 +51,20 @@ export default function SpecialOffers({
   onRequestPromo,
   onViewAll,
 }) {
+  const { t } = useTranslation()
   const [addedItems, setAddedItems] = useState([])
 
   const addToRfq = (product) => {
-    onAddToRfq?.(product)
+    const rfqProduct = {
+      ...product,
+      name: t(`specialOffers.products.${product.key}.name`),
+      specs: product.specs.map((spec) =>
+        t(`specialOffers.products.${product.key}.specs.${spec}`)
+      ),
+      status: t(`specialOffers.products.${product.key}.status`),
+    }
+
+    onAddToRfq?.(rfqProduct)
 
     setAddedItems((prev) =>
       prev.includes(product.id)
@@ -64,15 +78,9 @@ export default function SpecialOffers({
       <div className="container">
         <div className="special-offers__heading">
           <div className="special-offers__heading-content">
-         
+            <h2>{t('specialOffers.title')}</h2>
 
-            <h2>Xüsusi Təkliflər və Stokda Olan Məhsullar</h2>
-
-            <p>
-              Kampaniyalı sorğu şərtləri, hazır stok və ya
-              məhdud müddətli təchizat imkanları ilə təqdim
-              olunan HVAC ehtiyat hissələrini kəşf edin.
-            </p>
+            <p>{t('specialOffers.description')}</p>
           </div>
 
           <button
@@ -80,32 +88,31 @@ export default function SpecialOffers({
             className="special-offers__view-all"
             onClick={onViewAll}
           >
-            Bütün təkliflər
+            {t('specialOffers.viewAll')}
             <ArrowRight size={19} />
           </button>
         </div>
 
         <div className="special-offers__grid">
-          {/* KAMPANİYA BANNERİ */}
           <article className="special-offers__campaign">
             <div className="special-offers__campaign-overlay" />
 
             <div className="special-offers__campaign-content">
               <span className="special-offers__promo-badge">
-                XÜSUSİ KAMPANİYA
+                {t('specialOffers.campaign.badge')}
               </span>
 
               <h3>
-                Scroll Kompressorları
+                {t('specialOffers.campaign.titleLine1')}
                 <br />
-                Xüsusi Kampaniya
+                {t('specialOffers.campaign.titleLine2')}
               </h3>
 
               <ul className="special-offers__campaign-features">
-                {campaignFeatures.map((feature) => (
-                  <li key={feature}>
+                {campaignFeatureKeys.map((key) => (
+                  <li key={key}>
                     <CheckCircle2 size={19} />
-                    {feature}
+                    {t(`specialOffers.campaign.features.${key}`)}
                   </li>
                 ))}
               </ul>
@@ -115,13 +122,12 @@ export default function SpecialOffers({
                 className="special-offers__promo-button"
                 onClick={onRequestPromo}
               >
-                Kampaniya üzrə qiymət təklifi al
+                {t('specialOffers.campaign.button')}
                 <ArrowRight size={19} />
               </button>
             </div>
           </article>
 
-          {/* TƏKLİF OLUNAN MƏHSULLAR */}
           {mockOffers.map((product) => {
             const added = addedItems.includes(product.id)
 
@@ -133,31 +139,35 @@ export default function SpecialOffers({
                 <span
                   className={`special-offers__status special-offers__status--${product.statusType}`}
                 >
-                  {product.status}
+                  {t(`specialOffers.products.${product.key}.status`)}
                 </span>
 
                 <div className="special-offers__product-image">
                   <img
                     src={product.image}
-                    alt={product.name}
+                    alt={t(`specialOffers.products.${product.key}.name`)}
                     loading="lazy"
                   />
                 </div>
 
                 <div className="special-offers__product-info">
-                  <h3>{product.name}</h3>
+                  <h3>
+                    {t(`specialOffers.products.${product.key}.name`)}
+                  </h3>
 
                   <span className="special-offers__brand">
                     {product.brand}
                   </span>
 
                   <p className="special-offers__part-number">
-                    Hissə №: {product.partNumber}
+                    {t('specialOffers.partNumber')}: {product.partNumber}
                   </p>
 
                   <div className="special-offers__specs">
                     {product.specs.map((spec) => (
-                      <span key={spec}>{spec}</span>
+                      <span key={spec}>
+                        {t(`specialOffers.products.${product.key}.specs.${spec}`)}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -170,7 +180,9 @@ export default function SpecialOffers({
                   onClick={() => addToRfq(product)}
                 >
                   <ShoppingCart size={17} />
-                  {added ? 'Sorğuya əlavə edildi' : 'Sorğuya əlavə et'}
+                  {added
+                    ? t('specialOffers.addedToRfq')
+                    : t('specialOffers.addToRfq')}
                   {!added && <ArrowUpRight size={15} />}
                 </button>
               </article>

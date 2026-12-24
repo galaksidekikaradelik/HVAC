@@ -1,8 +1,9 @@
 
-import FilterGroup from "./FilterGroup";
-import { CATEGORY_FILTER_CONFIG } from "./CategoryFilterConfig";
-import { getDynamicFilterGroups } from "./DynamicFilters";
-import "../../style/components/product-filters.css";
+import { useTranslation } from 'react-i18next'
+import FilterGroup from './FilterGroup'
+import { CATEGORY_FILTER_CONFIG } from './CategoryFilterConfig'
+import { getDynamicFilterGroups } from './DynamicFilters'
+import '../../style/components/product-filters.css'
 
 export default function ProductFilters({
   category,
@@ -12,56 +13,58 @@ export default function ProductFilters({
   onClearFilters,
   dynamicGroups = [],
 }) {
-  const config = CATEGORY_FILTER_CONFIG[category] || [];
+  const { t } = useTranslation()
 
-  const activeGroups = config.length > 0 ? config : groups;
+  const config = CATEGORY_FILTER_CONFIG[category] || []
 
-  const selectedTypes = filters.productType || [];
+  const activeGroups = config.length > 0 ? config : groups
+
+  const selectedTypes = filters.productType || []
 
   const generatedDynamicGroups =
-    category === "elektron-kartlar-elektrik-hisseleri"
+    category === 'elektron-kartlar-elektrik-hisseleri'
       ? getDynamicFilterGroups(selectedTypes)
-      : [];
+      : []
 
-  const isDCSelected = (filters.currentType || []).includes("DC");
+  const isDCSelected = (filters.currentType || []).includes('DC')
 
   const visibleGroups = activeGroups.filter((filter) => {
     if (
       isDCSelected &&
-      ["phase", "frequency"].includes(filter.key)
+      ['phase', 'frequency'].includes(filter.key)
     ) {
-      return false;
+      return false
     }
 
-    return true;
-  });
+    return true
+  })
 
   const combinedGroups = [
     ...visibleGroups,
     ...generatedDynamicGroups,
     ...dynamicGroups,
-  ];
+  ]
 
   // Eyni filter açarının təkrar göstərilməsinin qarşısını al.
   const uniqueGroups = Array.from(
     new Map(
       combinedGroups.map((group) => [group.key, group])
     ).values()
-  );
+  )
 
   const activeCount = Object.values(filters).reduce(
     (total, values) => {
       return total + (
         Array.isArray(values) ? values.length : 0
-      );
+      )
     },
     0
-  );
+  )
 
   return (
     <aside className="product-filters">
       <div className="product-filters-header">
-        <h3>Filtrlər</h3>
+        <h3>{t('productFilters.title')}</h3>
 
         {activeCount > 0 && (
           <button
@@ -69,7 +72,9 @@ export default function ProductFilters({
             className="filters-clear"
             onClick={onClearFilters}
           >
-            Təmizlə ({activeCount})
+            {t('productFilters.clear', {
+              count: activeCount,
+            })}
           </button>
         )}
       </div>
@@ -85,9 +90,9 @@ export default function ProductFilters({
 
       {uniqueGroups.length === 0 && (
         <p className="filters-empty">
-          Bu kateqoriya üçün filterlər hazırlanır.
+          {t('productFilters.empty')}
         </p>
       )}
     </aside>
-  );
+  )
 }

@@ -1,4 +1,7 @@
+
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+
 import {
   ArrowUpRight,
   GitCompareArrows,
@@ -8,8 +11,10 @@ import {
 import '../../style/pages/home-parts-comparison.css'
 
 export default function HomePartsComparison() {
+  const { t } = useTranslation()
+
   return (
-    <section className="home-comparison"  id="part-comparison">
+    <section className="home-comparison" id="part-comparison">
       <div className="container">
         <Link
           to="/parts-comparison"
@@ -27,23 +32,23 @@ export default function HomePartsComparison() {
 
           <div className="home-comparison__content">
             <span className="home-comparison__eyebrow">
-              SMART PARTS SELECTION
+              {t('homePartsComparison.eyebrow')}
             </span>
 
             <h3>
-              Parts <span>Comparison</span>
+              {t('homePartsComparison.title')}
+              {' '}
+              <span>{t('homePartsComparison.titleHighlight')}</span>
             </h3>
 
             <p>
-              HVAC ehtiyat hissələrinin texniki göstəricilərini
-              yan-yana müqayisə edin, fərqləri müəyyənləşdirin
-              və ehtiyacınıza uyğun seçim edin.
+              {t('homePartsComparison.description')}
             </p>
           </div>
 
           <div className="home-comparison__bottom">
             <span>
-              Hissələri müqayisə et
+              {t('homePartsComparison.action')}
               <ArrowRight size={17} />
             </span>
 

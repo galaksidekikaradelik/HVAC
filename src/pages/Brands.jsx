@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Search, ArrowUpRight } from "lucide-react";
 
@@ -9,153 +10,163 @@ const BRANDS = [
   {
     name: "Vaillant",
     initials: "V",
-    category: "Qazan və isitmə",
-    description: "Qazanlar, isitmə sistemləri və orijinal ehtiyat hissələri.",
+    category: "boilers",
+    descriptionKey: "vaillant",
   },
   {
     name: "Bosch",
     initials: "B",
-    category: "Qazan və isitmə",
-    description: "İsitmə avadanlıqları və texniki komponentlər.",
+    category: "boilers",
+    descriptionKey: "bosch",
   },
   {
     name: "Buderus",
     initials: "BU",
-    category: "Qazan və isitmə",
-    description: "Qazan sistemləri və isitmə avadanlıqları.",
+    category: "boilers",
+    descriptionKey: "buderus",
   },
   {
     name: "Viessmann",
     initials: "VI",
-    category: "Qazan və isitmə",
-    description: "İsitmə və enerji sistemləri üçün komponentlər.",
+    category: "boilers",
+    descriptionKey: "viessmann",
   },
   {
     name: "Ariston",
     initials: "A",
-    category: "Qazan və isitmə",
-    description: "İsitmə və isti su sistemləri üçün hissələr.",
+    category: "boilers",
+    descriptionKey: "ariston",
   },
   {
     name: "Baxi",
     initials: "BX",
-    category: "Qazan və isitmə",
-    description: "Qazan və isitmə avadanlıqları üçün ehtiyat hissələri.",
+    category: "boilers",
+    descriptionKey: "baxi",
   },
   {
     name: "Immergas",
     initials: "IM",
-    category: "Qazan və isitmə",
-    description: "Qazan sistemləri və idarəetmə komponentləri.",
+    category: "boilers",
+    descriptionKey: "immergas",
   },
   {
     name: "Ferroli",
     initials: "FE",
-    category: "Qazan və isitmə",
-    description: "İsitmə və su qızdırıcı sistemləri.",
+    category: "boilers",
+    descriptionKey: "ferroli",
   },
   {
     name: "Demirdöküm",
     initials: "DD",
-    category: "Qazan və isitmə",
-    description: "Qazanlar və isitmə sistemlərinin komponentləri.",
+    category: "boilers",
+    descriptionKey: "demirdokum",
   },
   {
     name: "E.C.A.",
     initials: "ECA",
-    category: "Qazan və isitmə",
-    description: "İsitmə, su və idarəetmə avadanlıqları.",
+    category: "boilers",
+    descriptionKey: "eca",
   },
   {
     name: "Daikin",
     initials: "D",
-    category: "HVAC və soyutma",
-    description: "Kondisioner, VRV və HVAC sistemləri.",
+    category: "hvac",
+    descriptionKey: "daikin",
   },
   {
     name: "Mitsubishi Electric",
     initials: "ME",
-    category: "HVAC və soyutma",
-    description: "Kondisioner və sənaye HVAC texnologiyaları.",
+    category: "hvac",
+    descriptionKey: "mitsubishiElectric",
   },
   {
     name: "Mitsubishi Heavy Industries",
     initials: "MHI",
-    category: "HVAC və soyutma",
-    description: "İqlimləndirmə və soyutma sistemləri.",
+    category: "hvac",
+    descriptionKey: "mitsubishiHeavy",
   },
   {
     name: "Panasonic",
     initials: "P",
-    category: "HVAC və soyutma",
-    description: "İqlim texnologiyaları və soyutma avadanlıqları.",
+    category: "hvac",
+    descriptionKey: "panasonic",
   },
   {
     name: "Toshiba",
     initials: "T",
-    category: "HVAC və soyutma",
-    description: "Kondisioner və inverter texnologiyaları.",
+    category: "hvac",
+    descriptionKey: "toshiba",
   },
   {
     name: "Gree",
     initials: "G",
-    category: "HVAC və soyutma",
-    description: "Kondisioner və kommersiya HVAC sistemləri.",
+    category: "hvac",
+    descriptionKey: "gree",
   },
   {
     name: "Midea",
     initials: "M",
-    category: "HVAC və soyutma",
-    description: "İqlimləndirmə və məişət HVAC avadanlıqları.",
+    category: "hvac",
+    descriptionKey: "midea",
   },
   {
     name: "Grundfos",
     initials: "GR",
-    category: "Nasos və hidronika",
-    description: "Su nasosları və hidronik sistemlər.",
+    category: "pumps",
+    descriptionKey: "grundfos",
   },
   {
     name: "Wilo",
     initials: "W",
-    category: "Nasos və hidronika",
-    description: "Dövriyyə nasosları və su idarəetmə sistemləri.",
+    category: "pumps",
+    descriptionKey: "wilo",
   },
   {
     name: "Danfoss",
     initials: "DF",
-    category: "Avtomatika və komponentlər",
-    description: "Klapanlar, idarəetmə və soyutma komponentləri.",
+    category: "automation",
+    descriptionKey: "danfoss",
   },
 ];
 
 const CATEGORIES = [
-  "Hamısı",
-  "Qazan və isitmə",
-  "HVAC və soyutma",
-  "Nasos və hidronika",
-  "Avtomatika və komponentlər",
+  "all",
+  "boilers",
+  "hvac",
+  "pumps",
+  "automation",
 ];
 
 export default function Brands() {
+  const { t } = useTranslation();
+
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState("Hamısı");
+  const [activeCategory, setActiveCategory] = useState("all");
+
+  const translatedBrands = useMemo(() => {
+    return BRANDS.map((brand) => ({
+      ...brand,
+      categoryLabel: t(`brands.categories.${brand.category}`),
+      description: t(`brands.descriptions.${brand.descriptionKey}`),
+    }));
+  }, [t]);
 
   const filteredBrands = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase("az");
+    const query = search.trim().toLocaleLowerCase();
 
-    return BRANDS.filter((brand) => {
+    return translatedBrands.filter((brand) => {
       const matchesCategory =
-        activeCategory === "Hamısı" ||
+        activeCategory === "all" ||
         brand.category === activeCategory;
 
       const matchesSearch =
         !query ||
-        brand.name.toLocaleLowerCase("az").includes(query) ||
-        brand.description.toLocaleLowerCase("az").includes(query);
+        brand.name.toLocaleLowerCase().includes(query) ||
+        brand.description.toLocaleLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });
-  }, [search, activeCategory]);
+  }, [search, activeCategory, translatedBrands]);
 
   return (
     <main className="brands-page">
@@ -163,9 +174,8 @@ export default function Brands() {
         <section className="brands-controls">
           <div className="brands-section-heading">
             <div>
-              <h2>Bütün brendlər</h2>
+              <h2>{t("brands.heading")}</h2>
             </div>
-
           </div>
 
           <div className="brands-search">
@@ -173,17 +183,17 @@ export default function Brands() {
 
             <input
               type="search"
-              placeholder="Brend axtar..."
+              placeholder={t("brands.searchPlaceholder")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              aria-label="Brend axtar"
+              aria-label={t("brands.searchAria")}
             />
 
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                aria-label="Axtarışı təmizlə"
+                aria-label={t("brands.clearSearch")}
               >
                 ×
               </button>
@@ -200,7 +210,7 @@ export default function Brands() {
                 }
                 onClick={() => setActiveCategory(category)}
               >
-                {category}
+                {t(`brands.categories.${category}`)}
               </button>
             ))}
           </div>
@@ -217,7 +227,7 @@ export default function Brands() {
                   </div>
 
                   <span className="brand-card-category">
-                    {brand.category}
+                    {brand.categoryLabel}
                   </span>
                 </div>
 
@@ -227,7 +237,7 @@ export default function Brands() {
                 </div>
 
                 <div className="brand-card-footer">
-                  <span>Brend məlumatı</span>
+                  <span>{t("brands.brandInfo")}</span>
                   <ArrowUpRight size={18} />
                 </div>
               </article>
@@ -236,18 +246,16 @@ export default function Brands() {
         ) : (
           <div className="brands-empty">
             <Search size={32} />
-            <h3>Brend tapılmadı</h3>
-            <p>
-              Axtarış sözünü və ya seçilmiş kateqoriyanı dəyişin.
-            </p>
+            <h3>{t("brands.emptyTitle")}</h3>
+            <p>{t("brands.emptyDescription")}</p>
             <button
               type="button"
               onClick={() => {
                 setSearch("");
-                setActiveCategory("Hamısı");
+                setActiveCategory("all");
               }}
             >
-              Bütün brendləri göstər
+              {t("brands.showAll")}
             </button>
           </div>
         )}
@@ -255,18 +263,15 @@ export default function Brands() {
         {/* Bottom note */}
         <section className="brands-bottom-note">
           <div>
-            <h2>Axtardığınız brendi tapa bilmədiniz?</h2>
-            <p>
-              Brend və ya ehtiyat hissəsi üzrə sorğunuzu bizə göndərin.
-            </p>
+            <h2>{t("brands.bottomTitle")}</h2>
+            <p>{t("brands.bottomDescription")}</p>
           </div>
 
           <Link to="/products">
-            Məhsullara bax
+            {t("brands.viewProducts")}
             <ArrowUpRight size={17} />
           </Link>
         </section>
-
       </div>
     </main>
   );

@@ -1,40 +1,43 @@
-import { Link } from "react-router-dom";
+
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
   ArrowUpRight,
   Mail,
   MapPin,
-} from "lucide-react";
+} from 'lucide-react'
 
-import logo from "../../assets/images/sparehvac-dark.png";
-import "../../style/components/footer.css";
+import logo from '../../assets/images/sparehvac-dark.png'
+import '../../style/components/footer.css'
 
 const CATALOG_LINKS = [
-  { label: "Bütün kateqoriyalar", path: "/products" },
-  { label: "Brendlər", path: "/brands" },
-  { label: "Kompressorlar", path: "/products/category/kompressorlar" },
-  { label: "Elektron kartlar", path: "/products/category/boards" },
-  { label: "Fanlar və motorlar", path: "/products/category/fans-motors" },
-];
+  { key: 'allCategories', path: '/products' },
+  { key: 'brands', path: '/brands' },
+  { key: 'compressors', path: '/products/category/kompressorlar' },
+  { key: 'electronicBoards', path: '/products/category/boards' },
+  { key: 'fansMotors', path: '/products/category/fans-motors' },
+]
 
 const SUPPORT_LINKS = [
-  { label: "Qiymət sorğusu necə işləyir?", path: "/how-rfq-works" },
-  { label: "Toplu qiymət sorğusu", path: "/contact" },
-  { label: "Sorğunu izlə", path: "/track-request" },
-  { label: "Tez-tez verilən suallar", path: "/faq" },
-];
+  { key: 'howRfqWorks', path: '/how-rfq-works' },
+  { key: 'bulkQuote', path: '/contact' },
+  { key: 'trackRequest', path: '/track-request' },
+  { key: 'faq', path: '/faq' },
+]
 
-function FooterColumn({ title, children, className = "" }) {
+function FooterColumn({ title, children, className = '' }) {
   return (
     <div className={`site-footer__column ${className}`}>
       <h3>{title}</h3>
       {children}
     </div>
-  );
+  )
 }
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { t } = useTranslation()
+  const currentYear = new Date().getFullYear()
 
   return (
     <footer className="site-footer">
@@ -42,13 +45,12 @@ export default function Footer() {
 
       <div className="container">
         <div className="site-footer__main">
-
           {/* BRAND */}
           <div className="site-footer__brand">
             <Link
               to="/"
               className="site-footer__logo"
-              aria-label="SpareHVAC ana səhifə"
+              aria-label={t('footer.homeAria')}
             >
               <img
                 src={logo}
@@ -57,36 +59,35 @@ export default function Footer() {
             </Link>
 
             <p className="site-footer__description">
-              Aeroclima-nın HVAC ehtiyat hissələri üzrə
-              B2B təchizat platforması.
+              {t('footer.description')}
             </p>
 
             <Link
               to="/about"
               className="site-footer__about-link"
             >
-              Haqqımızda
+              {t('footer.about')}
               <ArrowUpRight size={15} />
             </Link>
           </div>
 
           {/* CATALOG */}
-          <FooterColumn title="Kataloq">
-            <nav aria-label="Kataloq keçidləri">
+          <FooterColumn title={t('footer.catalog')}>
+            <nav aria-label={t('footer.catalogAria')}>
               {CATALOG_LINKS.map((item) => (
-                <Link key={item.label} to={item.path}>
-                  {item.label}
+                <Link key={item.key} to={item.path}>
+                  {t(`footer.catalogLinks.${item.key}`)}
                 </Link>
               ))}
             </nav>
           </FooterColumn>
 
           {/* SUPPORT */}
-          <FooterColumn title="Sorğu və dəstək">
-            <nav aria-label="Sorğu və dəstək keçidləri">
+          <FooterColumn title={t('footer.support')}>
+            <nav aria-label={t('footer.supportAria')}>
               {SUPPORT_LINKS.map((item) => (
-                <Link key={item.label} to={item.path}>
-                  {item.label}
+                <Link key={item.key} to={item.path}>
+                  {t(`footer.supportLinks.${item.key}`)}
                 </Link>
               ))}
             </nav>
@@ -94,7 +95,7 @@ export default function Footer() {
 
           {/* CONTACT */}
           <FooterColumn
-            title="Əlaqə"
+            title={t('footer.contact')}
             className="site-footer__contact"
           >
             <a href="mailto:info@aeroclima.az">
@@ -104,41 +105,40 @@ export default function Footer() {
 
             <p className="site-footer__contact-line">
               <MapPin size={17} />
-              <span>Bakı, Azərbaycan</span>
+              <span>{t('footer.location')}</span>
             </p>
 
             <Link
               to="/contact"
               className="site-footer__action"
             >
-              Bizimlə əlaqə
+              {t('footer.contactUs')}
               <ArrowRight size={16} />
             </Link>
           </FooterColumn>
-
         </div>
 
         {/* BOTTOM */}
         <div className="site-footer__bottom">
           <span>
-            © {currentYear} SpareHVAC by Aeroclima.
-            Bütün hüquqlar qorunur.
+            © {currentYear} SpareHVAC by Aeroclima.{' '}
+            {t('footer.rights')}
           </span>
 
           <nav
             className="site-footer__bottom-links"
-            aria-label="Hüquqi məlumatlar"
+            aria-label={t('footer.legalAria')}
           >
             <Link to="/privacy-policy">
-              Məxfilik siyasəti
+              {t('footer.privacy')}
             </Link>
 
             <Link to="/terms">
-              İstifadə şərtləri
+              {t('footer.terms')}
             </Link>
           </nav>
         </div>
       </div>
     </footer>
-  );
+  )
 }

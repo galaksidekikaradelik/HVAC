@@ -1,5 +1,6 @@
 
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 import {
   ArrowRight,
@@ -39,6 +40,8 @@ const ICONS = {
 }
 
 export default function HomeCatalog() {
+  const { t } = useTranslation()
+
   const categories = CATEGORY_ORDER
     .map((id) =>
       PRODUCT_CATEGORIES.find(
@@ -53,16 +56,14 @@ export default function HomeCatalog() {
       aria-labelledby="home-catalog-title"
     >
       <div className="container">
-
         <div className="home-catalog__header">
           <div className="home-catalog__heading">
             <h2 id="home-catalog-title">
-              Məhsul kateqoriyaları
+              {t('homeCatalog.title')}
             </h2>
 
             <p>
-              HVAC sistemləri üçün ən çox axtarılan
-              ehtiyat hissələrini kəşf edin.
+              {t('homeCatalog.description')}
             </p>
           </div>
 
@@ -70,7 +71,7 @@ export default function HomeCatalog() {
             to="/products"
             className="home-catalog__all"
           >
-            Bütün kateqoriyalar
+            {t('homeCatalog.allCategories')}
             <ArrowRight size={17} />
           </Link>
         </div>
@@ -84,18 +85,25 @@ export default function HomeCatalog() {
 
             const imageSrc = categoryImages[imagePath]
 
+            const categoryTitle = t(
+              `homeCatalog.categories.${category.id}`,
+              { defaultValue: category.title }
+            )
+
             return (
               <Link
                 key={category.id}
                 to={`/products/category/${category.slug}`}
                 className="home-catalog__card"
-                aria-label={`${category.title} kateqoriyasına bax`}
+                aria-label={t('homeCatalog.viewCategory', {
+                  title: categoryTitle,
+                })}
               >
                 <div className="home-catalog__image">
                   {imageSrc ? (
                     <img
                       src={imageSrc}
-                      alt={category.title}
+                      alt={categoryTitle}
                       loading="lazy"
                       decoding="async"
                       draggable="false"
@@ -110,7 +118,7 @@ export default function HomeCatalog() {
                 </div>
 
                 <div className="home-catalog__card-footer">
-                  <h3>{category.title}</h3>
+                  <h3>{categoryTitle}</h3>
 
                   <span className="home-catalog__card-arrow">
                     <ArrowRight size={16} />
@@ -120,7 +128,6 @@ export default function HomeCatalog() {
             )
           })}
         </div>
-
       </div>
     </section>
   )

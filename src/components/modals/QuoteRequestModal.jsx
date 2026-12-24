@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   X,
   ArrowRight,
@@ -14,12 +15,6 @@ import {
 } from 'lucide-react'
 
 import { createQuoteRequest } from '../../services/quoteRequests'
-
-const STEP_NAMES = [
-  'Hissə məlumatı',
-  'Tələb və fayllar',
-  'Əlaqə və çatdırılma',
-]
 
 const INITIAL_FORM = {
   partName: '',
@@ -53,6 +48,8 @@ export default function QuoteRequestModal({
   onClose,
   initialPartCode = '',
 }) {
+  const { t } = useTranslation()
+
   const [step, setStep] = useState(1)
   const [form, setForm] = useState(INITIAL_FORM)
   const [files, setFiles] = useState([])
@@ -140,35 +137,31 @@ export default function QuoteRequestModal({
   const validateStep = () => {
     if (step === 1) {
       if (!form.partName.trim()) {
-        return 'Məhsul və ya hissənin adını daxil edin.'
+        return t('quoteModal.errors.partNameRequired')
       }
 
       if (
         !Number.isInteger(Number(form.quantity)) ||
         Number(form.quantity) < 1
       ) {
-        return 'Say 1 və ya daha böyük tam ədəd olmalıdır.'
+        return t('quoteModal.errors.invalidQuantity')
       }
     }
 
     if (step === 3) {
       if (form.fullName.trim().length < 2) {
-        return 'Ad və soyadınızı daxil edin.'
+        return t('quoteModal.errors.fullNameRequired')
       }
 
-      if (
-        !/^\+?[0-9\s()-]{7,30}$/.test(form.phone.trim())
-      ) {
-        return 'Düzgün telefon nömrəsi daxil edin.'
+      if (!/^\+?[0-9\s()-]{7,30}$/.test(form.phone.trim())) {
+        return t('quoteModal.errors.invalidPhone')
       }
 
       if (
         form.email.trim() &&
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-          form.email.trim()
-        )
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
       ) {
-        return 'E-poçt ünvanını düzgün daxil edin.'
+        return t('quoteModal.errors.invalidEmail')
       }
     }
 
@@ -203,19 +196,19 @@ export default function QuoteRequestModal({
       const extension = `.${file.name.split('.').pop()?.toLowerCase()}`
 
       if (!ACCEPTED_EXTENSIONS.includes(extension)) {
-        setError(
-          'Yalnız JPG, PNG, WebP, PDF və XLSX faylları qəbul olunur.'
-        )
+        setError(t('quoteModal.errors.invalidFileType'))
         return
       }
 
       if (file.size > MAX_FILE_SIZE) {
-        setError('Hər fayl maksimum 10 MB ola bilər.')
+        setError(t('quoteModal.errors.fileTooLarge'))
         return
       }
 
       if (combined.length >= MAX_FILES) {
-        setError(`Maksimum ${MAX_FILES} fayl əlavə edə bilərsiniz.`)
+        setError(
+          t('quoteModal.errors.maxFiles', { count: MAX_FILES })
+        )
         return
       }
 
@@ -267,7 +260,7 @@ export default function QuoteRequestModal({
       })
     } catch (err) {
       setError(
-        err.message || 'Sorğu göndərilərkən xəta baş verdi.'
+        err.message || t('quoteModal.errors.submitFailed')
       )
     } finally {
       loadingRef.current = false
@@ -297,6 +290,12 @@ export default function QuoteRequestModal({
     }
   }
 
+  const stepNames = [
+    t('quoteModal.steps.partInfo'),
+    t('quoteModal.steps.requirements'),
+    t('quoteModal.steps.contactDelivery'),
+  ]
+
   return (
     <div
       className="quote-modal__backdrop"
@@ -316,7 +315,7 @@ export default function QuoteRequestModal({
           type="button"
           onClick={handleClose}
           disabled={loading}
-          aria-label="Bağla"
+          aria-label={t('quoteModal.close')}
         >
           <X size={21} />
         </button>
@@ -325,16 +324,13 @@ export default function QuoteRequestModal({
           <div className="quote-modal__success" role="status">
             <CheckCircle2 size={58} strokeWidth={1.4} />
 
-            <h2>Sorğunuz qəbul edildi!</h2>
+            <h2>{t('quoteModal.success.title')}</h2>
 
-            <p>
-              Qiymət sorğunuz uğurla qeydə alındı.
-              Komandamız məlumatlarınızı yoxlayacaq.
-            </p>
+            <p>{t('quoteModal.success.description')}</p>
 
             {success.requestNumber && (
               <div className="quote-modal__reference">
-                <span>Sorğu nömrəsi</span>
+                <span>{t('quoteModal.success.reference')}</span>
                 <strong>{success.requestNumber}</strong>
               </div>
             )}
@@ -344,7 +340,7 @@ export default function QuoteRequestModal({
               className="quote-modal__button quote-modal__button--primary"
               onClick={handleClose}
             >
-              Bağla
+              {t('quoteModal.close')}
               <ArrowRight size={19} />
             </button>
           </div>
@@ -352,23 +348,24 @@ export default function QuoteRequestModal({
           <>
             <header className="quote-modal__header">
               <span className="quote-modal__eyebrow">
-                QİYMƏT TƏKLİFİ AL
+                {t('quoteModal.eyebrow')}
               </span>
 
               <h2 id="quote-modal-title">
-                Doğru hissəni birlikdə müəyyən edək.
+                {t('quoteModal.title')}
               </h2>
 
               <p id="quote-modal-description">
-                Bildiyiniz məlumatları yazın. Parça kodunu
-                bilmirsinizsə, etiket və ya hissənin fotosu
-                kifayətdir.
+                {t('quoteModal.description')}
               </p>
             </header>
 
             <div
               className="quote-modal__progress"
-              aria-label={`3 addımdan ${step}-ci`}
+              aria-label={t('quoteModal.progressAria', {
+                step,
+                total: 3,
+              })}
             >
               {[1, 2, 3].map((number) => (
                 <div
@@ -386,11 +383,14 @@ export default function QuoteRequestModal({
                   {String(step).padStart(2, '0')}
                 </span>
 
-                <strong>{STEP_NAMES[step - 1]}</strong>
+                <strong>{stepNames[step - 1]}</strong>
               </div>
 
               <span className="quote-modal__step-count">
-                3 addımdan {step}-ci
+                {t('quoteModal.stepCount', {
+                  step,
+                  total: 3,
+                })}
               </span>
             </div>
 
@@ -400,14 +400,12 @@ export default function QuoteRequestModal({
               noValidate
             >
               <div className="quote-modal__step-content" key={step}>
-
                 {/* STEP 1 */}
-
                 {step === 1 && (
                   <div className="quote-modal__fields">
                     <div className="quote-modal__field">
                       <label htmlFor="quote-part-name">
-                        Məhsul / hissə adı *
+                        {t('quoteModal.fields.partName')}
                       </label>
 
                       <input
@@ -415,7 +413,7 @@ export default function QuoteRequestModal({
                         name="partName"
                         value={form.partName}
                         onChange={updateField}
-                        placeholder="Məs: kompressor, elektron kart"
+                        placeholder={t('quoteModal.placeholders.partName')}
                         maxLength={180}
                         autoFocus
                       />
@@ -424,7 +422,7 @@ export default function QuoteRequestModal({
                     <div className="quote-modal__field-grid">
                       <div className="quote-modal__field">
                         <label htmlFor="quote-brand">
-                          Marka
+                          {t('quoteModal.fields.brand')}
                         </label>
 
                         <input
@@ -432,14 +430,14 @@ export default function QuoteRequestModal({
                           name="brand"
                           value={form.brand}
                           onChange={updateField}
-                          placeholder="Məs: Daikin"
+                          placeholder={t('quoteModal.placeholders.brand')}
                           maxLength={120}
                         />
                       </div>
 
                       <div className="quote-modal__field">
                         <label htmlFor="quote-model">
-                          Model / parça kodu
+                          {t('quoteModal.fields.modelCode')}
                         </label>
 
                         <input
@@ -447,7 +445,7 @@ export default function QuoteRequestModal({
                           name="modelCode"
                           value={form.modelCode}
                           onChange={updateField}
-                          placeholder="Məs: KSG240S1VKT"
+                          placeholder={t('quoteModal.placeholders.modelCode')}
                           maxLength={180}
                         />
                       </div>
@@ -456,7 +454,7 @@ export default function QuoteRequestModal({
                     <div className="quote-modal__field-grid">
                       <div className="quote-modal__field">
                         <label htmlFor="quote-quantity">
-                          Say
+                          {t('quoteModal.fields.quantity')}
                         </label>
 
                         <input
@@ -473,7 +471,7 @@ export default function QuoteRequestModal({
 
                       <div className="quote-modal__field">
                         <label htmlFor="quote-preference">
-                          Seçim
+                          {t('quoteModal.fields.preference')}
                         </label>
 
                         <select
@@ -483,13 +481,13 @@ export default function QuoteRequestModal({
                           onChange={updateField}
                         >
                           <option value="both">
-                            Orijinal və muadil
+                            {t('quoteModal.preferences.both')}
                           </option>
                           <option value="original">
-                            Yalnız orijinal
+                            {t('quoteModal.preferences.original')}
                           </option>
                           <option value="alternative">
-                            Yalnız muadil
+                            {t('quoteModal.preferences.alternative')}
                           </option>
                         </select>
                       </div>
@@ -498,12 +496,11 @@ export default function QuoteRequestModal({
                 )}
 
                 {/* STEP 2 */}
-
                 {step === 2 && (
                   <div className="quote-modal__fields">
                     <div className="quote-modal__field">
                       <label htmlFor="quote-message">
-                        Əlavə məlumat
+                        {t('quoteModal.fields.message')}
                       </label>
 
                       <textarea
@@ -513,7 +510,7 @@ export default function QuoteRequestModal({
                         onChange={updateField}
                         rows={5}
                         maxLength={3000}
-                        placeholder="Cihaz modeli, seriya nömrəsi, texniki göstəricilər və xüsusi tələblər..."
+                        placeholder={t('quoteModal.placeholders.message')}
                       />
                     </div>
 
@@ -541,12 +538,11 @@ export default function QuoteRequestModal({
                         <Upload size={30} strokeWidth={1.7} />
 
                         <strong>
-                          Foto, etiket və ya siyahı əlavə edin
+                          {t('quoteModal.upload.title')}
                         </strong>
 
                         <span>
-                          JPG, PNG, WebP, PDF, XLSX —
-                          hər fayl maksimum 10 MB
+                          {t('quoteModal.upload.formats')}
                         </span>
                       </label>
                     </div>
@@ -566,12 +562,12 @@ export default function QuoteRequestModal({
 
                             <button
                               type="button"
-                              aria-label={`${file.name} faylını sil`}
+                              aria-label={t('quoteModal.removeFile', {
+                                name: file.name,
+                              })}
                               onClick={() => {
                                 setFiles((previous) =>
-                                  previous.filter(
-                                    (_, i) => i !== index
-                                  )
+                                  previous.filter((_, i) => i !== index)
                                 )
                               }}
                             >
@@ -585,21 +581,19 @@ export default function QuoteRequestModal({
                     <div className="quote-modal__info">
                       <Paperclip size={19} />
                       <span>
-                        Bir neçə məhsul üçün Excel və ya PDF
-                        siyahısı yükləyə bilərsiniz.
+                        {t('quoteModal.upload.info')}
                       </span>
                     </div>
                   </div>
                 )}
 
                 {/* STEP 3 */}
-
                 {step === 3 && (
                   <div className="quote-modal__fields">
                     <div className="quote-modal__field-grid">
                       <div className="quote-modal__field">
                         <label htmlFor="quote-fullname">
-                          Ad və soyad *
+                          {t('quoteModal.fields.fullName')}
                         </label>
 
                         <input
@@ -607,7 +601,7 @@ export default function QuoteRequestModal({
                           name="fullName"
                           value={form.fullName}
                           onChange={updateField}
-                          placeholder="Əlaqə şəxsi"
+                          placeholder={t('quoteModal.placeholders.fullName')}
                           autoComplete="name"
                           maxLength={120}
                         />
@@ -615,7 +609,7 @@ export default function QuoteRequestModal({
 
                       <div className="quote-modal__field">
                         <label htmlFor="quote-company">
-                          Şirkət
+                          {t('quoteModal.fields.company')}
                         </label>
 
                         <input
@@ -623,7 +617,7 @@ export default function QuoteRequestModal({
                           name="company"
                           value={form.company}
                           onChange={updateField}
-                          placeholder="Varsa şirkət adı"
+                          placeholder={t('quoteModal.placeholders.company')}
                           maxLength={160}
                         />
                       </div>
@@ -631,7 +625,7 @@ export default function QuoteRequestModal({
 
                     <div className="quote-modal__field">
                       <label htmlFor="quote-phone">
-                        Telefon / WhatsApp *
+                        {t('quoteModal.fields.phone')}
                       </label>
 
                       <input
@@ -648,7 +642,7 @@ export default function QuoteRequestModal({
 
                     <div className="quote-modal__field">
                       <label htmlFor="quote-email">
-                        E-poçt
+                        {t('quoteModal.fields.email')}
                       </label>
 
                       <input
@@ -666,7 +660,7 @@ export default function QuoteRequestModal({
                     <div className="quote-modal__field-grid">
                       <div className="quote-modal__field">
                         <label htmlFor="quote-country">
-                          Ölkə
+                          {t('quoteModal.fields.country')}
                         </label>
 
                         <input
@@ -680,7 +674,7 @@ export default function QuoteRequestModal({
 
                       <div className="quote-modal__field">
                         <label htmlFor="quote-city">
-                          Şəhər
+                          {t('quoteModal.fields.city')}
                         </label>
 
                         <input
@@ -694,7 +688,6 @@ export default function QuoteRequestModal({
                     </div>
                   </div>
                 )}
-
               </div>
 
               {error && (
@@ -713,7 +706,7 @@ export default function QuoteRequestModal({
                     disabled={loading}
                   >
                     <ArrowLeft size={21} />
-                    Geri
+                    {t('quoteModal.back')}
                   </button>
                 )}
 
@@ -728,24 +721,22 @@ export default function QuoteRequestModal({
                         size={19}
                         className="quote-modal__spinner"
                       />
-                      Göndərilir...
+                      {t('quoteModal.sending')}
                     </>
                   ) : step === 3 ? (
                     <>
-                      Sorğunu göndər
+                      {t('quoteModal.submit')}
                       <Send size={20} />
                     </>
                   ) : (
                     <>
-                      Davam et
+                      {t('quoteModal.continue')}
                       <ArrowRight size={21} />
                     </>
                   )}
                 </button>
               </div>
             </form>
-
-  
           </>
         )}
       </div>

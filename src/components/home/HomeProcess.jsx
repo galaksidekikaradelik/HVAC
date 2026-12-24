@@ -1,4 +1,6 @@
+
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 
 import processImage1 from '../../assets/images/process/doc.png'
@@ -11,27 +13,23 @@ const PROCESS_STEPS = [
   {
     number: '01',
     image: processImage1,
-    title: 'Hissələri siyahıya əlavə edin',
-    description:
-      'Kataloqdan hissələri seçin və lazım olan miqdarı qeyd edin.',
+    key: 'addParts',
   },
   {
     number: '02',
     image: processImage2,
-    title: 'Sorğunu göndərin',
-    description:
-      'RFQ siyahısını yoxlayın və əlaqə məlumatlarınızı daxil edin.',
+    key: 'sendRequest',
   },
   {
     number: '03',
     image: processImage3,
-    title: 'Qiymət təklifinizi alın',
-    description:
-      'SpareHVAC qiyməti, mövcudluğu və çatdırılma müddətini yoxlayaraq sizə təklif göndərir.',
+    key: 'getQuote',
   },
 ]
 
 export default function HomeProcess() {
+  const { t } = useTranslation()
+
   return (
     <section
       id="home-process"
@@ -46,18 +44,17 @@ export default function HomeProcess() {
           />
 
           <h2 id="home-process-title">
-            RFQ
+            {t('homeProcess.titleLine1')}
             <br />
-            necə işləyir?
+            {t('homeProcess.titleLine2')}
           </h2>
 
           <p className="home-process__intro">
-            Kataloqdan ehtiyat hissələrini seçin, sorğunuzu göndərin
-            və uyğun qiymət təklifini rahatlıqla əldə edin.
+            {t('homeProcess.intro')}
           </p>
 
           <Link to="/products" className="home-process__cta">
-            Kataloqa bax
+            {t('homeProcess.cta')}
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -107,8 +104,12 @@ export default function HomeProcess() {
                   </div>
 
                   <div className="home-process__step-content">
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
+                    <h3>
+                      {t(`homeProcess.steps.${step.key}.title`)}
+                    </h3>
+                    <p>
+                      {t(`homeProcess.steps.${step.key}.description`)}
+                    </p>
                   </div>
                 </div>
               </article>

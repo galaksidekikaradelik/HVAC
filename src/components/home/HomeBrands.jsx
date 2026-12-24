@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const brandFiles = import.meta.glob(
   '../../assets/images/brands/*.{webp,png,svg,jpg,jpeg}',
@@ -31,7 +32,7 @@ const BRANDS = [
   { name: 'Clint', file: 'clint' },
 ]
 
-function BrandCard({ brand }) {
+function BrandCard({ brand, fallbackLabel }) {
   const [imageError, setImageError] = useState(false)
   const image = getBrandImage(brand.file)
 
@@ -40,7 +41,7 @@ function BrandCard({ brand }) {
       {image && !imageError ? (
         <img
           src={image}
-          alt={`${brand.name} loqosu`}
+          alt={fallbackLabel}
           draggable="false"
           loading="lazy"
           onError={() => setImageError(true)}
@@ -55,25 +56,22 @@ function BrandCard({ brand }) {
 }
 
 export default function HomeBrands() {
+  const { t } = useTranslation()
+
   return (
     <section
       className="home-brands section"
       aria-labelledby="home-brands-title"
     >
       <div className="container">
-
-        {/* SECTION HEADER */}
-
         <div className="home-brands__header">
           <div>
-
             <h2 id="home-brands-title">
-              Brendlərimiz
+              {t('homeBrands.title')}
             </h2>
 
             <p>
-              Aparıcı HVAC istehsalçılarının məhsul və
-              ehtiyat hissələrini bir yerdə araşdırın.
+              {t('homeBrands.description')}
             </p>
           </div>
 
@@ -81,33 +79,33 @@ export default function HomeBrands() {
             to="/brands"
             className="home-brands__all"
           >
-            Bütün brendlər
+            {t('homeBrands.allBrands')}
             <ArrowUpRight size={17} />
           </Link>
         </div>
-
-        {/* BRAND GRID */}
 
         <div className="home-brands__grid">
           {BRANDS.map((brand) => (
             <BrandCard
               key={brand.file}
               brand={brand}
+              fallbackLabel={t('homeBrands.logoAlt', {
+                brand: brand.name,
+              })}
             />
           ))}
         </div>
 
         <div className="home-brands__bottom">
           <span>
-            Axtardığınız istehsalçını tapa bilmirsiniz?
+            {t('homeBrands.notFound')}
           </span>
 
           <Link to="/contact">
-            Bizimlə əlaqə saxlayın
+            {t('homeBrands.contactUs')}
             <ArrowRight size={15} />
           </Link>
         </div>
-
       </div>
     </section>
   )

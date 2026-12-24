@@ -1,12 +1,13 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   ArrowUpRight,
   Check,
   Copy,
   ClipboardPlus,
-} from "lucide-react";
+} from 'lucide-react'
 
 export default function ProductCard({
   product,
@@ -14,71 +15,76 @@ export default function ProductCard({
   onCompare,
   isCompared = false,
 }) {
-  const [imageError, setImageError] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { t } = useTranslation()
+
+  const [imageError, setImageError] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const productName =
-    product.model || product.title || product.name || "Məhsul";
+    product.model ||
+    product.title ||
+    product.name ||
+    t('productCard.defaultProduct')
 
   const productType =
-    product.title || product.description || "HVAC komponenti";
+    product.title ||
+    product.description ||
+    t('productCard.defaultType')
 
-  const mpn = product.oemCode || product.mpn || "—";
+  const mpn = product.oemCode || product.mpn || '—'
 
   const availability =
-    product.stock === true || product.availability === "in_stock"
-      ? "Stokda var"
-      : product.availability === "limited"
-        ? "Məhdud sayda"
-        : "Sifarişlə";
-
-  const availabilityClass =
-    availability === "Stokda var"
-      ? "in-stock"
-      : availability === "Məhdud sayda"
-        ? "limited-stock"
-        : "on-order";
+    product.stock === true || product.availability === 'in_stock'
+      ? 'inStock'
+      : product.availability === 'limited'
+        ? 'limited'
+        : 'onOrder'
 
   const specifications = [
     {
-      label: "Soyuducu agent",
+      key: 'refrigerant',
       value: product.refrigerant,
     },
     {
-      label: "Elektrik təchizatı",
+      key: 'voltage',
       value: product.voltage,
     },
     {
-      label: "Sürət",
-      value: product.driveType || "Sabit",
+      key: 'speed',
+      value: product.driveType || t('productCard.fixed'),
     },
-  ];
+  ]
 
   const handleCopy = async () => {
-    if (!mpn || mpn === "—") return;
+    if (!mpn || mpn === '—') return
 
     try {
-      await navigator.clipboard.writeText(mpn);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      await navigator.clipboard.writeText(mpn)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1500)
     } catch {
-      setCopied(false);
+      setCopied(false)
     }
-  };
+  }
 
   return (
     <article className="product-card">
-
       {/* CARD HEADER */}
       <div className="product-card__header">
         <span className="product-card__brand">
-          {product.brand || "İstehsalçı"}
+          {product.brand || t('productCard.manufacturer')}
         </span>
 
         <span
-          className={`product-card__status ${availabilityClass}`}
+          className={`product-card__status ${
+            availability === 'inStock'
+              ? 'in-stock'
+              : availability === 'limited'
+                ? 'limited-stock'
+                : 'on-order'
+          }`}
         >
-          {availability}
+          {t(`productCard.availability.${availability}`)}
         </span>
       </div>
 
@@ -86,25 +92,26 @@ export default function ProductCard({
       <Link
         to={`/products/${product.slug}`}
         className="product-card__image"
-        aria-label={`${productName} məhsuluna bax`}
+        aria-label={t('productCard.viewProductAria', {
+          name: productName,
+        })}
       >
         {product.image && !imageError ? (
           <img
             src={product.image}
-            alt={`${product.brand || ""} ${productName}`}
+            alt={`${product.brand || ''} ${productName}`}
             loading="lazy"
             onError={() => setImageError(true)}
           />
         ) : (
           <div className="product-card__image-placeholder">
-            <span>Məhsul şəkli</span>
+            <span>{t('productCard.productImage')}</span>
           </div>
         )}
       </Link>
 
       {/* PRODUCT INFORMATION */}
       <div className="product-card__information">
-
         <h3 className="product-card__model">
           {productName}
         </h3>
@@ -116,13 +123,17 @@ export default function ProductCard({
         <div className="product-card__mpn">
           <span>MPN: {mpn}</span>
 
-          {mpn !== "—" && (
+          {mpn !== '—' && (
             <button
               type="button"
               className="product-card__copy"
               onClick={handleCopy}
-              aria-label="MPN kodunu kopyala"
-              title={copied ? "Kopyalandı" : "Kopyala"}
+              aria-label={t('productCard.copyMpn')}
+              title={
+                copied
+                  ? t('productCard.copied')
+                  : t('productCard.copy')
+              }
             >
               {copied ? (
                 <Check size={15} />
@@ -132,7 +143,6 @@ export default function ProductCard({
             </button>
           )}
         </div>
-
       </div>
 
       {/* SPECIFICATIONS */}
@@ -140,12 +150,14 @@ export default function ProductCard({
         {specifications.map((specification) => (
           <div
             className="product-card__specification"
-            key={specification.label}
+            key={specification.key}
           >
-            <span>{specification.label}</span>
+            <span>
+              {t(`productCard.specifications.${specification.key}`)}
+            </span>
 
             <strong>
-              {specification.value || "—"}
+              {specification.value || '—'}
             </strong>
           </div>
         ))}
@@ -153,7 +165,6 @@ export default function ProductCard({
 
       {/* CARD ACTIONS */}
       <div className="product-card__actions">
-
         <label className="product-card__compare">
           <input
             type="checkbox"
@@ -165,17 +176,16 @@ export default function ProductCard({
             {isCompared && <Check size={13} />}
           </span>
 
-          <span>Müqayisə et</span>
+          <span>{t('productCard.compare')}</span>
         </label>
 
         <Link
           to={`/products/${product.slug}`}
           className="product-card__view"
         >
-          Məhsula bax
+          {t('productCard.viewProduct')}
           <ArrowUpRight size={15} />
         </Link>
-
       </div>
 
       {/* RFQ */}
@@ -185,9 +195,8 @@ export default function ProductCard({
         onClick={() => onAddRFQ?.(product)}
       >
         <ClipboardPlus size={19} />
-        <span>Sorğuya əlavə et</span>
+        <span>{t('productCard.addToRfq')}</span>
       </button>
-
     </article>
-  );
+  )
 }

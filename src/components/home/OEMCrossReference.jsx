@@ -1,7 +1,9 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Search, ChevronDown, ArrowRight } from 'lucide-react'
+
 import '../../style/pages/oem-cross-reference.css'
 
 const MANUFACTURERS = [
@@ -20,6 +22,7 @@ const MANUFACTURERS = [
 
 export default function OEMCrossReference() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   const [partNumber, setPartNumber] = useState('')
   const [manufacturer, setManufacturer] = useState('')
@@ -44,15 +47,9 @@ export default function OEMCrossReference() {
     <section className="oem-cross section" id="oem-cross-reference">
       <div className="container">
         <div className="oem-cross__intro">
-          
+          <h1>{t('oemCrossReference.title')}</h1>
 
-          <h1>OEM Cross Reference</h1>
-
-          <p>
-            Əvəzləyici ehtiyat hissələrinin kodlarını tapın,
-            uyğunluqları yoxlayın və SpareHVAC-dan qiymət
-            təklifi əldə edin.
-          </p>
+          <p>{t('oemCrossReference.description')}</p>
         </div>
 
         <form
@@ -64,12 +61,12 @@ export default function OEMCrossReference() {
               <Search size={21} />
             </span>
 
-            <h2>Hissə kodlarını axtarın</h2>
+            <h2>{t('oemCrossReference.formTitle')}</h2>
           </div>
 
           <div className="oem-cross__field">
             <label htmlFor="oem-part-number">
-              OEM / İstehsalçı hissə kodu
+              {t('oemCrossReference.partNumberLabel')}
             </label>
 
             <input
@@ -77,15 +74,15 @@ export default function OEMCrossReference() {
               type="text"
               value={partNumber}
               onChange={(event) => setPartNumber(event.target.value)}
-              placeholder="Məs: DEMO-001"
+              placeholder={t('oemCrossReference.partNumberPlaceholder')}
               required
             />
           </div>
 
           <div className="oem-cross__field">
             <label htmlFor="oem-manufacturer">
-              İstehsalçı
-              <span>İstəyə bağlı</span>
+              {t('oemCrossReference.manufacturerLabel')}
+              <span>{t('oemCrossReference.optional')}</span>
             </label>
 
             <div className="oem-cross__select-wrap">
@@ -94,7 +91,9 @@ export default function OEMCrossReference() {
                 value={manufacturer}
                 onChange={(event) => setManufacturer(event.target.value)}
               >
-                <option value="">Bütün istehsalçılar</option>
+                <option value="">
+                  {t('oemCrossReference.allManufacturers')}
+                </option>
 
                 {MANUFACTURERS.map((brand) => (
                   <option key={brand} value={brand}>
@@ -113,13 +112,12 @@ export default function OEMCrossReference() {
             disabled={!partNumber.trim()}
           >
             <Search size={19} />
-            Cross Reference axtar
+            {t('oemCrossReference.submit')}
             <ArrowRight size={17} />
           </button>
 
           <p className="oem-cross__note">
-            İstehsalçı məlumdursa, onu seçmək axtarışın
-            dəqiqliyini artırmağa kömək edir.
+            {t('oemCrossReference.note')}
           </p>
         </form>
       </div>

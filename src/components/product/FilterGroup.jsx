@@ -1,20 +1,39 @@
-import { useState } from "react";
+
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export default function FilterGroup({
   filter,
   selected = [],
   onChange,
 }) {
-  const [expanded, setExpanded] = useState(true);
-  const [showAll, setShowAll] = useState(false);
+  const { t } = useTranslation()
 
-  const options = filter?.options || [];
+  const [expanded, setExpanded] = useState(true)
+  const [showAll, setShowAll] = useState(false)
 
-  if (!options.length) return null;
+  const options = filter?.options || []
+
+  if (!options.length) return null
 
   const visibleOptions = showAll
     ? options
-    : options.slice(0, 6);
+    : options.slice(0, 6)
+
+  // Filtr qrupu və seçimlər üçün tərcümə açarları.
+  const translationPrefix = `filters.${filter.key}`
+
+  const translatedLabel = t(
+    `${translationPrefix}.label`,
+    { defaultValue: filter.label }
+  )
+
+  const getOptionLabel = (value) => {
+    return t(
+      `${translationPrefix}.options.${value}`,
+      { defaultValue: value }
+    )
+  }
 
   return (
     <section className="filter-group">
@@ -24,10 +43,10 @@ export default function FilterGroup({
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
       >
-        <span>{filter.label}</span>
+        <span>{translatedLabel}</span>
 
         <span
-          className={`filter-arrow ${expanded ? "open" : ""}`}
+          className={`filter-arrow ${expanded ? 'open' : ''}`}
           aria-hidden="true"
         >
           ⌄
@@ -38,16 +57,18 @@ export default function FilterGroup({
         <div className="filter-group-options">
           {visibleOptions.map((option) => {
             const value =
-              typeof option === "string"
+              typeof option === 'string'
                 ? option
-                : option.value;
+                : option.value
 
-            const label =
-              typeof option === "string"
+            const originalLabel =
+              typeof option === 'string'
                 ? option
-                : option.label;
+                : option.label
 
-            const checked = selected.includes(value);
+            const label = getOptionLabel(originalLabel)
+
+            const checked = selected.includes(value)
 
             return (
               <label
@@ -66,7 +87,7 @@ export default function FilterGroup({
                   {label}
                 </span>
               </label>
-            );
+            )
           })}
 
           {options.length > 6 && (
@@ -76,12 +97,14 @@ export default function FilterGroup({
               onClick={() => setShowAll((prev) => !prev)}
             >
               {showAll
-                ? "Daha az göstər"
-                : `Daha çox göstər (+${options.length - 6})`}
+                ? t('filterGroup.showLess')
+                : t('filterGroup.showMore', {
+                    count: options.length - 6,
+                  })}
             </button>
           )}
         </div>
       )}
     </section>
-  );
+  )
 }
