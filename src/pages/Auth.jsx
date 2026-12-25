@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import '../style/pages/Auth.css'
+import logo from '../assets/images/logo.webp'
 
 export default function Auth({ isOpen, onClose }) {
   const [mode, setMode] = useState('login')
@@ -180,15 +181,13 @@ export default function Auth({ isOpen, onClose }) {
         </button>
 
         {/* BRAND */}
-        <div className="auth-modal-brand">
-          <span className="auth-modal-logo">
-            <Snowflake size={22} />
-          </span>
-
-          <span className="auth-modal-brand-name">
-            Spare<span>HVAC</span>
-          </span>
-        </div>
+       <div className="auth-modal-brand">
+        <img
+          src={logo}
+          alt="SpareHVAC"
+          className="auth-modal-logo-image"
+        />
+      </div>
 
         {/* HEADING */}
         <div className="auth-modal-heading">
@@ -431,15 +430,55 @@ export default function Auth({ isOpen, onClose }) {
               <span />
             </div>
 
-            <div className="auth-modal-social">
-              <button type="button" disabled title="Coming soon">
-                Google
-              </button>
+            
+        <div className="auth-modal-social">
+          {/* GOOGLE */}
+          <button
+            type="button"
+            disabled
+            title="Google authentication coming soon"
+            className="auth-social-button"
+          >
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M43.6 24.5c0-1.5-.1-3-.4-4.4H24v8.3h11a9.4 9.4 0 0 1-4.1 6.2v5.4h6.7c3.9-3.6 6-8.9 6-15.5Z"
+              />
+              <path
+                fill="#34A853"
+                d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.4c-1.9 1.3-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.6A20 20 0 0 0 24 44Z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M12.8 27.5a12 12 0 0 1 0-7.1v-5.6H5.9a20 20 0 0 0 0 18.3l6.9-5.6Z"
+              />
+              <path
+                fill="#EA4335"
+                d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.6c1.6-4.7 6-8.2 11.2-8.2Z"
+              />
+            </svg>
 
-              <button type="button" disabled title="Coming soon">
-                Microsoft
-              </button>
-            </div>
+            <span>Google</span>
+          </button>
+
+          {/* MICROSOFT */}
+          <button
+            type="button"
+            disabled
+            title="Microsoft authentication coming soon"
+            className="auth-social-button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#F25022" d="M1 1h10v10H1z" />
+              <path fill="#7FBA00" d="M13 1h10v10H13z" />
+              <path fill="#00A4EF" d="M1 13h10v10H1z" />
+              <path fill="#FFB900" d="M13 13h10v10H13z" />
+            </svg>
+
+            <span>Microsoft</span>
+          </button>
+        </div>
+
           </>
         )}
 
