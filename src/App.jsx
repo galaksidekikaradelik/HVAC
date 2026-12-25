@@ -25,13 +25,14 @@ export default function App() {
         <Routes>
 
           {/* AUTH ROUTES — SiteLayout xaricində */}
-          <Route path="/login" element={<Auth />} />
-          <Route path="/register" element={<Auth />} />
-          <Route path="/account/register" element={<Auth />} />
-          <Route path="/forgot-password" element={<Auth />} />
+          
 
           {/* MAIN WEBSITE */}
           <Route element={<SiteLayout />}>
+            <Route path="/login" element={<Auth />} />
+            <Route path="/register" element={<Auth />} />
+            <Route path="/account/register" element={<Auth />} />
+            <Route path="/forgot-password" element={<Auth />} />
             <Route index element={<Home />} />
 
             <Route
