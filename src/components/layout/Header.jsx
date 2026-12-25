@@ -35,6 +35,7 @@ import {
 import logo from '../../assets/images/logo.webp'
 import { PRODUCT_CATEGORIES } from '../../data/productCategories'
 import QuoteRequestModal from '../modals/QuoteRequestModal'
+import Auth from '../../pages/Auth'
 import { useSearchContext } from '../../context/useSearchContext'
 
 const CATEGORY_ICONS = [
@@ -62,6 +63,7 @@ export default function Header() {
   const [categoriesOpen, setCategoriesOpen] = useState(false)
   const [quoteOpen, setQuoteOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(false)
 
   const fileInputRef = useRef(null)
 
@@ -108,6 +110,15 @@ export default function Header() {
   const openQuote = () => {
     closeMenus()
     setQuoteOpen(true)
+  }
+
+  const openAuth = () => {
+    closeMenus()
+    setAuthOpen(true)
+  }
+
+  const closeAuth = () => {
+    setAuthOpen(false)
   }
 
   const handleSearch = (event) => {
@@ -169,13 +180,16 @@ export default function Header() {
 
   return (
     <>
+      {/* TOP BAR */}
       <div className="site-header__top">
         <div className="container site-header__top-inner">
+
           <span className="site-header__top-caption">
             {t('header.topCaption')}
           </span>
 
           <div className="site-header__top-links">
+
             <span className="site-header__top-item">
               <Truck size={15} />
               {t('header.trackRequest')}
@@ -184,6 +198,7 @@ export default function Header() {
             <span className="site-header__top-divider" />
 
             <div className="site-header__language">
+
               <button
                 type="button"
                 className="site-header__language-button"
@@ -203,6 +218,7 @@ export default function Header() {
 
               {languageOpen && (
                 <div className="site-header__language-menu">
+
                   {LANGUAGES.map((item) => (
                     <button
                       key={item.code}
@@ -216,17 +232,22 @@ export default function Header() {
                       {item.label}
                     </button>
                   ))}
+
                 </div>
               )}
+
             </div>
           </div>
         </div>
       </div>
 
+      {/* MAIN HEADER */}
       <header className="site-header">
+
         <div className="site-header__main">
           <div className="container site-header__main-inner">
 
+            {/* LOGO */}
             <Link
               to="/"
               className="site-header__logo"
@@ -236,6 +257,7 @@ export default function Header() {
               <img src={logo} alt="SpareHVAC" />
             </Link>
 
+            {/* SEARCH */}
             <form
               className={`site-header__search ${
                 showHeaderSearch ? 'site-header__search--compact' : ''
@@ -271,6 +293,7 @@ export default function Header() {
               </button>
             </form>
 
+            {/* COMPARE */}
             <Link
               to="/compare"
               className={`site-header__compare ${
@@ -283,6 +306,7 @@ export default function Header() {
               <span>{t('header.compare')}</span>
             </Link>
 
+            {/* FILE INPUT */}
             <input
               ref={fileInputRef}
               type="file"
@@ -291,17 +315,21 @@ export default function Header() {
               onChange={handleFileChange}
             />
 
+            {/* QUICK ACTIONS */}
             <div className="site-header__quick-actions">
-              <Link
-                to="/login"
+
+              {/* ACCOUNT */}
+              <button
+                type="button"
                 className="site-header__quick-action"
-                onClick={closeMenus}
+                onClick={openAuth}
                 aria-label={t('header.account')}
               >
                 <UserRound size={21} />
                 <span>{t('header.account')}</span>
-              </Link>
+              </button>
 
+              {/* RFQ */}
               <button
                 type="button"
                 className="site-header__quick-action"
@@ -310,8 +338,10 @@ export default function Header() {
                 <ClipboardList size={21} />
                 <span>RFQ</span>
               </button>
+
             </div>
 
+            {/* MOBILE MENU BUTTON */}
             <button
               type="button"
               className="site-header__mobile-toggle"
@@ -324,12 +354,16 @@ export default function Header() {
             >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
+
           </div>
         </div>
 
+        {/* SELECTED FILE */}
         {selectedFile && (
           <div className="site-header__file-status">
+
             <Camera size={14} />
+
             <span>
               {selectedFile.name} {t('header.fileSelected')}
             </span>
@@ -341,11 +375,15 @@ export default function Header() {
             >
               <X size={14} />
             </button>
+
           </div>
         )}
 
+        {/* NAVIGATION */}
         <div className="site-header__navigation">
+
           <div className="container site-header__navigation-inner">
+
             <nav
               id="main-navigation"
               className={`site-header__nav ${
@@ -353,7 +391,10 @@ export default function Header() {
               }`}
               aria-label={t('header.navigation')}
             >
+
+              {/* CATEGORIES */}
               <div className="site-header__dropdown site-header__categories">
+
                 <button
                   type="button"
                   className={`site-header__categories-button ${
@@ -364,7 +405,9 @@ export default function Header() {
                   aria-controls="header-categories-menu"
                 >
                   <Menu size={19} />
+
                   <span>{t('header.allCategories')}</span>
+
                   <ChevronDown
                     size={17}
                     className={categoriesOpen ? 'is-rotated' : ''}
@@ -376,6 +419,7 @@ export default function Header() {
                     className="site-header__dropdown-panel site-header__dropdown-panel--categories"
                     id="header-categories-menu"
                   >
+
                     <div className="site-header__category-menu-heading">
                       <div>
                         <h3>{t('header.productCategories')}</h3>
@@ -383,6 +427,7 @@ export default function Header() {
                     </div>
 
                     <div className="site-header__category-grid">
+
                       {PRODUCT_CATEGORIES.map((category, index) => {
                         const Icon = CATEGORY_ICONS[index] || Package
 
@@ -410,6 +455,7 @@ export default function Header() {
                           </Link>
                         )
                       })}
+
                     </div>
 
                     <Link
@@ -420,10 +466,13 @@ export default function Header() {
                       {t('header.viewAllParts')}
                       <ArrowUpRight size={16} />
                     </Link>
+
                   </div>
                 )}
+
               </div>
 
+              {/* NAV LINKS */}
               {NAV_LINKS.map((item) => {
                 const isProcessLink =
                   item.path === '/#home-process'
@@ -459,6 +508,7 @@ export default function Header() {
                 )
               })}
 
+              {/* MOBILE RFQ */}
               <button
                 type="button"
                 className="site-header__mobile-rfq"
@@ -467,15 +517,25 @@ export default function Header() {
                 {t('header.getQuote')}
                 <ArrowUpRight size={18} />
               </button>
+
             </nav>
           </div>
         </div>
+
       </header>
 
+      {/* RFQ MODAL */}
       <QuoteRequestModal
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}
       />
+
+      {/* AUTH MODAL */}
+      <Auth
+        isOpen={authOpen}
+        onClose={closeAuth}
+      />
+
     </>
   )
 }

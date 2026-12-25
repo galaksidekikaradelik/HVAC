@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import SiteLayout from './components/layout/SiteLayout'
@@ -12,8 +13,6 @@ import ProductCategory from './pages/ProductCategory'
 import ProductDetail from './pages/ProductDetail'
 import Brands from './pages/Brands'
 
-import Auth from './pages/Auth'
-
 const Placeholder = ({ title }) => (
   <PagePlaceholder title={title} />
 )
@@ -24,15 +23,9 @@ export default function App() {
       <SearchProvider>
         <Routes>
 
-          {/* AUTH ROUTES — SiteLayout xaricində */}
-          
-
           {/* MAIN WEBSITE */}
           <Route element={<SiteLayout />}>
-            <Route path="/login" element={<Auth />} />
-            <Route path="/register" element={<Auth />} />
-            <Route path="/account/register" element={<Auth />} />
-            <Route path="/forgot-password" element={<Auth />} />
+
             <Route index element={<Home />} />
 
             <Route
@@ -65,14 +58,21 @@ export default function App() {
               element={<Placeholder title="Məqalə" />}
             />
 
-            <Route path="faq" element={<FAQ />} />
+            <Route
+              path="faq"
+              element={<FAQ />}
+            />
 
-            <Route path="contact" element={<Contact />} />
+            <Route
+              path="contact"
+              element={<Contact />}
+            />
 
             <Route
               path="*"
               element={<Placeholder title="404 — Səhifə tapılmadı" />}
             />
+
           </Route>
 
         </Routes>

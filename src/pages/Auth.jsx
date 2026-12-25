@@ -1,7 +1,7 @@
 
-import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import {
+  X,
   Eye,
   EyeOff,
   Mail,
@@ -10,23 +10,15 @@ import {
   Building2,
   Phone,
   ArrowRight,
-  CheckCircle2,
-  Snowflake,
-  ShieldCheck,
   ArrowLeft,
+  ShieldCheck,
+  Snowflake,
 } from 'lucide-react'
 
 import '../style/pages/Auth.css'
 
-export default function Auth() {
-  const location = useLocation()
-
-  const isRegister =
-    location.pathname === '/register' ||
-    location.pathname === '/account/register'
-
-  const isForgot = location.pathname === '/forgot-password'
-
+export default function Auth({ isOpen, onClose }) {
+  const [mode, setMode] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
@@ -43,8 +35,46 @@ export default function Auth() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
+  const isRegister = mode === 'register'
+  const isForgot = mode === 'forgot'
+
+  const changeMode = (nextMode) => {
+    setMode(nextMode)
+    setError('')
+    setMessage('')
+    setShowPassword(false)
+    setShowConfirmPassword(false)
+  }
+
+  const handleClose = () => {
+    onClose?.()
+    setMode('login')
+    setError('')
+    setMessage('')
+    setShowPassword(false)
+    setShowConfirmPassword(false)
+  }
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        handleClose()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
 
     setFormData((prev) => ({
       ...prev,
@@ -55,13 +85,11 @@ export default function Auth() {
     setMessage('')
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
+  const handleSubmit = (event) => {
+    event.preventDefault()
     setError('')
     setMessage('')
 
-    // REGISTER VALIDATION
     if (isRegister) {
       if (!formData.fullName.trim()) {
         setError('Ad və soyad daxil edilməlidir.')
@@ -85,7 +113,6 @@ export default function Auth() {
         return
       }
 
-      // Backend üçün hazır request body
       const registerPayload = {
         fullName: formData.fullName.trim(),
         companyName: formData.companyName.trim(),
@@ -98,13 +125,12 @@ export default function Auth() {
       console.log('Register payload:', registerPayload)
 
       setMessage(
-        'Məlumatlar uğurla yoxlanıldı. Hesab yaratmaq üçün backend bağlantısı gözlənilir.'
+        'Məlumatlar yoxlanıldı. Hesab yaratmaq üçün backend bağlantısı gözlənilir.'
       )
 
       return
     }
 
-    // FORGOT PASSWORD
     if (isForgot) {
       setMessage(
         'Şifrə bərpa sorğusu üçün backend bağlantısı gözlənilir.'
@@ -112,9 +138,8 @@ export default function Auth() {
       return
     }
 
-    // LOGIN
     if (formData.password.length < 8) {
-      setError('Email və minimum 8 simvolluq şifrə daxil edin.')
+      setError('Minimum 8 simvolluq şifrə daxil edin.')
       return
     }
 
@@ -130,425 +155,332 @@ export default function Auth() {
     )
   }
 
-  const title = isRegister
-    ? 'Create your account'
-    : isForgot
-      ? 'Reset your password'
-      : 'Welcome back'
-
-  const description = isRegister
-    ? 'Create your SpareHVAC account and discover quality HVAC solutions.'
-    : isForgot
-      ? 'Enter your email address to start recovering your account.'
-      : 'Sign in to your SpareHVAC account and continue.'
+  if (!isOpen) return null
 
   return (
-    <main className="auth-page">
-      <div className="auth-wrapper">
+    <div
+      className="auth-modal-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) handleClose()
+      }}
+    >
+      <section
+        className="auth-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+      >
+        <button
+          type="button"
+          className="auth-modal-close"
+          onClick={handleClose}
+          aria-label="Bağla"
+        >
+          <X size={21} />
+        </button>
 
-        {/* LEFT BRAND PANEL */}
-        <section className="auth-brand">
+        {/* BRAND */}
+        <div className="auth-modal-brand">
+          <span className="auth-modal-logo">
+            <Snowflake size={22} />
+          </span>
 
-          <div className="auth-brand-top">
-            <Link to="/" className="auth-logo">
-              <span className="auth-logo-icon">
-                <Snowflake size={29} strokeWidth={2.3} />
-              </span>
+          <span className="auth-modal-brand-name">
+            Spare<span>HVAC</span>
+          </span>
+        </div>
 
-              <span>
-                Spare<span>HVAC</span>
-              </span>
-            </Link>
+        {/* HEADING */}
+        <div className="auth-modal-heading">
+          <span className="auth-modal-eyebrow">
+            {isRegister
+              ? 'JOIN SPAREHVAC'
+              : isForgot
+                ? 'ACCOUNT RECOVERY'
+                : 'WELCOME BACK'}
+          </span>
 
-            <span className="auth-brand-tag">
-              HVAC PARTS & SOLUTIONS
-            </span>
-          </div>
+          <h2 id="auth-modal-title">
+            {isRegister
+              ? 'Create your account'
+              : isForgot
+                ? 'Forgot password?'
+                : 'Sign in to your account'}
+          </h2>
 
-          <div className="auth-brand-content">
+          <p>
+            {isRegister
+              ? 'Create your account and discover quality HVAC solutions.'
+              : isForgot
+                ? 'Enter your email address to recover your account.'
+                : 'Access your SpareHVAC account and manage your experience.'}
+          </p>
+        </div>
 
-            <div className="auth-decoration auth-decoration-one" />
-            <div className="auth-decoration auth-decoration-two" />
+        {/* FORM */}
+        <form className="auth-modal-form" onSubmit={handleSubmit}>
 
-            <div className="auth-brand-text">
+          {isRegister && (
+            <>
+              <div className="auth-modal-field">
+                <label htmlFor="auth-fullName">Full name *</label>
 
-              <span className="auth-eyebrow">
-                {isRegister
-                  ? 'JOIN SPAREHVAC'
-                  : 'WELCOME TO SPAREHVAC'}
-              </span>
-
-              <h1>
-                Reliable HVAC Parts.
-                <br />
-                <span>Smarter Solutions.</span>
-              </h1>
-
-              <p>
-                Everything you need for your HVAC systems,
-                all in one place. Discover quality components
-                and professional solutions.
-              </p>
-
-              <div className="auth-brand-features">
-
-                <div>
-                  <CheckCircle2 size={17} />
-                  <span>Quality HVAC components</span>
-                </div>
-
-                <div>
-                  <CheckCircle2 size={17} />
-                  <span>Trusted brands and products</span>
-                </div>
-
-                <div>
-                  <CheckCircle2 size={17} />
-                  <span>Simple product discovery</span>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-          <div className="auth-brand-bottom">
-            <span>© 2026 SpareHVAC</span>
-            <span>Built for better cooling solutions.</span>
-          </div>
-
-        </section>
-
-        {/* RIGHT FORM PANEL */}
-        <section className="auth-form-section">
-
-          <div className="auth-form-container">
-
-            <div className="auth-form-heading">
-
-              <div className="auth-heading-icon">
-                {isForgot ? (
-                  <Lock size={23} />
-                ) : isRegister ? (
-                  <UserRound size={23} />
-                ) : (
-                  <ShieldCheck size={23} />
-                )}
-              </div>
-
-              <span className="auth-welcome">
-                {isRegister
-                  ? 'CREATE ACCOUNT'
-                  : isForgot
-                    ? 'ACCOUNT RECOVERY'
-                    : 'WELCOME BACK'}
-              </span>
-
-              <h2>{title}</h2>
-              <p>{description}</p>
-
-            </div>
-
-            <form className="auth-form" onSubmit={handleSubmit}>
-
-              {/* FULL NAME */}
-              {isRegister && (
-                <div className="auth-field">
-                  <label htmlFor="fullName">
-                    Full name *
-                  </label>
-
-                  <div className="auth-input-wrap">
-                    <UserRound size={18} />
-
-                    <input
-                      id="fullName"
-                      type="text"
-                      name="fullName"
-                      placeholder="Enter your full name"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      autoComplete="name"
-                      required
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* COMPANY */}
-              {isRegister && (
-                <div className="auth-field">
-                  <label htmlFor="companyName">
-                    Company name
-                    <span className="auth-optional"> (Optional)</span>
-                  </label>
-
-                  <div className="auth-input-wrap">
-                    <Building2 size={18} />
-
-                    <input
-                      id="companyName"
-                      type="text"
-                      name="companyName"
-                      placeholder="Enter your company name"
-                      value={formData.companyName}
-                      onChange={handleChange}
-                      autoComplete="organization"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* EMAIL */}
-              <div className="auth-field">
-                <label htmlFor="email">
-                  Your email *
-                </label>
-
-                <div className="auth-input-wrap">
-                  <Mail size={18} />
+                <div className="auth-modal-input">
+                  <UserRound size={18} />
 
                   <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    placeholder="example@email.com"
-                    value={formData.email}
+                    id="auth-fullName"
+                    name="fullName"
+                    type="text"
+                    placeholder="Enter your full name"
+                    value={formData.fullName}
                     onChange={handleChange}
-                    autoComplete="email"
+                    autoComplete="name"
                     required
                   />
                 </div>
               </div>
 
-              {/* PHONE */}
-              {isRegister && (
-                <div className="auth-field">
-                  <label htmlFor="phone">
-                    Phone number *
-                  </label>
+              <div className="auth-modal-field">
+                <label htmlFor="auth-companyName">
+                  Company name
+                  <span className="auth-modal-optional"> (Optional)</span>
+                </label>
 
-                  <div className="auth-input-wrap">
-                    <Phone size={18} />
+                <div className="auth-modal-input">
+                  <Building2 size={18} />
 
-                    <input
-                      id="phone"
-                      type="tel"
-                      name="phone"
-                      placeholder="+994 50 000 00 00"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      autoComplete="tel"
-                      required
-                    />
-                  </div>
+                  <input
+                    id="auth-companyName"
+                    name="companyName"
+                    type="text"
+                    placeholder="Enter your company name"
+                    value={formData.companyName}
+                    onChange={handleChange}
+                    autoComplete="organization"
+                  />
                 </div>
-              )}
+              </div>
+            </>
+          )}
 
-              {/* PASSWORD */}
-              {!isForgot && (
-                <div className="auth-field">
+          <div className="auth-modal-field">
+            <label htmlFor="auth-email">Email address *</label>
 
-                  <label htmlFor="password">
-                    Password *
-                  </label>
+            <div className="auth-modal-input">
+              <Mail size={18} />
 
-                  <div className="auth-input-wrap">
-                    <Lock size={18} />
+              <input
+                id="auth-email"
+                name="email"
+                type="email"
+                placeholder="example@email.com"
+                value={formData.email}
+                onChange={handleChange}
+                autoComplete="email"
+                required
+              />
+            </div>
+          </div>
 
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      name="password"
-                      placeholder="Enter your password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      autoComplete={
-                        isRegister ? 'new-password' : 'current-password'
-                      }
-                      minLength={8}
-                      required
-                    />
+          {isRegister && (
+            <div className="auth-modal-field">
+              <label htmlFor="auth-phone">Phone number *</label>
 
-                    <button
-                      type="button"
-                      className="auth-password-toggle"
-                      onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={
-                        showPassword ? 'Hide password' : 'Show password'
-                      }
-                    >
-                      {showPassword
-                        ? <EyeOff size={18} />
-                        : <Eye size={18} />}
-                    </button>
-                  </div>
+              <div className="auth-modal-input">
+                <Phone size={18} />
 
-                  {isRegister && (
-                    <span className="auth-field-hint">
-                      Minimum 8 characters
-                    </span>
-                  )}
+                <input
+                  id="auth-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+994 50 000 00 00"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  autoComplete="tel"
+                  required
+                />
+              </div>
+            </div>
+          )}
 
-                </div>
-              )}
+          {!isForgot && (
+            <div className="auth-modal-field">
+              <label htmlFor="auth-password">Password *</label>
 
-              {/* CONFIRM PASSWORD */}
-              {isRegister && (
-                <div className="auth-field">
+              <div className="auth-modal-input">
+                <Lock size={18} />
 
-                  <label htmlFor="confirmPassword">
-                    Confirm password *
-                  </label>
+                <input
+                  id="auth-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  autoComplete={
+                    isRegister ? 'new-password' : 'current-password'
+                  }
+                  minLength={8}
+                  required
+                />
 
-                  <div className="auth-input-wrap">
-                    <Lock size={18} />
-
-                    <input
-                      id="confirmPassword"
-                      type={
-                        showConfirmPassword ? 'text' : 'password'
-                      }
-                      name="confirmPassword"
-                      placeholder="Confirm your password"
-                      value={formData.confirmPassword}
-                      onChange={handleChange}
-                      autoComplete="new-password"
-                      required
-                    />
-
-                    <button
-                      type="button"
-                      className="auth-password-toggle"
-                      onClick={() =>
-                        setShowConfirmPassword((prev) => !prev)
-                      }
-                      aria-label={
-                        showConfirmPassword
-                          ? 'Hide password'
-                          : 'Show password'
-                      }
-                    >
-                      {showConfirmPassword
-                        ? <EyeOff size={18} />
-                        : <Eye size={18} />}
-                    </button>
-                  </div>
-
-                </div>
-              )}
-
-              {/* LOGIN OPTIONS */}
-              {!isRegister && !isForgot && (
-                <div className="auth-form-options">
-
-                  <label className="auth-checkbox">
-                    <input type="checkbox" />
-                    <span>Remember me</span>
-                  </label>
-
-                  <Link to="/forgot-password">
-                    Forgot password?
-                  </Link>
-
-                </div>
-              )}
-
-              {/* FEEDBACK */}
-              {error && (
-                <div
-                  className="auth-feedback auth-error"
-                  role="alert"
+                <button
+                  type="button"
+                  className="auth-modal-eye"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label="Toggle password visibility"
                 >
-                  {error}
-                </div>
-              )}
+                  {showPassword
+                    ? <EyeOff size={18} />
+                    : <Eye size={18} />}
+                </button>
+              </div>
 
-              {message && (
-                <div
-                  className="auth-feedback auth-success"
-                  role="status"
-                >
-                  {message}
-                </div>
-              )}
-
-              {/* SUBMIT */}
-              <button type="submit" className="auth-submit">
-
-                <span>
-                  {isRegister
-                    ? 'Create Account'
-                    : isForgot
-                      ? 'Send Reset Link'
-                      : 'Sign In'}
+              {isRegister && (
+                <span className="auth-modal-hint">
+                  Minimum 8 characters
                 </span>
+              )}
+            </div>
+          )}
 
-                <ArrowRight size={18} />
+          {isRegister && (
+            <div className="auth-modal-field">
+              <label htmlFor="auth-confirmPassword">
+                Confirm password *
+              </label>
 
+              <div className="auth-modal-input">
+                <Lock size={18} />
+
+                <input
+                  id="auth-confirmPassword"
+                  name="confirmPassword"
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  placeholder="Confirm your password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  autoComplete="new-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="auth-modal-eye"
+                  onClick={() =>
+                    setShowConfirmPassword((prev) => !prev)
+                  }
+                  aria-label="Toggle confirm password visibility"
+                >
+                  {showConfirmPassword
+                    ? <EyeOff size={18} />
+                    : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!isRegister && !isForgot && (
+            <div className="auth-modal-options">
+              <label>
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+
+              <button
+                type="button"
+                onClick={() => changeMode('forgot')}
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
+
+          {error && (
+            <div className="auth-modal-feedback is-error" role="alert">
+              {error}
+            </div>
+          )}
+
+          {message && (
+            <div className="auth-modal-feedback is-success" role="status">
+              {message}
+            </div>
+          )}
+
+          <button type="submit" className="auth-modal-submit">
+            <span>
+              {isRegister
+                ? 'Create Account'
+                : isForgot
+                  ? 'Send Reset Link'
+                  : 'Sign In'}
+            </span>
+
+            <ArrowRight size={18} />
+          </button>
+        </form>
+
+        {/* DIVIDER AND SOCIAL */}
+        {!isForgot && (
+          <>
+            <div className="auth-modal-divider">
+              <span />
+              <p>or continue with</p>
+              <span />
+            </div>
+
+            <div className="auth-modal-social">
+              <button type="button" disabled title="Coming soon">
+                Google
               </button>
 
-            </form>
-
-            {/* SOCIAL LOGIN */}
-            {!isForgot && (
-              <>
-                <div className="auth-divider">
-                  <span />
-                  <p>or continue with</p>
-                  <span />
-                </div>
-
-                <div className="auth-socials">
-                  <button
-                    type="button"
-                    disabled
-                    title="Coming soon"
-                  >
-                    Google
-                  </button>
-
-                  <button
-                    type="button"
-                    disabled
-                    title="Coming soon"
-                  >
-                    Microsoft
-                  </button>
-                </div>
-              </>
-            )}
-
-            {/* PAGE SWITCH */}
-            <div className="auth-switch">
-
-              {isForgot ? (
-                <Link to="/login" className="auth-back-link">
-                  <ArrowLeft size={16} />
-                  Back to login
-                </Link>
-              ) : isRegister ? (
-                <>
-                  Already have an account?
-                  <Link to="/login">Sign in</Link>
-                </>
-              ) : (
-                <>
-                  Don't have an account?
-                  <Link to="/register">Create account</Link>
-                </>
-              )}
-
+              <button type="button" disabled title="Coming soon">
+                Microsoft
+              </button>
             </div>
+          </>
+        )}
 
-            <div className="auth-security">
-              <ShieldCheck size={15} />
-              <span>Secure account access</span>
-            </div>
+        {/* SWITCH */}
+        <div className="auth-modal-switch">
+          {isForgot ? (
+            <button
+              type="button"
+              onClick={() => changeMode('login')}
+            >
+              <ArrowLeft size={16} />
+              Back to login
+            </button>
+          ) : isRegister ? (
+            <>
+              Already have an account?
+              <button
+                type="button"
+                onClick={() => changeMode('login')}
+              >
+                Sign in
+              </button>
+            </>
+          ) : (
+            <>
+              Don't have an account?
+              <button
+                type="button"
+                onClick={() => changeMode('register')}
+              >
+                Create account
+              </button>
+            </>
+          )}
+        </div>
 
-          </div>
-        </section>
-
-      </div>
-    </main>
+        <div className="auth-modal-security">
+          <ShieldCheck size={15} />
+          <span>Secure account access</span>
+        </div>
+      </section>
+    </div>
   )
 }
