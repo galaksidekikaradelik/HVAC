@@ -1,27 +1,26 @@
 
 export const CATEGORY_FILTER_CONFIG = {
-  // 1. KOMPRESSORLAR
+  
   kompressorlar: [
     {
       key: "compressorType",
       label: "Kompressor tipi",
       type: "checkbox",
+      defaultExpanded: true,
       options: [
         "Scroll",
         "Rotary",
         "Pistonlu",
         "Vintli",
         "Mərkəzdənqaçma",
-        "Linear",
-        "Hermetik",
-        "Yarımhermetik",
-        "Açıq tip",
       ],
     },
     {
       key: "brand",
       label: "Marka",
       type: "checkbox",
+      defaultExpanded: true,
+      visibleCount: 5,
       options: [
         "Bitzer",
         "Copeland",
@@ -45,6 +44,8 @@ export const CATEGORY_FILTER_CONFIG = {
       key: "refrigerant",
       label: "Soyuducu agent",
       type: "checkbox",
+      defaultExpanded: false,
+      visibleCount: 5,
       options: [
         "R22",
         "R32",
@@ -61,59 +62,46 @@ export const CATEGORY_FILTER_CONFIG = {
       ],
     },
     {
-      key: "application",
-      label: "Tətbiq sahəsi",
+      key: "speedControl",
+      label: "Sürət idarəetmə tipi",
       type: "checkbox",
+      defaultExpanded: false,
       options: [
-        "Kondisioner",
-        "Soyuducu",
-        "Dondurucu",
-        "Soyuq kamera",
-        "Chiller",
-        "İstilik nasosu",
-        "Kommersiya soyutma",
-        "Sənaye soyutma",
+        "Fixed Speed",
+        "Inverter",
       ],
     },
     {
       key: "capacity",
       label: "Soyutma gücü",
-      type: "checkbox",
-      options: [
-        "1–3 kW",
-        "3–5 kW",
-        "5–10 kW",
-        "10–20 kW",
-        "20–30 kW",
-        "30–50 kW",
-        "50 kW+",
-      ],
+      type: "range",
+      defaultExpanded: false,
+      units: ["kW", "BTU/h", "TR"],
+      options: [],
     },
     {
       key: "powerSupply",
-      label: "Qidalanma gərginliyi",
+      label: "Elektrik təchizatı",
       type: "checkbox",
+      defaultExpanded: false,
       options: [
-        "110–120V",
-        "200–220V",
-        "220–240V",
-        "380–400V",
-        "400–415V",
+        "220–240 V / 1 Ph",
+        "380–415 V / 3 Ph",
       ],
     },
     {
-      key: "phase",
-      label: "Faza sayı",
+      key: "constructionType",
+      label: "Konstruksiya tipi",
       type: "checkbox",
-      options: ["1 faza", "3 faza"],
-    },
-    {
-      key: "frequency",
-      label: "Tezlik",
-      type: "checkbox",
-      options: ["50 Hz", "60 Hz", "50/60 Hz"],
+      defaultExpanded: false,
+      options: [
+        "Hermetik",
+        "Yarımhermetik",
+        "Açıq tip",
+      ],
     },
   ],
+
 
   // 2. SOYUDUCU KONTUR KOMPONENTLƏRİ
   "soyuducu-kontur-komponentleri": [

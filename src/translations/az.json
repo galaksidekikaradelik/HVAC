@@ -22,19 +22,19 @@
     "viewAllParts": "Bütün HVAC ehtiyat hissələrinə bax",
     "getQuote": "Qiymət təklifi al",
     "categoryNames": {
-    "kompressorlar": "Kompressorlar",
-    "soyuducu-kontur-komponentleri": "Soyuducu kontur komponentləri",
-    "elektron-kartlar-elektrik-hisseleri": "Elektron kartlar və elektrik hissələri",
-    "fanlar-ve-muherrikler": "Fanlar və mühərriklər",
-    "sensorlar-ve-avtomatika": "Sensorlar və avtomatika",
-    "istilik-mubadile-aparatlari": "İstilik mübadilə aparatları",
-    "filtrler-ve-hava-komponentleri": "Filtrlər və hava komponentləri",
-    "nasoslar-ve-hidronika": "Nasoslar və hidronika",
-    "qazan-ve-isitme-ehtiyat-hisseleri": "Qazan və isitmə ehtiyat hissələri",
-    "kondensat-ve-drenaj-sistemleri": "Kondensat və drenaj sistemləri",
-    "korpus-ve-konstruktiv-oem-hisseler": "Korpus və konstruktiv OEM hissələr",
-    "servis-ve-olcu-avadanliqlari": "Servis və ölçü avadanlıqları"
-  }
+      "kompressorlar": "Kompressorlar",
+      "soyuducu-kontur-komponentleri": "Soyuducu kontur komponentləri",
+      "elektron-kartlar-elektrik-hisseleri": "Elektron kartlar və elektrik hissələri",
+      "fanlar-ve-muherrikler": "Fanlar və mühərriklər",
+      "sensorlar-ve-avtomatika": "Sensorlar və avtomatika",
+      "istilik-mubadile-aparatlari": "İstilik mübadilə aparatları",
+      "filtrler-ve-hava-komponentleri": "Filtrlər və hava komponentləri",
+      "nasoslar-ve-hidronika": "Nasoslar və hidronika",
+      "qazan-ve-isitme-ehtiyat-hisseleri": "Qazan və isitmə ehtiyat hissələri",
+      "kondensat-ve-drenaj-sistemleri": "Kondensat və drenaj sistemləri",
+      "korpus-ve-konstruktiv-oem-hisseler": "Korpus və konstruktiv OEM hissələr",
+      "servis-ve-olcu-avadanliqlari": "Servis və ölçü avadanlıqları"
+    }
   },
   "bulkQuote": {
     "title": "Toplu qiymət sorğusu",
@@ -74,119 +74,155 @@
     "submitRequest": "Sorğunu göndər",
     "backendNotice": "Siyahı hazırdır. Backend inteqrasiyası növbəti mərhələdə qoşulacaq.",
     "templateHeaders": "Brend,OEM / MPN,Məhsul adı,Miqdar"
-    },
-    
-
-"homeBenefits": {
-  "ariaLabel": "SpareHVAC üstünlükləri",
-  "navigateAria": "{{title}} bölməsinə keç",
-  "items": {
-    "findPart": {
-      "title": "Uyğun hissəni tap",
-      "description": "Cihazın brendi və modelinə görə uyğun ehtiyat hissələrini axtarın."
-    },
-    "oemSearch": {
-      "title": "OEM koduna görə analoq axtarışı",
-      "description": "Orijinal hissənin OEM kodunu daxil edin və digər brendlərin əvəzedici hissə kodlarını tapın."
-    },
-    "comparison": {
-      "title": "Hissələrin müqayisəsi",
-      "description": "Ehtiyat hissələrinin texniki göstəricilərini yan-yana müqayisə edin."
-    },
-    "bulkQuote": {
-      "title": "Toplu qiymət sorğusu",
-      "description": "Hissə siyahısını yükləyin və ya hissələri əl ilə əlavə edib hamısı üçün bir qiymət təklifi istəyin."
+  },
+  "homeBenefits": {
+    "ariaLabel": "SpareHVAC üstünlükləri",
+    "navigateAria": "{{title}} bölməsinə keç",
+    "items": {
+      "findPart": {
+        "title": "Uyğun hissəni tap",
+        "description": "Cihazın brendi və modelinə görə uyğun ehtiyat hissələrini axtarın."
+      },
+      "oemSearch": {
+        "title": "OEM koduna görə analoq axtarışı",
+        "description": "Orijinal hissənin OEM kodunu daxil edin və digər brendlərin əvəzedici hissə kodlarını tapın."
+      },
+      "comparison": {
+        "title": "Hissələrin müqayisəsi",
+        "description": "Ehtiyat hissələrinin texniki göstəricilərini yan-yana müqayisə edin."
+      },
+      "bulkQuote": {
+        "title": "Toplu qiymət sorğusu",
+        "description": "Hissə siyahısını yükləyin və ya hissələri əl ilə əlavə edib hamısı üçün bir qiymət təklifi istəyin."
+      }
     }
-  }
-},
-"homeBrands": {
-  "title": "Brendlərimiz",
-  "description": "Aparıcı HVAC istehsalçılarının məhsul və ehtiyat hissələrini bir yerdə araşdırın.",
-  "allBrands": "Bütün brendlər",
-  "notFound": "Axtardığınız istehsalçını tapa bilmirsiniz?",
-  "contactUs": "Bizimlə əlaqə saxlayın",
-  "logoAlt": "{{brand}} loqosu"
-},
-"homeCatalog": {
-  "title": "Məhsul kateqoriyaları",
-  "description": "HVAC sistemləri üçün ən çox axtarılan ehtiyat hissələrini kəşf edin.",
-  "allCategories": "Bütün kateqoriyalar",
-  "viewCategory": "{{title}} kateqoriyasına bax",
-  "categories": {
-    "1": "Kompressorlar",
-    "2": "Soyuducu kontur komponentləri",
-    "3": "Elektron kartlar və elektrik hissələri",
-    "4": "Fanlar və mühərriklər",
-    "5": "Sensorlar və avtomatika",
-    "6": "İstilik mübadilə aparatları",
-    "7": "Filtrlər və hava komponentləri",
-    "8": "Nasoslar və hidronika"
-  }
-},
-"homeFAQ": {
-  "title": "Tez-tez verilən",
-  "titleHighlight": "suallar",
-  "description": "HVAC ehtiyat hissələrinin axtarışı, qiymət təkliflərinin alınması və SpareHVAC ilə əməkdaşlıq haqqında bilməli olduğunuz hər şey.",
-  "contactUs": "Bizimlə əlaqə saxlayın",
-  "items": {
-    "quote": {
-      "question": "Qiymət təklifini necə əldə edə bilərəm?",
-      "answer": "Lazım olan ehtiyat hissələrini sorğu siyahınıza əlavə edib müraciətinizi göndərə bilərsiniz. Komandamız məhsulun mövcudluğu və qiyməti barədə sizinlə əlaqə saxlayacaq."
-    },
-    "oem": {
-      "question": "OEM nömrəsi ilə ehtiyat hissəsi axtara bilərəmmi?",
-      "answer": "Bəli. OEM Parts Finder bölməsindən istehsalçının orijinal ehtiyat hissəsi nömrəsi ilə axtarış edərək lazım olan məhsulu tapa bilərsiniz."
-    },
-    "b2b": {
-      "question": "Bizneslər üçün HVAC ehtiyat hissələri təchiz edirsinizmi?",
-      "answer": "Bəli. HVAC quraşdırıcıları, servis şirkətləri, distribütorlar və digər biznes müştəriləri üçün ehtiyat hissələrinin təchizatı və axtarışı xidmətlərini təqdim edirik."
-    },
-    "stock": {
-      "question": "Məhsulun stokda olub-olmadığını necə öyrənə bilərəm?",
-      "answer": "Lazım olan məhsul üçün sorğu göndərin. Komandamız stok vəziyyətini, təchizat imkanlarını və təxmini çatdırılma müddətini dəqiqləşdirəcək."
-    },
-    "notListed": {
-      "question": "Saytda olmayan ehtiyat hissələrini də əldə etmək mümkündürmü?",
-      "answer": "Bəli. Ehtiyat hissəsinin nömrəsini və ya texniki tələblərinizi RFQ forması vasitəsilə göndərə bilərsiniz. Komandamız sorğunuzu nəzərdən keçirərək uyğun təchizat imkanlarını araşdıracaq."
+  },
+  "homeBrands": {
+    "title": "Brendlərimiz",
+    "description": "Aparıcı HVAC istehsalçılarının məhsul və ehtiyat hissələrini bir yerdə araşdırın.",
+    "allBrands": "Bütün brendlər",
+    "notFound": "Axtardığınız istehsalçını tapa bilmirsiniz?",
+    "contactUs": "Bizimlə əlaqə saxlayın",
+    "logoAlt": "{{brand}} loqosu"
+  },
+  "homeCatalog": {
+    "title": "Məhsul kateqoriyaları",
+    "description": "HVAC sistemləri üçün ən çox axtarılan ehtiyat hissələrini kəşf edin.",
+    "allCategories": "Bütün kateqoriyalar",
+    "viewCategory": "{{title}} kateqoriyasına bax",
+    "categories": {
+      "1": "Kompressorlar",
+      "2": "Soyuducu kontur komponentləri",
+      "3": "Elektron kartlar və elektrik hissələri",
+      "4": "Fanlar və mühərriklər",
+      "5": "Sensorlar və avtomatika",
+      "6": "İstilik mübadilə aparatları",
+      "7": "Filtrlər və hava komponentləri",
+      "8": "Nasoslar və hidronika"
     }
-  }
-},
-"homeHero": {
-  "titleLine1": "HVAC ehtiyat hissələrini",
-  "titleLine2": "daha sürətli tapın.",
-  "description": "OEM kodu, cihaz modeli, brend və ya məhsul adı ilə axtarın. Uyğun hissələri sorğu siyahınıza əlavə edin və SpareHVAC-dan qiymət, mövcudluq və çatdırılma müddəti barədə təklif alın.",
-  "searchPlaceholder": "OEM kodu, model, brend və ya məhsul adı...",
-  "searchLabel": "Məhsul axtarışı",
-  "clearSearch": "Axtarışı təmizlə",
-  "searchButton": "Axtar",
-  "matchingCategories": "Uyğun kateqoriyalar",
-  "resultCount": "{{count}} nəticə",
-  "categoryResultDescription": "Bu kateqoriyadakı məhsullara baxın.",
-  "noCategoryFound": "Uyğun kateqoriya tapılmadı",
-  "noResultsDescription": "Kod üzrə texniki sorğu göndərə bilərsiniz.",
-  "requestQuoteForCode": "Bu kod üzrə qiymət təklifi istəyin",
-  "searchHint": "Məsələn: kompressor, fan motoru, sensor, OEM kodu",
-  "photoSearch": "Foto ilə axtarış",
-  "viewCatalog": "Kataloqa baxın",
-  "selectProductImage": "Məhsul şəklini seç",
-  "fileSelected": "{{fileName}} seçildi. Foto axtarışı backend inteqrasiyasından sonra aktiv olacaq.",
-  "trustOem": "OEM / MPN üzrə axtarış",
-  "trustRfq": "RFQ ilə qiymət təklifi",
-  "partsFinder": {
-    "title": "Ehtiyat hissəsinin kodunu bilmirsiniz?",
-    "description": "Avadanlığınızın məlumatlarını daxil edin, uyğun hissəni müəyyənləşdirməkdə sizə kömək edək.",
-    "badge": "OEM Axtarış",
-    "brandLabel": "İstehsalçı / Brend",
-    "brandPlaceholder": "Brend seçin",
+  },
+  "homeFAQ": {
+    "title": "Tez-tez verilən",
+    "titleHighlight": "suallar",
+    "description": "HVAC ehtiyat hissələrinin axtarışı, qiymət təkliflərinin alınması və SpareHVAC ilə əməkdaşlıq haqqında bilməli olduğunuz hər şey.",
+    "contactUs": "Bizimlə əlaqə saxlayın",
+    "items": {
+      "quote": {
+        "question": "Qiymət təklifini necə əldə edə bilərəm?",
+        "answer": "Lazım olan ehtiyat hissələrini sorğu siyahınıza əlavə edib müraciətinizi göndərə bilərsiniz. Komandamız məhsulun mövcudluğu və qiyməti barədə sizinlə əlaqə saxlayacaq."
+      },
+      "oem": {
+        "question": "OEM nömrəsi ilə ehtiyat hissəsi axtara bilərəmmi?",
+        "answer": "Bəli. OEM Parts Finder bölməsindən istehsalçının orijinal ehtiyat hissəsi nömrəsi ilə axtarış edərək lazım olan məhsulu tapa bilərsiniz."
+      },
+      "b2b": {
+        "question": "Bizneslər üçün HVAC ehtiyat hissələri təchiz edirsinizmi?",
+        "answer": "Bəli. HVAC quraşdırıcıları, servis şirkətləri, distribütorlar və digər biznes müştəriləri üçün ehtiyat hissələrinin təchizatı və axtarışı xidmətlərini təqdim edirik."
+      },
+      "stock": {
+        "question": "Məhsulun stokda olub-olmadığını necə öyrənə bilərəm?",
+        "answer": "Lazım olan məhsul üçün sorğu göndərin. Komandamız stok vəziyyətini, təchizat imkanlarını və təxmini çatdırılma müddətini dəqiqləşdirəcək."
+      },
+      "notListed": {
+        "question": "Saytda olmayan ehtiyat hissələrini də əldə etmək mümkündürmü?",
+        "answer": "Bəli. Ehtiyat hissəsinin nömrəsini və ya texniki tələblərinizi RFQ forması vasitəsilə göndərə bilərsiniz. Komandamız sorğunuzu nəzərdən keçirərək uyğun təchizat imkanlarını araşdıracaq."
+      }
+    }
+  },
+  "homeHero": {
+    "titleLine1": "HVAC ehtiyat hissələrini",
+    "titleLine2": "daha sürətli tapın.",
+    "description": "OEM kodu, cihaz modeli, brend və ya məhsul adı ilə axtarın. Uyğun hissələri sorğu siyahınıza əlavə edin və SpareHVAC-dan qiymət, mövcudluq və çatdırılma müddəti barədə təklif alın.",
+    "searchPlaceholder": "OEM kodu, model, brend və ya məhsul adı...",
+    "searchLabel": "Məhsul axtarışı",
+    "clearSearch": "Axtarışı təmizlə",
+    "searchButton": "Axtar",
+    "matchingCategories": "Uyğun kateqoriyalar",
+    "resultCount": "{{count}} nəticə",
+    "categoryResultDescription": "Bu kateqoriyadakı məhsullara baxın.",
+    "noCategoryFound": "Uyğun kateqoriya tapılmadı",
+    "noResultsDescription": "Kod üzrə texniki sorğu göndərə bilərsiniz.",
+    "requestQuoteForCode": "Bu kod üzrə qiymət təklifi istəyin",
+    "searchHint": "Məsələn: kompressor, fan motoru, sensor, OEM kodu",
+    "photoSearch": "Foto ilə axtarış",
+    "viewCatalog": "Kataloqa baxın",
+    "selectProductImage": "Məhsul şəklini seç",
+    "fileSelected": "{{fileName}} seçildi. Foto axtarışı backend inteqrasiyasından sonra aktiv olacaq.",
+    "trustOem": "OEM / MPN üzrə axtarış",
+    "trustRfq": "RFQ ilə qiymət təklifi",
+    "partsFinder": {
+      "title": "Ehtiyat hissəsinin kodunu bilmirsiniz?",
+      "description": "Avadanlığınızın məlumatlarını daxil edin, uyğun hissəni müəyyənləşdirməkdə sizə kömək edək.",
+      "badge": "OEM Axtarış",
+      "brandLabel": "İstehsalçı / Brend",
+      "brandPlaceholder": "Brend seçin",
+      "equipmentLabel": "Avadanlıq növü",
+      "equipmentPlaceholder": "Avadanlıq növünü seçin",
+      "modelLabel": "Model kodu",
+      "modelPlaceholder": "Model kodunu daxil edin",
+      "serialLabel": "Serial nömrəsi",
+      "serialPlaceholder": "Serial nömrəsi",
+      "optional": "İstəyə bağlı",
+      "submit": "Hissəni tapmağa kömək edin",
+      "note": "Məlumatlar texniki sorğuya əlavə edilir. Uyğunluq ayrıca yoxlanılır.",
+      "equipmentTypes": {
+        "airConditioner": "Kondisioner",
+        "vrf": "VRF / VRV sistemi",
+        "chiller": "Çiller",
+        "heatPump": "İstilik nasosu",
+        "refrigeration": "Soyuducu sistem",
+        "ventilation": "Havalandırma sistemi",
+        "boiler": "Qazan",
+        "other": "Digər"
+      }
+    }
+  },
+  "homeOEMFinder": {
+    "title": "Lazım olan ehtiyat hissəsini",
+    "titleHighlight": "daha asan tapın.",
+    "description": "Avadanlığınızın modelini və ya OEM kodunu daxil edin. Doğru ehtiyat hissəsini müəyyənləşdirməkdə sizə dəstək olaq.",
+    "features": {
+      "modelSearch": "Model üzrə axtarış",
+      "oemCheck": "OEM kodunun yoxlanılması",
+      "technicalSupport": "Texniki dəstək"
+    },
+    "trustText": "Dəqiq identifikasiya üçün texniki dəstək",
+    "formTitle": "Avadanlığınızı müəyyən edin",
+    "formDescription": "Uyğun ehtiyat hissəsini tapmağa başlayın.",
+    "tabs": {
+      "model": "Model üzrə axtarış",
+      "part": "OEM kodu ilə axtarış"
+    },
+    "brandLabel": "Avadanlıq istehsalçısı",
+    "brandPlaceholder": "İstehsalçı seçin",
     "equipmentLabel": "Avadanlıq növü",
     "equipmentPlaceholder": "Avadanlıq növünü seçin",
     "modelLabel": "Model kodu",
-    "modelPlaceholder": "Model kodunu daxil edin",
-    "serialLabel": "Serial nömrəsi",
-    "serialPlaceholder": "Serial nömrəsi",
-    "optional": "İstəyə bağlı",
-    "submit": "Hissəni tapmağa kömək edin",
-    "note": "Məlumatlar texniki sorğuya əlavə edilir. Uyğunluq ayrıca yoxlanılır.",
+    "modelPlaceholder": "Model nömrəsini daxil edin",
+    "partNumberLabel": "OEM ehtiyat hissəsi kodu",
+    "partNumberPlaceholder": "OEM kodunu daxil edin",
+    "submitModel": "Avadanlıq hissələrini tap",
+    "submitPart": "OEM kodunu yoxla",
     "equipmentTypes": {
       "airConditioner": "Kondisioner",
       "vrf": "VRF / VRV sistemi",
@@ -197,476 +233,482 @@
       "boiler": "Qazan",
       "other": "Digər"
     }
-  }
-},
-"homeOEMFinder": {
-  "title": "Lazım olan ehtiyat hissəsini",
-  "titleHighlight": "daha asan tapın.",
-  "description": "Avadanlığınızın modelini və ya OEM kodunu daxil edin. Doğru ehtiyat hissəsini müəyyənləşdirməkdə sizə dəstək olaq.",
-  "features": {
-    "modelSearch": "Model üzrə axtarış",
-    "oemCheck": "OEM kodunun yoxlanılması",
-    "technicalSupport": "Texniki dəstək"
   },
-  "trustText": "Dəqiq identifikasiya üçün texniki dəstək",
-  "formTitle": "Avadanlığınızı müəyyən edin",
-  "formDescription": "Uyğun ehtiyat hissəsini tapmağa başlayın.",
-  "tabs": {
-    "model": "Model üzrə axtarış",
-    "part": "OEM kodu ilə axtarış"
+  "homePartsComparison": {
+    "eyebrow": "AĞILLI EHTİYAT HİSSƏSİ SEÇİMİ",
+    "title": "Hissələrin",
+    "titleHighlight": "müqayisəsi",
+    "description": "HVAC ehtiyat hissələrinin texniki göstəricilərini yan-yana müqayisə edin, fərqləri müəyyənləşdirin və ehtiyacınıza uyğun seçim edin.",
+    "action": "Hissələri müqayisə et"
   },
-  "brandLabel": "Avadanlıq istehsalçısı",
-  "brandPlaceholder": "İstehsalçı seçin",
-  "equipmentLabel": "Avadanlıq növü",
-  "equipmentPlaceholder": "Avadanlıq növünü seçin",
-  "modelLabel": "Model kodu",
-  "modelPlaceholder": "Model nömrəsini daxil edin",
-  "partNumberLabel": "OEM ehtiyat hissəsi kodu",
-  "partNumberPlaceholder": "OEM kodunu daxil edin",
-  "submitModel": "Avadanlıq hissələrini tap",
-  "submitPart": "OEM kodunu yoxla",
-  "equipmentTypes": {
-    "airConditioner": "Kondisioner",
-    "vrf": "VRF / VRV sistemi",
-    "chiller": "Çiller",
-    "heatPump": "İstilik nasosu",
-    "refrigeration": "Soyuducu sistem",
-    "ventilation": "Havalandırma sistemi",
-    "boiler": "Qazan",
-    "other": "Digər"
-  }
-},
-"homePartsComparison": {
-  "eyebrow": "AĞILLI EHTİYAT HİSSƏSİ SEÇİMİ",
-  "title": "Hissələrin",
-  "titleHighlight": "müqayisəsi",
-  "description": "HVAC ehtiyat hissələrinin texniki göstəricilərini yan-yana müqayisə edin, fərqləri müəyyənləşdirin və ehtiyacınıza uyğun seçim edin.",
-  "action": "Hissələri müqayisə et"
-},
-"homeProcess": {
-  "titleLine1": "RFQ",
-  "titleLine2": "necə işləyir?",
-  "intro": "Kataloqdan ehtiyat hissələrini seçin, sorğunuzu göndərin və uyğun qiymət təklifini rahatlıqla əldə edin.",
-  "cta": "Kataloqa bax",
-  "steps": {
-    "addParts": {
-      "title": "Hissələri siyahıya əlavə edin",
-      "description": "Kataloqdan hissələri seçin və lazım olan miqdarı qeyd edin."
-    },
-    "sendRequest": {
-      "title": "Sorğunu göndərin",
-      "description": "RFQ siyahısını yoxlayın və əlaqə məlumatlarınızı daxil edin."
-    },
-    "getQuote": {
-      "title": "Qiymət təklifinizi alın",
-      "description": "SpareHVAC qiyməti, mövcudluğu və çatdırılma müddətini yoxlayaraq sizə təklif göndərir."
-    }
-  }
-},
-"oemCrossReference": {
-  "title": "OEM koduna görə analoq axtarışı",
-  "description": "Əvəzləyici ehtiyat hissələrinin kodlarını tapın, uyğunluqları yoxlayın və SpareHVAC-dan qiymət təklifi əldə edin.",
-  "formTitle": "Hissə kodlarını axtarın",
-  "partNumberLabel": "OEM / İstehsalçı hissə kodu",
-  "partNumberPlaceholder": "Məs: DEMO-001",
-  "manufacturerLabel": "İstehsalçı",
-  "optional": "İstəyə bağlı",
-  "allManufacturers": "Bütün istehsalçılar",
-  "submit": "Cross Reference axtar",
-  "note": "İstehsalçı məlumdursa, onu seçmək axtarışın dəqiqliyini artırmağa kömək edir."
-},
-"specialOffers": {
-  "title": "Xüsusi Təkliflər və Stokda Olan Məhsullar",
-  "description": "Kampaniyalı sorğu şərtləri, hazır stok və ya məhdud müddətli təchizat imkanları ilə təqdim olunan HVAC ehtiyat hissələrini kəşf edin.",
-  "viewAll": "Bütün təkliflər",
-  "partNumber": "Hissə №",
-  "addToRfq": "Sorğuya əlavə et",
-  "addedToRfq": "Sorğuya əlavə edildi",
-  "campaign": {
-    "badge": "XÜSUSİ KAMPANİYA",
-    "titleLine1": "Scroll Kompressorları",
-    "titleLine2": "Xüsusi Kampaniya",
-    "button": "Kampaniya üzrə qiymət təklifi al",
-    "features": {
-      "stockModels": "Seçilmiş modellər stokda",
-      "favorableTerms": "Sərfəli sorğu şərtləri",
-      "fastSupply": "Sürətli qiymət təklifi və təchizat"
-    }
-  },
-  "products": {
-    "fanMotor": {
-      "name": "Ventilyator mühərriki",
-      "status": "Stokda var",
-      "specs": {
-        "power": "Güc: 90 W",
-        "voltage": "Gərginlik: 220–240 V"
-      }
-    },
-    "controlBoard": {
-      "name": "Əsas idarəetmə platası",
-      "status": "Məhdud sayda",
-      "specs": {
-        "application": "Tətbiq: VRV seriyası",
-        "type": "Tip: İdarəetmə platası"
-      }
-    },
-    "heatExchanger": {
-      "name": "Plitəli istilik dəyişdiricisi",
-      "status": "Son satış",
-      "specs": {
-        "capacity": "Güc: 60 kW",
-        "connection": "Birləşmə: DN32"
-      }
-    }
-  }
-},
-"footer": {
-  "homeAria": "SpareHVAC ana səhifə",
-  "description": "Aeroclima-nın HVAC ehtiyat hissələri üzrə B2B təchizat platforması.",
-  "about": "Haqqımızda",
-  "catalog": "Kataloq",
-  "catalogAria": "Kataloq keçidləri",
-  "catalogLinks": {
-    "allCategories": "Bütün kateqoriyalar",
-    "brands": "Brendlər",
-    "compressors": "Kompressorlar",
-    "electronicBoards": "Elektron kartlar",
-    "fansMotors": "Fanlar və motorlar"
-  },
-  "support": "Sorğu və dəstək",
-  "supportAria": "Sorğu və dəstək keçidləri",
-  "supportLinks": {
-    "howRfqWorks": "Qiymət sorğusu necə işləyir?",
-    "bulkQuote": "Toplu qiymət sorğusu",
-    "trackRequest": "Sorğunu izlə",
-    "faq": "Tez-tez verilən suallar"
-  },
-  "contact": "Əlaqə",
-  "location": "Bakı, Azərbaycan",
-  "contactUs": "Bizimlə əlaqə",
-  "rights": "Bütün hüquqlar qorunur.",
-  "legalAria": "Hüquqi məlumatlar",
-  "privacy": "Məxfilik siyasəti",
-  "terms": "İstifadə şərtləri"
-},
-"quoteModal": {
-  "close": "Bağla",
-  "eyebrow": "QİYMƏT TƏKLİFİ AL",
-  "title": "Doğru hissəni birlikdə müəyyən edək.",
-  "description": "Bildiyiniz məlumatları yazın. Parça kodunu bilmirsinizsə, etiket və ya hissənin fotosu kifayətdir.",
-  "progressAria": "3 addımdan {{step}}-ci",
-  "stepCount": "3 addımdan {{step}}-ci",
-  "steps": {
-    "partInfo": "Hissə məlumatı",
-    "requirements": "Tələb və fayllar",
-    "contactDelivery": "Əlaqə və çatdırılma"
-  },
-  "fields": {
-    "partName": "Məhsul / hissə adı *",
-    "brand": "Marka",
-    "modelCode": "Model / parça kodu",
-    "quantity": "Say",
-    "preference": "Seçim",
-    "message": "Əlavə məlumat",
-    "fullName": "Ad və soyad *",
-    "company": "Şirkət",
-    "phone": "Telefon / WhatsApp *",
-    "email": "E-poçt",
-    "country": "Ölkə",
-    "city": "Şəhər"
-  },
-  "placeholders": {
-    "partName": "Məs: kompressor, elektron kart",
-    "brand": "Məs: Daikin",
-    "modelCode": "Məs: KSG240S1VKT",
-    "message": "Cihaz modeli, seriya nömrəsi, texniki göstəricilər və xüsusi tələblər...",
-    "fullName": "Əlaqə şəxsi",
-    "company": "Varsa şirkət adı"
-  },
-  "preferences": {
-    "both": "Orijinal və muadil",
-    "original": "Yalnız orijinal",
-    "alternative": "Yalnız muadil"
-  },
-  "upload": {
-    "title": "Foto, etiket və ya siyahı əlavə edin",
-    "formats": "JPG, PNG, WebP, PDF, XLSX — hər fayl maksimum 10 MB",
-    "info": "Bir neçə məhsul üçün Excel və ya PDF siyahısı yükləyə bilərsiniz."
-  },
-  "removeFile": "{{name}} faylını sil",
-  "back": "Geri",
-  "continue": "Davam et",
-  "sending": "Göndərilir...",
-  "submit": "Sorğunu göndər",
-  "success": {
-    "title": "Sorğunuz qəbul edildi!",
-    "description": "Qiymət sorğunuz uğurla qeydə alındı. Komandamız məlumatlarınızı yoxlayacaq.",
-    "reference": "Sorğu nömrəsi"
-  },
-  "errors": {
-    "partNameRequired": "Məhsul və ya hissənin adını daxil edin.",
-    "invalidQuantity": "Say 1 və ya daha böyük tam ədəd olmalıdır.",
-    "fullNameRequired": "Ad və soyadınızı daxil edin.",
-    "invalidPhone": "Düzgün telefon nömrəsi daxil edin.",
-    "invalidEmail": "E-poçt ünvanını düzgün daxil edin.",
-    "invalidFileType": "Yalnız JPG, PNG, WebP, PDF və XLSX faylları qəbul olunur.",
-    "fileTooLarge": "Hər fayl maksimum 10 MB ola bilər.",
-    "maxFiles": "Maksimum {{count}} fayl əlavə edə bilərsiniz.",
-    "submitFailed": "Sorğu göndərilərkən xəta baş verdi."
-  }
-},
-"filterGroup": {
-  "showLess": "Daha az göstər",
-  "showMore": "Daha çox göstər (+{{count}})"
-},
-"productCard": {
-  "defaultProduct": "Məhsul",
-  "defaultType": "HVAC komponenti",
-  "manufacturer": "İstehsalçı",
-  "productImage": "Məhsul şəkli",
-  "copyMpn": "MPN kodunu kopyala",
-  "copied": "Kopyalandı",
-  "copy": "Kopyala",
-  "compare": "Müqayisə et",
-  "viewProduct": "Məhsula bax",
-  "viewProductAria": "{{name}} məhsuluna bax",
-  "addToRfq": "Sorğuya əlavə et",
-  "fixed": "Sabit",
-  "availability": {
-    "inStock": "Stokda var",
-    "limited": "Məhdud sayda",
-    "onOrder": "Sifarişlə"
-  },
-  "specifications": {
-    "refrigerant": "Soyuducu agent",
-    "voltage": "Elektrik təchizatı",
-    "speed": "Sürət"
-  }
-},
-"productFilters": {
-  "title": "Filtrlər",
-  "clear": "Təmizlə ({{count}})",
-  "empty": "Bu kateqoriya üçün filtrlər hazırlanır."
-},
-"filters": {
-  "pcbType": {
-    "label": "Kartın funksiyası",
-    "options": {
-      "Main Control": "Əsas idarəetmə",
-      "Inverter Control": "İnverter idarəetməsi",
-      "Power Supply": "Qida bloku",
-      "Display": "Displey",
-      "Communication": "Kommunikasiya",
-      "Fan Control": "Fan idarəetməsi",
-      "Compressor Control": "Kompressor idarəetməsi"
-    }
-  },
-  "speedType": {
-    "label": "İdarəetmə tipi",
-    "options": {
-      "Inverter": "İnverter",
-      "Fixed Speed": "Sabit sürət",
-      "Universal": "Universal"
-    }
-  }
-},
-"categoryBento": {
-  "viewCategory": "Kateqoriyaya bax",
-  "discover": "Kəşf et",
-  "viewCategoryAria": "{{title}} kateqoriyasına bax",
-  "categories": {}
-},
-"pagePlaceholder": {
-  "description": "Bu səhifə hazırlanma mərhələsindədir.",
-  "backHome": "Ana səhifəyə qayıt"
-},
-"catalogProducts": {
-  "copeland-scroll-zr72": {
-    "title": "Scroll kompressor",
-    "description": "HVAC sistemləri üçün Copeland ZR72KCE Scroll kompressoru.",
-    "specifications": {
-      "brand": "Brend",
-      "model": "Model",
-      "mpn": "MPN",
-      "compressorType": "Kompressor tipi",
-      "refrigerant": "Soyuducu qaz",
-      "voltage": "Gərginlik",
-      "driveType": "İş prinsipi"
-    },
-    "driveType": "Sabit sürətli"
-  }
-},
-"faq": {
-  "pageTitle": "Tez-tez verilən suallar",
-"pageDescription": "Xidmətlərimiz, məhsullarımız və sifariş prosesi haqqında ən çox verilən sualların cavabları.",
-"searchPlaceholder": "Sualınızı axtarın...",
-"clearSearch": "Axtarışı təmizlə",
-"emptyTitle": "Nəticə tapılmadı",
-"noResults": "Axtarışınıza uyğun sual tapılmadı.",
-"clearFilters": "Filtrləri təmizlə",
-  "categories": {
-    "all": "Bütün suallar",
-    "general": "Ümumi suallar",
-    "products": "Məhsullar",
-    "orders": "Sifariş və ödəniş",
-    "delivery": "Çatdırılma",
-    "technical": "Texniki dəstək"
-  },
-  "items": {
-    "faq1": {
-      "question": "SpareHVAC nədir və hansı xidmətləri təqdim edir?",
-      "answer": "SpareHVAC HVAC sistemləri üçün ehtiyat hissələrinin tapılması, seçilməsi və təchizatı üzrə xidmət göstərən platformadır. Müştərilərimizə uyğun məhsulların seçilməsində texniki dəstək təqdim edirik."
-    },
-    "faq2": {
-      "question": "SpareHVAC ilə necə əlaqə saxlaya bilərəm?",
-      "answer": "Bizimlə əlaqə saxlamaq üçün saytımızın Əlaqə bölməsindəki formadan istifadə edə və ya təqdim olunan əlaqə məlumatları vasitəsilə müraciət edə bilərsiniz."
-    },
-    "faq3": {
-      "question": "Hansı növ HVAC ehtiyat hissələrini tapa bilərəm?",
-      "answer": "Platformada kompressorlar, ventilyatorlar, istilik dəyişdiriciləri və digər HVAC sistem komponentləri üzrə məhsullar təqdim olunur."
-    },
-    "faq4": {
-      "question": "OEM və alternativ ehtiyat hissələri arasında fərq nədir?",
-      "answer": "OEM hissələr orijinal avadanlıq istehsalçısının məhsullarıdır. Alternativ hissələr isə müəyyən texniki uyğunluq tələblərinə cavab verən digər istehsalçıların məhsullarıdır."
-    },
-    "faq5": {
-      "question": "Axtardığım məhsulu saytda tapa bilməsəm nə etməliyəm?",
-      "answer": "Əlaqə bölməsi və ya sorğu forması vasitəsilə məhsulun adını, modelini və mümkün olduqda part number məlumatını göndərə bilərsiniz."
-    },
-    "faq6": {
-      "question": "Necə sifariş və ya qiymət sorğusu göndərə bilərəm?",
-      "answer": "İstədiyiniz məhsulu müəyyən etdikdən sonra əlaqə və ya RFQ forması vasitəsilə məhsul məlumatlarını göndərə bilərsiniz. Komanda sorğunuzu nəzərdən keçirəcək."
-    },
-    "faq7": {
-      "question": "Qiymət təklifi almaq üçün hansı məlumatlar lazımdır?",
-      "answer": "Məhsulun adı, part number, model və tələb olunan miqdar məlumatlarını təqdim etməyiniz sorğunun daha dəqiq qiymətləndirilməsinə kömək edir."
-    },
-    "faq8": {
-      "question": "Çatdırılma prosesi necə həyata keçirilir?",
-      "answer": "Sifariş təsdiqləndikdən sonra çatdırılma detalları və təxmini müddət müştəri ilə razılaşdırılır."
-    },
-    "faq9": {
-      "question": "Beynəlxalq çatdırılma mümkündürmü?",
-      "answer": "Çatdırılma imkanları sifarişin yerləşdiyi ölkəyə və məhsulun mövcudluğuna əsasən qiymətləndirilir. Ətraflı məlumat üçün bizimlə əlaqə saxlaya bilərsiniz."
-    },
-    "faq10": {
-      "question": "Məhsulun texniki uyğunluğunu necə yoxlaya bilərəm?",
-      "answer": "Məhsulun modelini, part number məlumatını və avadanlığın texniki göstəricilərini təqdim edin. Komandamız uyğunluğun yoxlanılmasına kömək edə bilər."
-    },
-    "faq11": {
-      "question": "Məhsul seçimi zamanı texniki dəstək göstərilirmi?",
-      "answer": "Bəli, uyğun ehtiyat hissəsinin müəyyən edilməsi və texniki xüsusiyyətlərin yoxlanılması üzrə dəstək üçün müraciət edə bilərsiniz."
-    }
-  }
-},
-"pageTitle": "Tez-tez verilən suallar",
-"pageDescription": "Xidmətlərimiz, məhsullarımız və sifariş prosesi haqqında ən çox verilən sualların cavabları.",
-"searchPlaceholder": "Sualınızı axtarın...",
-"noResults": "Axtarışınıza uyğun sual tapılmadı.",
-"allCategory": {
-  "viewCategory": "Kateqoriyaya bax",
-  "discover": "Məhsulları kəşf et",
-  "viewCategoryAria": "{{title}} kateqoriyasına bax",
-  "categories": {
-    "kompressorlar": {
-      "title": "Kompressorlar",
-      "description": "HVAC və soyutma sistemləri üçün kompressorlar."
-    },
-    "soyuducu-kontur-komponentleri": {
-      "title": "Soyuducu kontur komponentləri",
-      "description": "Soyuducu dövrənin işləməsini təmin edən komponentlər."
-    },
-    "elektron-kartlar-elektrik-hisseleri": {
-      "title": "Elektron kartlar və elektrik hissələri",
-      "description": "İdarəetmə kartları və elektrik komponentləri."
-    },
-    "fanlar-ve-muherrikler": {
-      "title": "Fanlar və mühərriklər",
-      "description": "Havalandırma və soyutma sistemləri üçün fan və mühərriklər."
-    },
-    "sensorlar-ve-avtomatika": {
-      "title": "Sensorlar və avtomatika",
-      "description": "Ölçmə, nəzarət və avtomatik idarəetmə komponentləri."
-    },
-    "istilik-mubadile-aparatlari": {
-      "title": "İstilik mübadilə aparatları",
-      "description": "İstilik ötürülməsi üçün istifadə olunan avadanlıqlar."
-    },
-    "filtrler-ve-hava-komponentleri": {
-      "title": "Filtrlər və hava komponentləri",
-      "description": "Hava filtrasiyası və hava sistemləri üçün komponentlər."
-    },
-    "nasoslar-ve-hidronika": {
-      "title": "Nasoslar və hidronika",
-      "description": "Su dövriyyəsi və hidronik sistem komponentləri."
-    },
-    "qazan-ve-isitme-ehtiyat-hisseleri": {
-      "title": "Qazan və isitmə ehtiyat hissələri",
-      "description": "Qazan və isitmə sistemlərinin ehtiyat hissələri."
-    },
-    "kondensat-ve-drenaj-sistemleri": {
-      "title": "Kondensat və drenaj sistemləri",
-      "description": "Kondensatın toplanması və kənarlaşdırılması üçün komponentlər."
-    },
-    "korpus-ve-konstruktiv-oem-hisseler": {
-      "title": "Korpus və konstruktiv OEM hissələr",
-      "description": "Avadanlıqların korpus və konstruktiv ehtiyat hissələri."
-    },
-    "servis-ve-olcu-avadanliqlari": {
-      "title": "Servis və ölçü avadanlıqları",
-      "description": "Texniki servis, diaqnostika və ölçmə avadanlıqları."
-    }
-  }
-},
-"about": {
-  "pageTitle": "Haqqımızda",
-  "pageDescription": "SpareHVAC olaraq, Aeroclima təcrübəsi ilə müştərilərimizə HVAC sistemləri üçün orijinal və uyğun alternativ ehtiyat hissələrini sürətli, etibarlı və peşəkar dəstək ilə təqdim edirik.",
-  "heroImageAlt": "SpareHVAC texniki mütəxəssisi",
-  "features": {
-    "technical": {
-      "title": "Texniki təcrübə",
-      "text": "Peşəkar komandamız HVAC sistemləri üçün düzgün hissənin seçimi və uyğunluğu üzrə dəstək göstərir.",
-      "aria": "Texniki təcrübə bölməsinə keç"
-    },
-    "parts": {
-      "title": "Orijinal və alternativ hissələr",
-      "text": "Dünyanın aparıcı istehsalçılarının orijinal (OEM) hissələrini və uyğun alternativləri təqdim edirik.",
-      "aria": "Orijinal və alternativ hissələr bölməsinə keç"
-    },
-    "b2b": {
-      "title": "B2B satınalma dəstəyi",
-      "text": "Texniki yoxlamadan RFQ-ya və çatdırılmaya qədər bütün satınalma prosesini sadə, sürətli və etibarlı şəkildə idarə edirik.",
-      "aria": "B2B satınalma dəstəyi bölməsinə keç"
-    }
-  },
-  "process": {
-    "eyebrow": "NECƏ İŞLƏYİR?",
-    "title": "Sadə proses, etibarlı nəticə.",
+  "homeProcess": {
+    "titleLine1": "RFQ",
+    "titleLine2": "necə işləyir?",
+    "intro": "Kataloqdan ehtiyat hissələrini seçin, sorğunuzu göndərin və uyğun qiymət təklifini rahatlıqla əldə edin.",
+    "cta": "Kataloqa bax",
     "steps": {
-      "request": {
-        "title": "Sorğu göndərin",
-        "text": "Ehtiyacınız olan hissələrin məlumatlarını bizə göndərin və ya RFQ formamızı doldurun."
+      "addParts": {
+        "title": "Hissələri siyahıya əlavə edin",
+        "description": "Kataloqdan hissələri seçin və lazım olan miqdarı qeyd edin."
       },
-      "verification": {
-        "title": "Texniki yoxlama",
-        "text": "Komandamız uyğunluğu təsdiqləyir və ən yaxşı variantları təklif edir."
+      "sendRequest": {
+        "title": "Sorğunu göndərin",
+        "description": "RFQ siyahısını yoxlayın və əlaqə məlumatlarınızı daxil edin."
       },
-      "quotation": {
-        "title": "Qiymət təklifi",
-        "text": "Siz OEM və alternativ seçimlər üzrə ətraflı qiymət təklifi alırsınız."
-      },
-      "delivery": {
-        "title": "Çatdırılma",
-        "text": "Təsdiqdən sonra sürətli və etibarlı çatdırılmanı təmin edirik."
+      "getQuote": {
+        "title": "Qiymət təklifinizi alın",
+        "description": "SpareHVAC qiyməti, mövcudluğu və çatdırılma müddətini yoxlayaraq sizə təklif göndərir."
       }
     }
   },
-  "cta": {
-    "title": "Düzgün hissəni birlikdə tapaq.",
-    "text": "Peşəkar komandamız sizə texniki məsləhət və uyğun qiymət təklifi ilə kömək etməyə hazırdır."
-  }
-},
-
+  "oemCrossReference": {
+    "title": "OEM koduna görə analoq axtarışı",
+    "description": "Əvəzləyici ehtiyat hissələrinin kodlarını tapın, uyğunluqları yoxlayın və SpareHVAC-dan qiymət təklifi əldə edin.",
+    "formTitle": "Hissə kodlarını axtarın",
+    "partNumberLabel": "OEM / İstehsalçı hissə kodu",
+    "partNumberPlaceholder": "Məs: DEMO-001",
+    "manufacturerLabel": "İstehsalçı",
+    "optional": "İstəyə bağlı",
+    "allManufacturers": "Bütün istehsalçılar",
+    "submit": "Cross Reference axtar",
+    "note": "İstehsalçı məlumdursa, onu seçmək axtarışın dəqiqliyini artırmağa kömək edir."
+  },
+  "specialOffers": {
+    "title": "Xüsusi Təkliflər və Stokda Olan Məhsullar",
+    "description": "Kampaniyalı sorğu şərtləri, hazır stok və ya məhdud müddətli təchizat imkanları ilə təqdim olunan HVAC ehtiyat hissələrini kəşf edin.",
+    "viewAll": "Bütün təkliflər",
+    "partNumber": "Hissə №",
+    "addToRfq": "Sorğuya əlavə et",
+    "addedToRfq": "Sorğuya əlavə edildi",
+    "campaign": {
+      "badge": "XÜSUSİ KAMPANİYA",
+      "titleLine1": "Scroll Kompressorları",
+      "titleLine2": "Xüsusi Kampaniya",
+      "button": "Kampaniya üzrə qiymət təklifi al",
+      "features": {
+        "stockModels": "Seçilmiş modellər stokda",
+        "favorableTerms": "Sərfəli sorğu şərtləri",
+        "fastSupply": "Sürətli qiymət təklifi və təchizat"
+      }
+    },
+    "products": {
+      "fanMotor": {
+        "name": "Ventilyator mühərriki",
+        "status": "Stokda var",
+        "specs": {
+          "power": "Güc: 90 W",
+          "voltage": "Gərginlik: 220–240 V"
+        }
+      },
+      "controlBoard": {
+        "name": "Əsas idarəetmə platası",
+        "status": "Məhdud sayda",
+        "specs": {
+          "application": "Tətbiq: VRV seriyası",
+          "type": "Tip: İdarəetmə platası"
+        }
+      },
+      "heatExchanger": {
+        "name": "Plitəli istilik dəyişdiricisi",
+        "status": "Son satış",
+        "specs": {
+          "capacity": "Güc: 60 kW",
+          "connection": "Birləşmə: DN32"
+        }
+      }
+    }
+  },
+  "footer": {
+    "homeAria": "SpareHVAC ana səhifə",
+    "description": "Aeroclima-nın HVAC ehtiyat hissələri üzrə B2B təchizat platforması.",
+    "about": "Haqqımızda",
+    "catalog": "Kataloq",
+    "catalogAria": "Kataloq keçidləri",
+    "catalogLinks": {
+      "allCategories": "Bütün kateqoriyalar",
+      "brands": "Brendlər",
+      "compressors": "Kompressorlar",
+      "electronicBoards": "Elektron kartlar",
+      "fansMotors": "Fanlar və motorlar"
+    },
+    "support": "Sorğu və dəstək",
+    "supportAria": "Sorğu və dəstək keçidləri",
+    "supportLinks": {
+      "howRfqWorks": "Qiymət sorğusu necə işləyir?",
+      "bulkQuote": "Toplu qiymət sorğusu",
+      "trackRequest": "Sorğunu izlə",
+      "faq": "Tez-tez verilən suallar"
+    },
+    "contact": "Əlaqə",
+    "location": "Bakı, Azərbaycan",
+    "contactUs": "Bizimlə əlaqə",
+    "rights": "Bütün hüquqlar qorunur.",
+    "legalAria": "Hüquqi məlumatlar",
+    "privacy": "Məxfilik siyasəti",
+    "terms": "İstifadə şərtləri"
+  },
+  "quoteModal": {
+    "close": "Bağla",
+    "eyebrow": "QİYMƏT TƏKLİFİ AL",
+    "title": "Doğru hissəni birlikdə müəyyən edək.",
+    "description": "Bildiyiniz məlumatları yazın. Parça kodunu bilmirsinizsə, etiket və ya hissənin fotosu kifayətdir.",
+    "progressAria": "3 addımdan {{step}}-ci",
+    "stepCount": "3 addımdan {{step}}-ci",
+    "steps": {
+      "partInfo": "Hissə məlumatı",
+      "requirements": "Tələb və fayllar",
+      "contactDelivery": "Əlaqə və çatdırılma"
+    },
+    "fields": {
+      "partName": "Məhsul / hissə adı *",
+      "brand": "Marka",
+      "modelCode": "Model / parça kodu",
+      "quantity": "Say",
+      "preference": "Seçim",
+      "message": "Əlavə məlumat",
+      "fullName": "Ad və soyad *",
+      "company": "Şirkət",
+      "phone": "Telefon / WhatsApp *",
+      "email": "E-poçt",
+      "country": "Ölkə",
+      "city": "Şəhər"
+    },
+    "placeholders": {
+      "partName": "Məs: kompressor, elektron kart",
+      "brand": "Məs: Daikin",
+      "modelCode": "Məs: KSG240S1VKT",
+      "message": "Cihaz modeli, seriya nömrəsi, texniki göstəricilər və xüsusi tələblər...",
+      "fullName": "Əlaqə şəxsi",
+      "company": "Varsa şirkət adı"
+    },
+    "preferences": {
+      "both": "Orijinal və muadil",
+      "original": "Yalnız orijinal",
+      "alternative": "Yalnız muadil"
+    },
+    "upload": {
+      "title": "Foto, etiket və ya siyahı əlavə edin",
+      "formats": "JPG, PNG, WebP, PDF, XLSX — hər fayl maksimum 10 MB",
+      "info": "Bir neçə məhsul üçün Excel və ya PDF siyahısı yükləyə bilərsiniz."
+    },
+    "removeFile": "{{name}} faylını sil",
+    "back": "Geri",
+    "continue": "Davam et",
+    "sending": "Göndərilir...",
+    "submit": "Sorğunu göndər",
+    "success": {
+      "title": "Sorğunuz qəbul edildi!",
+      "description": "Qiymət sorğunuz uğurla qeydə alındı. Komandamız məlumatlarınızı yoxlayacaq.",
+      "reference": "Sorğu nömrəsi"
+    },
+    "errors": {
+      "partNameRequired": "Məhsul və ya hissənin adını daxil edin.",
+      "invalidQuantity": "Say 1 və ya daha böyük tam ədəd olmalıdır.",
+      "fullNameRequired": "Ad və soyadınızı daxil edin.",
+      "invalidPhone": "Düzgün telefon nömrəsi daxil edin.",
+      "invalidEmail": "E-poçt ünvanını düzgün daxil edin.",
+      "invalidFileType": "Yalnız JPG, PNG, WebP, PDF və XLSX faylları qəbul olunur.",
+      "fileTooLarge": "Hər fayl maksimum 10 MB ola bilər.",
+      "maxFiles": "Maksimum {{count}} fayl əlavə edə bilərsiniz.",
+      "submitFailed": "Sorğu göndərilərkən xəta baş verdi."
+    }
+  },
+  "filterGroup": {
+    "showLess": "Daha az göstər",
+    "showMore": "Daha çox göstər (+{{count}})"
+  },
+  "productCard": {
+    "defaultProduct": "Məhsul",
+    "defaultType": "HVAC komponenti",
+    "manufacturer": "İstehsalçı",
+    "productImage": "Məhsul şəkli",
+    "copyMpn": "MPN kodunu kopyala",
+    "copied": "Kopyalandı",
+    "copy": "Kopyala",
+    "compare": "Müqayisə et",
+    "viewProduct": "Məhsula bax",
+    "viewProductAria": "{{name}} məhsuluna bax",
+    "addToRfq": "Sorğuya əlavə et",
+    "fixed": "Sabit",
+    "availability": {
+      "inStock": "Stokda var",
+      "limited": "Məhdud sayda",
+      "onOrder": "Sifarişlə"
+    },
+    "specifications": {
+      "refrigerant": "Soyuducu agent",
+      "voltage": "Elektrik təchizatı",
+      "speed": "Sürət"
+    }
+  },
+  "productFilters": {
+    "title": "Filtrlər",
+    "clear": "Təmizlə ({{count}})",
+    "empty": "Bu kateqoriya üçün filtrlər hazırlanır."
+  },
+  "filters": {
+    "pcbType": {
+      "label": "Kartın funksiyası",
+      "options": {
+        "Main Control": "Əsas idarəetmə",
+        "Inverter Control": "İnverter idarəetməsi",
+        "Power Supply": "Qida bloku",
+        "Display": "Displey",
+        "Communication": "Kommunikasiya",
+        "Fan Control": "Fan idarəetməsi",
+        "Compressor Control": "Kompressor idarəetməsi"
+      }
+    },
+    "speedType": {
+      "label": "İdarəetmə tipi",
+      "options": {
+        "Inverter": "İnverter",
+        "Fixed Speed": "Sabit sürət",
+        "Universal": "Universal"
+      }
+    },
+    "compressorType": {
+      "label": "Kompressor tipi",
+      "options": {
+        "Scroll": "Scroll",
+        "Rotary": "Rotary",
+        "Pistonlu": "Pistonlu",
+        "Vintli": "Vintli",
+        "Mərkəzdənqaçma": "Mərkəzdənqaçma"
+      }
+    },
+    "brand": {
+      "label": "Marka",
+      "options": {}
+    },
+    "refrigerant": {
+      "label": "Soyuducu agent",
+      "options": {}
+    },
+    "speedControl": {
+      "label": "Sürət idarəetmə tipi",
+      "options": {
+        "Fixed Speed": "Sabit sürət",
+        "Inverter": "İnverter"
+      }
+    },
+    "capacity": {
+      "label": "Soyutma gücü",
+      "min": "Minimum",
+      "max": "Maksimum"
+    },
+    "powerSupply": {
+      "label": "Elektrik təchizatı",
+      "options": {
+        "220–240 V / 1 Ph": "220–240 V / 1 faza",
+        "380–415 V / 3 Ph": "380–415 V / 3 faza"
+      }
+    },
+    "constructionType": {
+      "label": "Konstruksiya tipi",
+      "options": {
+        "Hermetik": "Hermetik",
+        "Yarımhermetik": "Yarımhermetik",
+        "Açıq tip": "Açıq tip"
+      }
+    }
+  },
+  "categoryBento": {
+    "viewCategory": "Kateqoriyaya bax",
+    "discover": "Kəşf et",
+    "viewCategoryAria": "{{title}} kateqoriyasına bax",
+    "categories": {}
+  },
+  "pagePlaceholder": {
+    "description": "Bu səhifə hazırlanma mərhələsindədir.",
+    "backHome": "Ana səhifəyə qayıt"
+  },
+  "catalogProducts": {
+    "copeland-scroll-zr72": {
+      "title": "Scroll kompressor",
+      "description": "HVAC sistemləri üçün Copeland ZR72KCE Scroll kompressoru.",
+      "specifications": {
+        "brand": "Brend",
+        "model": "Model",
+        "mpn": "MPN",
+        "compressorType": "Kompressor tipi",
+        "refrigerant": "Soyuducu qaz",
+        "voltage": "Gərginlik",
+        "driveType": "İş prinsipi"
+      },
+      "driveType": "Sabit sürətli"
+    }
+  },
+  "faq": {
+    "pageTitle": "Tez-tez verilən suallar",
+    "pageDescription": "Xidmətlərimiz, məhsullarımız və sifariş prosesi haqqında ən çox verilən sualların cavabları.",
+    "searchPlaceholder": "Sualınızı axtarın...",
+    "clearSearch": "Axtarışı təmizlə",
+    "emptyTitle": "Nəticə tapılmadı",
+    "noResults": "Axtarışınıza uyğun sual tapılmadı.",
+    "clearFilters": "Filtrləri təmizlə",
+    "categories": {
+      "all": "Bütün suallar",
+      "general": "Ümumi suallar",
+      "products": "Məhsullar",
+      "orders": "Sifariş və ödəniş",
+      "delivery": "Çatdırılma",
+      "technical": "Texniki dəstək"
+    },
+    "items": {
+      "faq1": {
+        "question": "SpareHVAC nədir və hansı xidmətləri təqdim edir?",
+        "answer": "SpareHVAC HVAC sistemləri üçün ehtiyat hissələrinin tapılması, seçilməsi və təchizatı üzrə xidmət göstərən platformadır. Müştərilərimizə uyğun məhsulların seçilməsində texniki dəstək təqdim edirik."
+      },
+      "faq2": {
+        "question": "SpareHVAC ilə necə əlaqə saxlaya bilərəm?",
+        "answer": "Bizimlə əlaqə saxlamaq üçün saytımızın Əlaqə bölməsindəki formadan istifadə edə və ya təqdim olunan əlaqə məlumatları vasitəsilə müraciət edə bilərsiniz."
+      },
+      "faq3": {
+        "question": "Hansı növ HVAC ehtiyat hissələrini tapa bilərəm?",
+        "answer": "Platformada kompressorlar, ventilyatorlar, istilik dəyişdiriciləri və digər HVAC sistem komponentləri üzrə məhsullar təqdim olunur."
+      },
+      "faq4": {
+        "question": "OEM və alternativ ehtiyat hissələri arasında fərq nədir?",
+        "answer": "OEM hissələr orijinal avadanlıq istehsalçısının məhsullarıdır. Alternativ hissələr isə müəyyən texniki uyğunluq tələblərinə cavab verən digər istehsalçıların məhsullarıdır."
+      },
+      "faq5": {
+        "question": "Axtardığım məhsulu saytda tapa bilməsəm nə etməliyəm?",
+        "answer": "Əlaqə bölməsi və ya sorğu forması vasitəsilə məhsulun adını, modelini və mümkün olduqda part number məlumatını göndərə bilərsiniz."
+      },
+      "faq6": {
+        "question": "Necə sifariş və ya qiymət sorğusu göndərə bilərəm?",
+        "answer": "İstədiyiniz məhsulu müəyyən etdikdən sonra əlaqə və ya RFQ forması vasitəsilə məhsul məlumatlarını göndərə bilərsiniz. Komanda sorğunuzu nəzərdən keçirəcək."
+      },
+      "faq7": {
+        "question": "Qiymət təklifi almaq üçün hansı məlumatlar lazımdır?",
+        "answer": "Məhsulun adı, part number, model və tələb olunan miqdar məlumatlarını təqdim etməyiniz sorğunun daha dəqiq qiymətləndirilməsinə kömək edir."
+      },
+      "faq8": {
+        "question": "Çatdırılma prosesi necə həyata keçirilir?",
+        "answer": "Sifariş təsdiqləndikdən sonra çatdırılma detalları və təxmini müddət müştəri ilə razılaşdırılır."
+      },
+      "faq9": {
+        "question": "Beynəlxalq çatdırılma mümkündürmü?",
+        "answer": "Çatdırılma imkanları sifarişin yerləşdiyi ölkəyə və məhsulun mövcudluğuna əsasən qiymətləndirilir. Ətraflı məlumat üçün bizimlə əlaqə saxlaya bilərsiniz."
+      },
+      "faq10": {
+        "question": "Məhsulun texniki uyğunluğunu necə yoxlaya bilərəm?",
+        "answer": "Məhsulun modelini, part number məlumatını və avadanlığın texniki göstəricilərini təqdim edin. Komandamız uyğunluğun yoxlanılmasına kömək edə bilər."
+      },
+      "faq11": {
+        "question": "Məhsul seçimi zamanı texniki dəstək göstərilirmi?",
+        "answer": "Bəli, uyğun ehtiyat hissəsinin müəyyən edilməsi və texniki xüsusiyyətlərin yoxlanılması üzrə dəstək üçün müraciət edə bilərsiniz."
+      }
+    }
+  },
+  "pageTitle": "Tez-tez verilən suallar",
+  "pageDescription": "Xidmətlərimiz, məhsullarımız və sifariş prosesi haqqında ən çox verilən sualların cavabları.",
+  "searchPlaceholder": "Sualınızı axtarın...",
+  "noResults": "Axtarışınıza uyğun sual tapılmadı.",
+  "allCategory": {
+    "viewCategory": "Kateqoriyaya bax",
+    "discover": "Məhsulları kəşf et",
+    "viewCategoryAria": "{{title}} kateqoriyasına bax",
+    "categories": {
+      "kompressorlar": {
+        "title": "Kompressorlar",
+        "description": "HVAC və soyutma sistemləri üçün kompressorlar."
+      },
+      "soyuducu-kontur-komponentleri": {
+        "title": "Soyuducu kontur komponentləri",
+        "description": "Soyuducu dövrənin işləməsini təmin edən komponentlər."
+      },
+      "elektron-kartlar-elektrik-hisseleri": {
+        "title": "Elektron kartlar və elektrik hissələri",
+        "description": "İdarəetmə kartları və elektrik komponentləri."
+      },
+      "fanlar-ve-muherrikler": {
+        "title": "Fanlar və mühərriklər",
+        "description": "Havalandırma və soyutma sistemləri üçün fan və mühərriklər."
+      },
+      "sensorlar-ve-avtomatika": {
+        "title": "Sensorlar və avtomatika",
+        "description": "Ölçmə, nəzarət və avtomatik idarəetmə komponentləri."
+      },
+      "istilik-mubadile-aparatlari": {
+        "title": "İstilik mübadilə aparatları",
+        "description": "İstilik ötürülməsi üçün istifadə olunan avadanlıqlar."
+      },
+      "filtrler-ve-hava-komponentleri": {
+        "title": "Filtrlər və hava komponentləri",
+        "description": "Hava filtrasiyası və hava sistemləri üçün komponentlər."
+      },
+      "nasoslar-ve-hidronika": {
+        "title": "Nasoslar və hidronika",
+        "description": "Su dövriyyəsi və hidronik sistem komponentləri."
+      },
+      "qazan-ve-isitme-ehtiyat-hisseleri": {
+        "title": "Qazan və isitmə ehtiyat hissələri",
+        "description": "Qazan və isitmə sistemlərinin ehtiyat hissələri."
+      },
+      "kondensat-ve-drenaj-sistemleri": {
+        "title": "Kondensat və drenaj sistemləri",
+        "description": "Kondensatın toplanması və kənarlaşdırılması üçün komponentlər."
+      },
+      "korpus-ve-konstruktiv-oem-hisseler": {
+        "title": "Korpus və konstruktiv OEM hissələr",
+        "description": "Avadanlıqların korpus və konstruktiv ehtiyat hissələri."
+      },
+      "servis-ve-olcu-avadanliqlari": {
+        "title": "Servis və ölçü avadanlıqları",
+        "description": "Texniki servis, diaqnostika və ölçmə avadanlıqları."
+      }
+    }
+  },
+  "about": {
+    "pageTitle": "Haqqımızda",
+    "pageDescription": "SpareHVAC olaraq, Aeroclima təcrübəsi ilə müştərilərimizə HVAC sistemləri üçün orijinal və uyğun alternativ ehtiyat hissələrini sürətli, etibarlı və peşəkar dəstək ilə təqdim edirik.",
+    "heroImageAlt": "SpareHVAC texniki mütəxəssisi",
+    "features": {
+      "technical": {
+        "title": "Texniki təcrübə",
+        "text": "Peşəkar komandamız HVAC sistemləri üçün düzgün hissənin seçimi və uyğunluğu üzrə dəstək göstərir.",
+        "aria": "Texniki təcrübə bölməsinə keç"
+      },
+      "parts": {
+        "title": "Orijinal və alternativ hissələr",
+        "text": "Dünyanın aparıcı istehsalçılarının orijinal (OEM) hissələrini və uyğun alternativləri təqdim edirik.",
+        "aria": "Orijinal və alternativ hissələr bölməsinə keç"
+      },
+      "b2b": {
+        "title": "B2B satınalma dəstəyi",
+        "text": "Texniki yoxlamadan RFQ-ya və çatdırılmaya qədər bütün satınalma prosesini sadə, sürətli və etibarlı şəkildə idarə edirik.",
+        "aria": "B2B satınalma dəstəyi bölməsinə keç"
+      }
+    },
+    "process": {
+      "eyebrow": "NECƏ İŞLƏYİR?",
+      "title": "Sadə proses, etibarlı nəticə.",
+      "steps": {
+        "request": {
+          "title": "Sorğu göndərin",
+          "text": "Ehtiyacınız olan hissələrin məlumatlarını bizə göndərin və ya RFQ formamızı doldurun."
+        },
+        "verification": {
+          "title": "Texniki yoxlama",
+          "text": "Komandamız uyğunluğu təsdiqləyir və ən yaxşı variantları təklif edir."
+        },
+        "quotation": {
+          "title": "Qiymət təklifi",
+          "text": "Siz OEM və alternativ seçimlər üzrə ətraflı qiymət təklifi alırsınız."
+        },
+        "delivery": {
+          "title": "Çatdırılma",
+          "text": "Təsdiqdən sonra sürətli və etibarlı çatdırılmanı təmin edirik."
+        }
+      }
+    },
+    "cta": {
+      "title": "Düzgün hissəni birlikdə tapaq.",
+      "text": "Peşəkar komandamız sizə texniki məsləhət və uyğun qiymət təklifi ilə kömək etməyə hazırdır."
+    }
+  },
   "brands": {
     "heading": "Bütün brendlər",
     "searchPlaceholder": "Brend axtar...",
@@ -709,7 +751,7 @@
       "danfoss": "Klapanlar, idarəetmə və soyutma komponentləri."
     }
   },
-   "contact": {
+  "contact": {
     "heroTitle": "Bizimlə",
     "heroTitleHighlight": "əlaqə",
     "heroDescription": "Sualınız, qiymət sorğunuz və ya texniki dəstək ehtiyacınız varsa, komandamız sizin üçün buradadır.",
@@ -749,7 +791,6 @@
       "label": "Qiymət təklifi al"
     }
   },
-  
   "productCategory": {
     "breadcrumb": {
       "home": "Ana səhifə",
@@ -785,7 +826,6 @@
       "serviceEquipment": "Servis və ölçü avadanlıqları"
     }
   },
-  
   "productDetail": {
     "notFound": {
       "title": "Məhsul tapılmadı",
@@ -855,7 +895,7 @@
       "viewAll": "Hamısına bax",
       "details": "Ətraflı"
     }
-},
+  },
   "products": {
     "breadcrumb": {
       "aria": "Səhifə yolu"
@@ -884,15 +924,9 @@
       "requestQuote": "Qiymət təklifi istəyin",
       "viewAll": "Bütün kateqoriyalara bax"
     }
-  
-},
+  },
   "quoteApi": {
     "connectionError": "Serverlə əlaqə qurulmadı. Bir az sonra yenidən cəhd edin.",
     "submitError": "Sorğu göndərilərkən xəta baş verdi."
   }
-
-
-
-
-
 }

@@ -50,8 +50,115 @@ function formatCategoryTitle(slug = "") {
   return slug
     .split("-")
     .filter(Boolean)
-    .map((word) => word.charAt(0).toLocaleUpperCase("az") + word.slice(1))
+    .map(
+      (word) =>
+        word.charAt(0).toLocaleUpperCase("az") + word.slice(1)
+    )
     .join(" ");
+}
+
+/* ========================================
+   CAPACITY HELPERS
+======================================== */
+
+function getCapacityInKW(value, unit = "kW") {
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) return null;
+
+  if (unit === "BTU/h") {
+    return number / 3412.142;
+  }
+
+  if (unit === "TR") {
+    return number * 3.51685;
+  }
+
+  return number;
+}
+
+function getProductCapacityInKW(product) {
+  const rawValue =
+    product.coolingCapacity ??
+    product.coolingPower ??
+    product.capacity;
+
+  if (rawValue === undefined || rawValue === null || rawValue === "") {
+    return null;
+  }
+
+  if (typeof rawValue === "number") {
+    return rawValue;
+  }
+
+  if (typeof rawValue === "object") {
+    const value = Number(rawValue.value);
+    const unit = rawValue.unit || "kW";
+
+    return getCapacityInKW(value, unit);
+  }
+
+  const match = String(rawValue)
+    .replace(",", ".")
+    .match(/(\d+(?:\.\d+)?)\s*(kW|BTU\/h|TR)?/i);
+
+  if (!match) return null;
+
+  return getCapacityInKW(
+    Number(match[1]),
+    match[2] || "kW"
+  );
+}
+
+/* ========================================
+   ELECTRICAL SUPPLY HELPER
+======================================== */
+
+function matchesPowerSupply(product, selectedValue) {
+  const voltage = normalize(
+    product.powerSupply ??
+    product.voltage ??
+    ""
+  );
+
+  const phase = normalize(
+    product.phase ??
+    product.phaseCount ??
+    ""
+  );
+
+  const combinedValue = `${voltage} ${phase}`;
+
+  if (selectedValue === "220–240 V / 1 Ph") {
+    const correctVoltage =
+      voltage.includes("220") ||
+      voltage.includes("240");
+
+    const correctPhase =
+      phase.includes("1") ||
+      phase.includes("single") ||
+      combinedValue.includes("1 ph") ||
+      combinedValue.includes("1 faz");
+
+    return correctVoltage && correctPhase;
+  }
+
+  if (selectedValue === "380–415 V / 3 Ph") {
+    const correctVoltage =
+      voltage.includes("380") ||
+      voltage.includes("400") ||
+      voltage.includes("415");
+
+    const correctPhase =
+      phase.includes("3") ||
+      phase.includes("three") ||
+      combinedValue.includes("3 ph") ||
+      combinedValue.includes("3 faz");
+
+    return correctVoltage && correctPhase;
+  }
+
+  return false;
 }
 
 export default function ProductCategory() {
@@ -111,18 +218,38 @@ export default function ProductCategory() {
       })
     : "";
 
+  /* ========================================
+     RESET FILTERS WHEN CATEGORY CHANGES
+  ======================================== */
+
   useEffect(() => {
     setSelectedFilters({});
     setSearch("");
   }, [slug, groupSlug, childSlug]);
+
+  /* ========================================
+     CLEAR FILTERS
+  ======================================== */
 
   const clearFilters = () => {
     setSelectedFilters({});
     setSearch("");
   };
 
+  /* ========================================
+     FILTER CHANGE HANDLER
+  ======================================== */
+
   const toggleFilter = (key, value) => {
     setSelectedFilters((previous) => {
+      // Soyutma gücü range filter
+      if (key === "capacity") {
+        return {
+          ...previous,
+          [key]: value,
+        };
+      }
+
       const current = previous[key] || [];
 
       const next = current.includes(value)
@@ -136,6 +263,10 @@ export default function ProductCategory() {
     });
   };
 
+  /* ========================================
+     CATEGORY PRODUCTS
+  ======================================== */
+
   const categoryProducts = useMemo(() => {
     return Array.isArray(CATALOG_PRODUCTS)
       ? CATALOG_PRODUCTS.filter(
@@ -144,27 +275,38 @@ export default function ProductCategory() {
       : [];
   }, [slug]);
 
-  const scopedProducts = useMemo(() => {
-    let result = [...categoryProducts];
+  /* ========================================
+   GROUP / CHILD PRODUCTS
+======================================== */
 
-    if (groupSlug) {
-      result = result.filter(
-        (product) => product.groupSlug === groupSlug
-      );
-    }
+const scopedProducts = useMemo(() => {
+  let result = [...categoryProducts];
 
-    if (childSlug) {
-      result = result.filter(
-        (product) => product.subcategorySlug === childSlug
-      );
-    }
+  // Yalnız seçilmiş qrupun məhsullarını göstər
+  if (groupSlug) {
+    result = result.filter(
+      (product) => product.groupSlug === groupSlug
+    );
+  }
 
-    return result;
-  }, [categoryProducts, groupSlug, childSlug]);
+  // Yalnız seçilmiş alt kateqoriyanın məhsullarını göstər
+  if (childSlug) {
+    result = result.filter(
+      (product) => product.subcategorySlug === childSlug
+    );
+  }
+
+  return result;
+}, [categoryProducts, groupSlug, childSlug]);
+
+  /* ========================================
+     SEARCH + FILTER + SORT
+  ======================================== */
 
   const filteredProducts = useMemo(() => {
     let result = [...scopedProducts];
 
+    // SEARCH
     if (search.trim()) {
       const query = normalize(search);
 
@@ -188,10 +330,49 @@ export default function ProductCategory() {
       );
     }
 
+    // FILTERS
     Object.entries(selectedFilters).forEach(([key, values]) => {
-      if (!values?.length) return;
+
+      // CAPACITY RANGE FILTER
+      if (key === "capacity") {
+        if (
+          !values ||
+          (values.min === "" && values.max === "")
+        ) {
+          return;
+        }
+
+        const min =
+          values.min === ""
+            ? null
+            : getCapacityInKW(values.min, values.unit);
+
+        const max =
+          values.max === ""
+            ? null
+            : getCapacityInKW(values.max, values.unit);
+
+        result = result.filter((product) => {
+          const capacity = getProductCapacityInKW(product);
+
+          if (capacity === null) return false;
+
+          if (min !== null && capacity < min) return false;
+          if (max !== null && capacity > max) return false;
+
+          return true;
+        });
+
+        return;
+      }
+
+      if (!Array.isArray(values) || !values.length) {
+        return;
+      }
 
       result = result.filter((product) => {
+
+        // AVAILABILITY
         if (key === "availability") {
           const availability =
             product.stock === true ||
@@ -204,6 +385,14 @@ export default function ProductCategory() {
           );
         }
 
+        // ELECTRICAL SUPPLY
+        if (key === "powerSupply") {
+          return values.some((value) =>
+            matchesPowerSupply(product, value)
+          );
+        }
+
+        // OTHER FILTERS
         const productValue = product[key] ?? "";
 
         const normalizedProductValue = Array.isArray(productValue)
@@ -218,6 +407,7 @@ export default function ProductCategory() {
       });
     });
 
+    // SORT
     if (sort === "name") {
       result.sort((a, b) =>
         (a.title || a.name || "").localeCompare(
@@ -230,6 +420,10 @@ export default function ProductCategory() {
     return result;
   }, [scopedProducts, search, selectedFilters, sort]);
 
+  /* ========================================
+     RFQ
+  ======================================== */
+
   const addToRFQ = (product) => {
     setRfq((previous) =>
       previous.some((item) => item.id === product.id)
@@ -237,6 +431,10 @@ export default function ProductCategory() {
         : [...previous, product]
     );
   };
+
+  /* ========================================
+     COMPARE
+  ======================================== */
 
   const toggleCompare = (product) => {
     setCompare((previous) =>
@@ -246,9 +444,24 @@ export default function ProductCategory() {
     );
   };
 
+  /* ========================================
+     ACTIVE FILTER COUNT
+  ======================================== */
+
   const activeFilterCount = Object.values(selectedFilters).reduce(
-    (total, values) =>
-      total + (Array.isArray(values) ? values.length : 0),
+    (total, values) => {
+      if (Array.isArray(values)) {
+        return total + values.length;
+      }
+
+      if (values && typeof values === "object") {
+        return total + (
+          values.min !== "" || values.max !== "" ? 1 : 0
+        );
+      }
+
+      return total;
+    },
     0
   );
 
@@ -256,28 +469,32 @@ export default function ProductCategory() {
     <div className="pc-page">
       <div className="pc-container">
 
-        {/* Breadcrumb */}
+        {/* BREADCRUMB */}
         <nav className="pc-breadcrumb">
-          <Link to="/">{t("productCategory.breadcrumb.home")}</Link>
+          <Link to="/">
+            {t("productCategory.breadcrumb.home")}
+          </Link>
+
           <ChevronRight size={15} />
 
           <Link to="/products">
             {t("productCategory.breadcrumb.products")}
           </Link>
+
           <ChevronRight size={15} />
 
           <span>{pageTitle}</span>
         </nav>
 
-        {/* Category heading */}
+        {/* CATEGORY HEADING */}
         <section className="pc-category-heading">
           <h1>{pageTitle}</h1>
         </section>
 
-        {/* Main layout */}
+        {/* MAIN LAYOUT */}
         <div className="pc-layout">
 
-          {/* Filters */}
+          {/* FILTERS */}
           <aside className="pc-sidebar">
             <ProductFilters
               category={slug}
@@ -288,10 +505,10 @@ export default function ProductCategory() {
             />
           </aside>
 
-          {/* Main products */}
+          {/* MAIN PRODUCTS */}
           <main className="pc-main">
 
-            {/* Toolbar */}
+            {/* TOOLBAR */}
             <div className="pc-toolbar">
               <div className="pc-results-count">
                 <strong>
@@ -336,14 +553,59 @@ export default function ProductCategory() {
               </div>
             </div>
 
-            {/* Active filters */}
+            {/* ACTIVE FILTERS */}
             {(activeFilterCount > 0 || activeGroup || activeChild) && (
               <div className="pc-active-filters">
-                <span>{t("productCategory.activeFilters")}</span>
+                <span>
+                  {t("productCategory.activeFilters")}
+                </span>
 
                 {Object.entries(selectedFilters).flatMap(
-                  ([key, values]) =>
-                    values.map((value) => (
+                  ([key, values]) => {
+
+                    // CAPACITY ACTIVE FILTER
+                    if (key === "capacity") {
+                      if (
+                        !values ||
+                        (values.min === "" && values.max === "")
+                      ) {
+                        return [];
+                      }
+
+                      const label = [
+                        values.min !== ""
+                          ? `Min: ${values.min}`
+                          : "",
+                        values.max !== ""
+                          ? `Max: ${values.max}`
+                          : "",
+                        values.unit || "kW",
+                      ]
+                        .filter(Boolean)
+                        .join(" ");
+
+                      return [
+                        <button
+                          type="button"
+                          key={key}
+                          onClick={() =>
+                            toggleFilter(key, {
+                              min: "",
+                              max: "",
+                              unit: values.unit || "kW",
+                            })
+                          }
+                        >
+                          {label} ×
+                        </button>,
+                      ];
+                    }
+
+                    if (!Array.isArray(values)) {
+                      return [];
+                    }
+
+                    return values.map((value) => (
                       <button
                         type="button"
                         key={`${key}-${value}`}
@@ -351,7 +613,8 @@ export default function ProductCategory() {
                       >
                         {value} ×
                       </button>
-                    ))
+                    ));
+                  }
                 )}
 
                 {activeGroup && (
@@ -387,14 +650,18 @@ export default function ProductCategory() {
               </div>
             )}
 
-            {/* Products */}
+            {/* PRODUCTS */}
             {filteredProducts.length === 0 ? (
               <div className="pc-empty-state">
                 <Search size={35} />
 
-                <h3>{t("productCategory.empty.title")}</h3>
+                <h3>
+                  {t("productCategory.empty.title")}
+                </h3>
 
-                <p>{t("productCategory.empty.description")}</p>
+                <p>
+                  {t("productCategory.empty.description")}
+                </p>
 
                 <button
                   type="button"

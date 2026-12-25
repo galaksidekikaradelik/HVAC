@@ -1,191 +1,228 @@
 {
-    "header": {
-        "topCaption": "Professional HVAC spare parts supply by Aeroclima",
-        "trackRequest": "Track Request",
-        "brands": "Brands",
-        "compatibility": "Compatibility",
-        "process": "How RFQ Works",
-        "faq": "FAQ",
-        "contact": "Contact",
-        "searchPlaceholder": "Search by OEM code, model or product...",
-        "searchLabel": "Product search",
-        "selectImage": "Select image",
-        "compare": "Compare",
-        "account": "My Account",
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "fileSelected": "selected",
-        "removeFile": "Remove selected file",
-        "navigation": "Main navigation",
-        "allCategories": "All Categories",
-        "productCategories": "Product Categories",
-        "viewAllParts": "View All HVAC Spare Parts",
-        "getQuote": "Request a Quote",
-        "categoryNames": {
-          "kompressorlar": "Compressors",
-          "soyuducu-kontur-komponentleri": "Refrigeration Circuit Components",
-          "elektron-kartlar-elektrik-hisseleri": "Control Boards & Electrical Parts",
-          "fanlar-ve-muherrikler": "Fans & Motors",
-          "sensorlar-ve-avtomatika": "Sensors & Automation",
-          "istilik-mubadile-aparatlari": "Heat Exchangers",
-          "filtrler-ve-hava-komponentleri": "Filters & Air Components",
-          "nasoslar-ve-hidronika": "Pumps & Hydronics",
-          "qazan-ve-isitme-ehtiyat-hisseleri": "Boiler & Heating Spare Parts",
-          "kondensat-ve-drenaj-sistemleri": "Condensate & Drainage Systems",
-          "korpus-ve-konstruktiv-oem-hisseler": "Housing & Structural OEM Parts",
-          "servis-ve-olcu-avadanliqlari": "Service & Measuring Equipment"
-        }
-    },
-    "bulkQuote": {
-  "title": "Bulk Quote Request",
-  "subtitle": "Send us your parts list. SpareHVAC will prepare a consolidated quotation for you.",
-  "step1": "Add your list",
-  "step2": "Review the parts",
-  "step3": "Submit your request",
-  "uploadFile": "Upload File",
-  "pasteList": "Paste List",
-  "addManually": "Add Manually",
-  "dropFile": "Drag and drop your file here",
-  "supportedFormats": "Excel, CSV, PDF and image formats",
-  "chooseFile": "Choose File",
-  "downloadTemplate": "Download Excel Template",
-  "fileParserNote": "File selected. Automatic XLSX and PDF reading requires parser/backend integration.",
-  "checkList": "Review List",
-  "pasteInstruction": "Copy your list from Excel or email and paste it here.",
-  "pastePlaceholder": "Gree\t15013060\tFan motor\t3\nDaikin\t5014625\tControl board\t2\nDanfoss\tKP15\tPressure switch\t5",
-  "lineCount": "{{count}} lines",
-  "brand": "Brand",
-  "mpn": "OEM / MPN",
-  "productName": "Product Name",
-  "quantity": "Quantity",
-  "brandPlaceholder": "Brand",
-  "mpnPlaceholder": "OEM code",
-  "namePlaceholder": "Product name",
-  "addRow": "Add New Row",
-  "manualInstruction": "If you don't know the part number, enter the product name.",
-  "listChecked": "List Reviewed",
-  "productCount": "{{count}} products",
-  "emptyList": "There are no products in the list.",
-  "noBrand": "Brand not specified",
-  "noMpn": "MPN not specified",
-  "noProductName": "Product name not specified",
-  "quantityValue": "{{count}} pcs",
-  "removeRow": "Remove row",
-  "submitRequest": "Submit Request",
-  "backendNotice": "Your list is ready. Backend integration will be added in the next stage.",
-  "templateHeaders": "Brand,OEM / MPN,Product Name,Quantity"
-},
-
-"homeBenefits": {
-  "ariaLabel": "SpareHVAC Benefits",
-  "navigateAria": "Go to {{title}} section",
-  "items": {
-    "findPart": {
-      "title": "Find the Right Part",
-      "description": "Search for compatible spare parts by equipment brand and model."
-    },
-    "oemSearch": {
-      "title": "Find Alternatives by OEM Code",
-      "description": "Enter the original part's OEM code to find replacement part numbers from other brands."
-    },
-    "comparison": {
-      "title": "Compare Parts",
-      "description": "Compare the technical specifications of spare parts side by side."
-    },
-    "bulkQuote": {
-      "title": "Bulk Quote Request",
-      "description": "Upload a parts list or add items manually to request one consolidated quotation."
+  "header": {
+    "topCaption": "Professional HVAC spare parts supply by Aeroclima",
+    "trackRequest": "Track Request",
+    "brands": "Brands",
+    "compatibility": "Compatibility",
+    "process": "How RFQ Works",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "searchPlaceholder": "Search by OEM code, model or product...",
+    "searchLabel": "Product search",
+    "selectImage": "Select image",
+    "compare": "Compare",
+    "account": "My Account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "fileSelected": "selected",
+    "removeFile": "Remove selected file",
+    "navigation": "Main navigation",
+    "allCategories": "All Categories",
+    "productCategories": "Product Categories",
+    "viewAllParts": "View All HVAC Spare Parts",
+    "getQuote": "Request a Quote",
+    "categoryNames": {
+      "kompressorlar": "Compressors",
+      "soyuducu-kontur-komponentleri": "Refrigeration Circuit Components",
+      "elektron-kartlar-elektrik-hisseleri": "Control Boards & Electrical Parts",
+      "fanlar-ve-muherrikler": "Fans & Motors",
+      "sensorlar-ve-avtomatika": "Sensors & Automation",
+      "istilik-mubadile-aparatlari": "Heat Exchangers",
+      "filtrler-ve-hava-komponentleri": "Filters & Air Components",
+      "nasoslar-ve-hidronika": "Pumps & Hydronics",
+      "qazan-ve-isitme-ehtiyat-hisseleri": "Boiler & Heating Spare Parts",
+      "kondensat-ve-drenaj-sistemleri": "Condensate & Drainage Systems",
+      "korpus-ve-konstruktiv-oem-hisseler": "Housing & Structural OEM Parts",
+      "servis-ve-olcu-avadanliqlari": "Service & Measuring Equipment"
     }
-  }
-},
-"homeBrands": {
-  "title": "Our Brands",
-  "description": "Explore products and spare parts from leading HVAC manufacturers in one place.",
-  "allBrands": "All Brands",
-  "notFound": "Can't find the manufacturer you're looking for?",
-  "contactUs": "Contact Us",
-  "logoAlt": "{{brand}} logo"
-},
-"homeCatalog": {
-  "title": "Product Categories",
-  "description": "Discover the most searched spare parts for HVAC systems.",
-  "allCategories": "All Categories",
-  "viewCategory": "View {{title}} category",
-  "categories": {
-    "1": "Compressors",
-    "2": "Refrigeration Circuit Components",
-    "3": "Electronic Boards & Electrical Parts",
-    "4": "Fans & Motors",
-    "5": "Sensors & Automation",
-    "6": "Heat Exchangers",
-    "7": "Filters & Air Components",
-    "8": "Pumps & Hydronics"
-  }
-},
-"homeFAQ": {
-  "title": "Frequently Asked",
-  "titleHighlight": "Questions",
-  "description": "Everything you need to know about finding HVAC spare parts, requesting quotations, and working with SpareHVAC.",
-  "contactUs": "Contact Us",
-  "items": {
-    "quote": {
-      "question": "How can I get a quotation?",
-      "answer": "Add the required spare parts to your RFQ list and submit your request. Our team will contact you with information about product availability and pricing."
-    },
-    "oem": {
-      "question": "Can I search for spare parts using an OEM number?",
-      "answer": "Yes. You can use the OEM Parts Finder section to search by the manufacturer's original spare part number and find the product you need."
-    },
-    "b2b": {
-      "question": "Do you supply HVAC spare parts to businesses?",
-      "answer": "Yes. We provide spare part sourcing and supply services for HVAC installers, service companies, distributors, and other business customers."
-    },
-    "stock": {
-      "question": "How can I check whether a product is in stock?",
-      "answer": "Submit a request for the product you need. Our team will confirm stock availability, sourcing options, and the estimated delivery time."
-    },
-    "notListed": {
-      "question": "Can you source spare parts that are not listed on the website?",
-      "answer": "Yes. You can submit the spare part number or technical requirements through the RFQ form. Our team will review your request and explore suitable sourcing options."
+  },
+  "bulkQuote": {
+    "title": "Bulk Quote Request",
+    "subtitle": "Send us your parts list. SpareHVAC will prepare a consolidated quotation for you.",
+    "step1": "Add your list",
+    "step2": "Review the parts",
+    "step3": "Submit your request",
+    "uploadFile": "Upload File",
+    "pasteList": "Paste List",
+    "addManually": "Add Manually",
+    "dropFile": "Drag and drop your file here",
+    "supportedFormats": "Excel, CSV, PDF and image formats",
+    "chooseFile": "Choose File",
+    "downloadTemplate": "Download Excel Template",
+    "fileParserNote": "File selected. Automatic XLSX and PDF reading requires parser/backend integration.",
+    "checkList": "Review List",
+    "pasteInstruction": "Copy your list from Excel or email and paste it here.",
+    "pastePlaceholder": "Gree\t15013060\tFan motor\t3\nDaikin\t5014625\tControl board\t2\nDanfoss\tKP15\tPressure switch\t5",
+    "lineCount": "{{count}} lines",
+    "brand": "Brand",
+    "mpn": "OEM / MPN",
+    "productName": "Product Name",
+    "quantity": "Quantity",
+    "brandPlaceholder": "Brand",
+    "mpnPlaceholder": "OEM code",
+    "namePlaceholder": "Product name",
+    "addRow": "Add New Row",
+    "manualInstruction": "If you don't know the part number, enter the product name.",
+    "listChecked": "List Reviewed",
+    "productCount": "{{count}} products",
+    "emptyList": "There are no products in the list.",
+    "noBrand": "Brand not specified",
+    "noMpn": "MPN not specified",
+    "noProductName": "Product name not specified",
+    "quantityValue": "{{count}} pcs",
+    "removeRow": "Remove row",
+    "submitRequest": "Submit Request",
+    "backendNotice": "Your list is ready. Backend integration will be added in the next stage.",
+    "templateHeaders": "Brand,OEM / MPN,Product Name,Quantity"
+  },
+  "homeBenefits": {
+    "ariaLabel": "SpareHVAC Benefits",
+    "navigateAria": "Go to {{title}} section",
+    "items": {
+      "findPart": {
+        "title": "Find the Right Part",
+        "description": "Search for compatible spare parts by equipment brand and model."
+      },
+      "oemSearch": {
+        "title": "Find Alternatives by OEM Code",
+        "description": "Enter the original part's OEM code to find replacement part numbers from other brands."
+      },
+      "comparison": {
+        "title": "Compare Parts",
+        "description": "Compare the technical specifications of spare parts side by side."
+      },
+      "bulkQuote": {
+        "title": "Bulk Quote Request",
+        "description": "Upload a parts list or add items manually to request one consolidated quotation."
+      }
     }
-  }
-},
-"homeHero": {
-  "titleLine1": "Find HVAC spare parts",
-  "titleLine2": "faster.",
-  "description": "Search by OEM code, equipment model, brand, or product name. Add matching parts to your RFQ list and request a quotation from SpareHVAC for pricing, availability, and delivery times.",
-  "searchPlaceholder": "OEM code, model, brand, or product name...",
-  "searchLabel": "Product search",
-  "clearSearch": "Clear search",
-  "searchButton": "Search",
-  "matchingCategories": "Matching categories",
-  "resultCount": "{{count}} results",
-  "categoryResultDescription": "Browse products in this category.",
-  "noCategoryFound": "No matching category found",
-  "noResultsDescription": "You can submit a technical inquiry using the part code.",
-  "requestQuoteForCode": "Request a quote for this code",
-  "searchHint": "For example: compressor, fan motor, sensor, OEM code",
-  "photoSearch": "Search by photo",
-  "viewCatalog": "Browse catalog",
-  "selectProductImage": "Select product image",
-  "fileSelected": "{{fileName}} selected. Photo search will be available after backend integration.",
-  "trustOem": "Search by OEM / MPN",
-  "trustRfq": "Quotations via RFQ",
-  "partsFinder": {
-    "title": "Don't know the spare part code?",
-    "description": "Enter your equipment details and we'll help identify the right part.",
-    "badge": "OEM Search",
-    "brandLabel": "Manufacturer / Brand",
-    "brandPlaceholder": "Select a brand",
+  },
+  "homeBrands": {
+    "title": "Our Brands",
+    "description": "Explore products and spare parts from leading HVAC manufacturers in one place.",
+    "allBrands": "All Brands",
+    "notFound": "Can't find the manufacturer you're looking for?",
+    "contactUs": "Contact Us",
+    "logoAlt": "{{brand}} logo"
+  },
+  "homeCatalog": {
+    "title": "Product Categories",
+    "description": "Discover the most searched spare parts for HVAC systems.",
+    "allCategories": "All Categories",
+    "viewCategory": "View {{title}} category",
+    "categories": {
+      "1": "Compressors",
+      "2": "Refrigeration Circuit Components",
+      "3": "Electronic Boards & Electrical Parts",
+      "4": "Fans & Motors",
+      "5": "Sensors & Automation",
+      "6": "Heat Exchangers",
+      "7": "Filters & Air Components",
+      "8": "Pumps & Hydronics"
+    }
+  },
+  "homeFAQ": {
+    "title": "Frequently Asked",
+    "titleHighlight": "Questions",
+    "description": "Everything you need to know about finding HVAC spare parts, requesting quotations, and working with SpareHVAC.",
+    "contactUs": "Contact Us",
+    "items": {
+      "quote": {
+        "question": "How can I get a quotation?",
+        "answer": "Add the required spare parts to your RFQ list and submit your request. Our team will contact you with information about product availability and pricing."
+      },
+      "oem": {
+        "question": "Can I search for spare parts using an OEM number?",
+        "answer": "Yes. You can use the OEM Parts Finder section to search by the manufacturer's original spare part number and find the product you need."
+      },
+      "b2b": {
+        "question": "Do you supply HVAC spare parts to businesses?",
+        "answer": "Yes. We provide spare part sourcing and supply services for HVAC installers, service companies, distributors, and other business customers."
+      },
+      "stock": {
+        "question": "How can I check whether a product is in stock?",
+        "answer": "Submit a request for the product you need. Our team will confirm stock availability, sourcing options, and the estimated delivery time."
+      },
+      "notListed": {
+        "question": "Can you source spare parts that are not listed on the website?",
+        "answer": "Yes. You can submit the spare part number or technical requirements through the RFQ form. Our team will review your request and explore suitable sourcing options."
+      }
+    }
+  },
+  "homeHero": {
+    "titleLine1": "Find HVAC spare parts",
+    "titleLine2": "faster.",
+    "description": "Search by OEM code, equipment model, brand, or product name. Add matching parts to your RFQ list and request a quotation from SpareHVAC for pricing, availability, and delivery times.",
+    "searchPlaceholder": "OEM code, model, brand, or product name...",
+    "searchLabel": "Product search",
+    "clearSearch": "Clear search",
+    "searchButton": "Search",
+    "matchingCategories": "Matching categories",
+    "resultCount": "{{count}} results",
+    "categoryResultDescription": "Browse products in this category.",
+    "noCategoryFound": "No matching category found",
+    "noResultsDescription": "You can submit a technical inquiry using the part code.",
+    "requestQuoteForCode": "Request a quote for this code",
+    "searchHint": "For example: compressor, fan motor, sensor, OEM code",
+    "photoSearch": "Search by photo",
+    "viewCatalog": "Browse catalog",
+    "selectProductImage": "Select product image",
+    "fileSelected": "{{fileName}} selected. Photo search will be available after backend integration.",
+    "trustOem": "Search by OEM / MPN",
+    "trustRfq": "Quotations via RFQ",
+    "partsFinder": {
+      "title": "Don't know the spare part code?",
+      "description": "Enter your equipment details and we'll help identify the right part.",
+      "badge": "OEM Search",
+      "brandLabel": "Manufacturer / Brand",
+      "brandPlaceholder": "Select a brand",
+      "equipmentLabel": "Equipment type",
+      "equipmentPlaceholder": "Select equipment type",
+      "modelLabel": "Model code",
+      "modelPlaceholder": "Enter model code",
+      "serialLabel": "Serial number",
+      "serialPlaceholder": "Serial number",
+      "optional": "Optional",
+      "submit": "Help me find the part",
+      "note": "Your information will be added to a technical inquiry. Compatibility is checked separately.",
+      "equipmentTypes": {
+        "airConditioner": "Air conditioner",
+        "vrf": "VRF / VRV system",
+        "chiller": "Chiller",
+        "heatPump": "Heat pump",
+        "refrigeration": "Refrigeration system",
+        "ventilation": "Ventilation system",
+        "boiler": "Boiler",
+        "other": "Other"
+      }
+    }
+  },
+  "homeOEMFinder": {
+    "title": "Find the spare part you need",
+    "titleHighlight": "more easily.",
+    "description": "Enter your equipment model or OEM code. We'll help you identify the correct spare part.",
+    "features": {
+      "modelSearch": "Search by model",
+      "oemCheck": "OEM code verification",
+      "technicalSupport": "Technical support"
+    },
+    "trustText": "Technical support for accurate identification",
+    "formTitle": "Identify your equipment",
+    "formDescription": "Start finding the right spare part.",
+    "tabs": {
+      "model": "Search by model",
+      "part": "Search by OEM code"
+    },
+    "brandLabel": "Equipment manufacturer",
+    "brandPlaceholder": "Select manufacturer",
     "equipmentLabel": "Equipment type",
     "equipmentPlaceholder": "Select equipment type",
     "modelLabel": "Model code",
-    "modelPlaceholder": "Enter model code",
-    "serialLabel": "Serial number",
-    "serialPlaceholder": "Serial number",
-    "optional": "Optional",
-    "submit": "Help me find the part",
-    "note": "Your information will be added to a technical inquiry. Compatibility is checked separately.",
+    "modelPlaceholder": "Enter model number",
+    "partNumberLabel": "OEM spare part number",
+    "partNumberPlaceholder": "Enter OEM code",
+    "submitModel": "Find equipment parts",
+    "submitPart": "Verify OEM code",
     "equipmentTypes": {
       "airConditioner": "Air conditioner",
       "vrf": "VRF / VRV system",
@@ -196,428 +233,434 @@
       "boiler": "Boiler",
       "other": "Other"
     }
-  }
-},
-"homeOEMFinder": {
-  "title": "Find the spare part you need",
-  "titleHighlight": "more easily.",
-  "description": "Enter your equipment model or OEM code. We'll help you identify the correct spare part.",
-  "features": {
-    "modelSearch": "Search by model",
-    "oemCheck": "OEM code verification",
-    "technicalSupport": "Technical support"
   },
-  "trustText": "Technical support for accurate identification",
-  "formTitle": "Identify your equipment",
-  "formDescription": "Start finding the right spare part.",
-  "tabs": {
-    "model": "Search by model",
-    "part": "Search by OEM code"
+  "homePartsComparison": {
+    "eyebrow": "SMART PARTS SELECTION",
+    "title": "Parts",
+    "titleHighlight": "Comparison",
+    "description": "Compare the technical specifications of HVAC spare parts side by side, identify the differences, and choose the option that best fits your needs.",
+    "action": "Compare Parts"
   },
-  "brandLabel": "Equipment manufacturer",
-  "brandPlaceholder": "Select manufacturer",
-  "equipmentLabel": "Equipment type",
-  "equipmentPlaceholder": "Select equipment type",
-  "modelLabel": "Model code",
-  "modelPlaceholder": "Enter model number",
-  "partNumberLabel": "OEM spare part number",
-  "partNumberPlaceholder": "Enter OEM code",
-  "submitModel": "Find equipment parts",
-  "submitPart": "Verify OEM code",
-  "equipmentTypes": {
-    "airConditioner": "Air conditioner",
-    "vrf": "VRF / VRV system",
-    "chiller": "Chiller",
-    "heatPump": "Heat pump",
-    "refrigeration": "Refrigeration system",
-    "ventilation": "Ventilation system",
-    "boiler": "Boiler",
-    "other": "Other"
-  }
-},
-"homePartsComparison": {
-  "eyebrow": "SMART PARTS SELECTION",
-  "title": "Parts",
-  "titleHighlight": "Comparison",
-  "description": "Compare the technical specifications of HVAC spare parts side by side, identify the differences, and choose the option that best fits your needs.",
-  "action": "Compare Parts"
-},
-"homeProcess": {
-  "titleLine1": "How does",
-  "titleLine2": "RFQ work?",
-  "intro": "Select spare parts from the catalog, submit your request, and receive a suitable quotation with ease.",
-  "cta": "Browse Catalog",
-  "steps": {
-    "addParts": {
-      "title": "Add parts to your list",
-      "description": "Select parts from the catalog and specify the required quantities."
-    },
-    "sendRequest": {
-      "title": "Submit your request",
-      "description": "Review your RFQ list and enter your contact details."
-    },
-    "getQuote": {
-      "title": "Receive your quotation",
-      "description": "SpareHVAC checks pricing, availability, and delivery times, then sends you a quotation."
-    }
-  }
-},
-"oemCrossReference": {
-  "title": "OEM Cross Reference",
-  "description": "Find replacement spare part numbers, check compatibility, and request a quotation from SpareHVAC.",
-  "formTitle": "Search Part Numbers",
-  "partNumberLabel": "OEM / Manufacturer Part Number",
-  "partNumberPlaceholder": "e.g. DEMO-001",
-  "manufacturerLabel": "Manufacturer",
-  "optional": "Optional",
-  "allManufacturers": "All Manufacturers",
-  "submit": "Search Cross Reference",
-  "note": "If you know the manufacturer, selecting it can help improve search accuracy."
-},
-"specialOffers": {
-  "title": "Special Offers & In-Stock Products",
-  "description": "Discover HVAC spare parts available with promotional quotation terms, ready stock, or limited-time supply opportunities.",
-  "viewAll": "View All Offers",
-  "partNumber": "Part No.",
-  "addToRfq": "Add to RFQ",
-  "addedToRfq": "Added to RFQ",
-  "campaign": {
-    "badge": "SPECIAL CAMPAIGN",
-    "titleLine1": "Scroll Compressors",
-    "titleLine2": "Special Campaign",
-    "button": "Request a Campaign Quote",
-    "features": {
-      "stockModels": "Selected models in stock",
-      "favorableTerms": "Favorable quotation terms",
-      "fastSupply": "Fast quotations and supply"
-    }
-  },
-  "products": {
-    "fanMotor": {
-      "name": "Fan Motor",
-      "status": "In Stock",
-      "specs": {
-        "power": "Power: 90 W",
-        "voltage": "Voltage: 220–240 V"
-      }
-    },
-    "controlBoard": {
-      "name": "Main Control Board",
-      "status": "Limited Stock",
-      "specs": {
-        "application": "Application: VRV Series",
-        "type": "Type: Control Board"
-      }
-    },
-    "heatExchanger": {
-      "name": "Plate Heat Exchanger",
-      "status": "Clearance",
-      "specs": {
-        "capacity": "Capacity: 60 kW",
-        "connection": "Connection: DN32"
+  "homeProcess": {
+    "titleLine1": "How does",
+    "titleLine2": "RFQ work?",
+    "intro": "Select spare parts from the catalog, submit your request, and receive a suitable quotation with ease.",
+    "cta": "Browse Catalog",
+    "steps": {
+      "addParts": {
+        "title": "Add parts to your list",
+        "description": "Select parts from the catalog and specify the required quantities."
+      },
+      "sendRequest": {
+        "title": "Submit your request",
+        "description": "Review your RFQ list and enter your contact details."
+      },
+      "getQuote": {
+        "title": "Receive your quotation",
+        "description": "SpareHVAC checks pricing, availability, and delivery times, then sends you a quotation."
       }
     }
-  }
-},
-"footer": {
-  "homeAria": "SpareHVAC home page",
-  "description": "Aeroclima's B2B supply platform for HVAC spare parts.",
-  "about": "About Us",
-  "catalog": "Catalog",
-  "catalogAria": "Catalog links",
-  "catalogLinks": {
-    "allCategories": "All Categories",
-    "brands": "Brands",
-    "compressors": "Compressors",
-    "electronicBoards": "Electronic Boards",
-    "fansMotors": "Fans & Motors"
   },
-  "support": "Requests & Support",
-  "supportAria": "Requests and support links",
-  "supportLinks": {
-    "howRfqWorks": "How Does RFQ Work?",
-    "bulkQuote": "Bulk Quote Request",
-    "trackRequest": "Track Your Request",
-    "faq": "Frequently Asked Questions"
+  "oemCrossReference": {
+    "title": "OEM Cross Reference",
+    "description": "Find replacement spare part numbers, check compatibility, and request a quotation from SpareHVAC.",
+    "formTitle": "Search Part Numbers",
+    "partNumberLabel": "OEM / Manufacturer Part Number",
+    "partNumberPlaceholder": "e.g. DEMO-001",
+    "manufacturerLabel": "Manufacturer",
+    "optional": "Optional",
+    "allManufacturers": "All Manufacturers",
+    "submit": "Search Cross Reference",
+    "note": "If you know the manufacturer, selecting it can help improve search accuracy."
   },
-  "contact": "Contact",
-  "location": "Baku, Azerbaijan",
-  "contactUs": "Contact Us",
-  "rights": "All rights reserved.",
-  "legalAria": "Legal information",
-  "privacy": "Privacy Policy",
-  "terms": "Terms of Use"
-},
-"quoteModal": {
-  "close": "Close",
-  "eyebrow": "REQUEST A QUOTE",
-  "title": "Let's identify the right part together.",
-  "description": "Enter the details you know. If you don't know the part number, a photo of the label or part is enough.",
-  "progressAria": "Step {{step}} of 3",
-  "stepCount": "Step {{step}} of 3",
-  "steps": {
-    "partInfo": "Part Information",
-    "requirements": "Requirements & Files",
-    "contactDelivery": "Contact & Delivery"
-  },
-  "fields": {
-    "partName": "Product / Part Name *",
-    "brand": "Brand",
-    "modelCode": "Model / Part Number",
-    "quantity": "Quantity",
-    "preference": "Preference",
-    "message": "Additional Information",
-    "fullName": "Full Name *",
-    "company": "Company",
-    "phone": "Phone / WhatsApp *",
-    "email": "Email",
-    "country": "Country",
-    "city": "City"
-  },
-  "placeholders": {
-    "partName": "e.g. compressor, electronic board",
-    "brand": "e.g. Daikin",
-    "modelCode": "e.g. KSG240S1VKT",
-    "message": "Equipment model, serial number, technical specifications, and special requirements...",
-    "fullName": "Contact person",
-    "company": "Company name, if applicable"
-  },
-  "preferences": {
-    "both": "Original and alternative",
-    "original": "Original only",
-    "alternative": "Alternative only"
-  },
-  "upload": {
-    "title": "Add a photo, label, or parts list",
-    "formats": "JPG, PNG, WebP, PDF, XLSX — maximum 10 MB per file",
-    "info": "You can upload an Excel or PDF list for multiple products."
-  },
-  "removeFile": "Remove file {{name}}",
-  "back": "Back",
-  "continue": "Continue",
-  "sending": "Submitting...",
-  "submit": "Submit Request",
-  "success": {
-    "title": "Your request has been received!",
-    "description": "Your quotation request has been successfully registered. Our team will review your information.",
-    "reference": "Request Number"
-  },
-  "errors": {
-    "partNameRequired": "Please enter the product or part name.",
-    "invalidQuantity": "Quantity must be a whole number greater than or equal to 1.",
-    "fullNameRequired": "Please enter your full name.",
-    "invalidPhone": "Please enter a valid phone number.",
-    "invalidEmail": "Please enter a valid email address.",
-    "invalidFileType": "Only JPG, PNG, WebP, PDF, and XLSX files are accepted.",
-    "fileTooLarge": "Each file must be no larger than 10 MB.",
-    "maxFiles": "You can add a maximum of {{count}} files.",
-    "submitFailed": "An error occurred while submitting your request."
-  }
-},
-"filterGroup": {
-  "showLess": "Show less",
-  "showMore": "Show more (+{{count}})"
-},
-"productCard": {
-  "defaultProduct": "Product",
-  "defaultType": "HVAC Component",
-  "manufacturer": "Manufacturer",
-  "productImage": "Product image",
-  "copyMpn": "Copy MPN code",
-  "copied": "Copied",
-  "copy": "Copy",
-  "compare": "Compare",
-  "viewProduct": "View product",
-  "viewProductAria": "View {{name}} product",
-  "addToRfq": "Add to RFQ",
-  "fixed": "Fixed",
-  "availability": {
-    "inStock": "In stock",
-    "limited": "Limited stock",
-    "onOrder": "On order"
-  },
-  "specifications": {
-    "refrigerant": "Refrigerant",
-    "voltage": "Power supply",
-    "speed": "Speed"
-  }
-},
-"productFilters": {
-  "title": "Filters",
-  "clear": "Clear ({{count}})",
-  "empty": "Filters for this category are being prepared."
-},
-"filters": {
-  "pcbType": {
-    "label": "Board function",
-    "options": {
-      "Main Control": "Main control",
-      "Inverter Control": "Inverter control",
-      "Power Supply": "Power supply",
-      "Display": "Display",
-      "Communication": "Communication",
-      "Fan Control": "Fan control",
-      "Compressor Control": "Compressor control"
+  "specialOffers": {
+    "title": "Special Offers & In-Stock Products",
+    "description": "Discover HVAC spare parts available with promotional quotation terms, ready stock, or limited-time supply opportunities.",
+    "viewAll": "View All Offers",
+    "partNumber": "Part No.",
+    "addToRfq": "Add to RFQ",
+    "addedToRfq": "Added to RFQ",
+    "campaign": {
+      "badge": "SPECIAL CAMPAIGN",
+      "titleLine1": "Scroll Compressors",
+      "titleLine2": "Special Campaign",
+      "button": "Request a Campaign Quote",
+      "features": {
+        "stockModels": "Selected models in stock",
+        "favorableTerms": "Favorable quotation terms",
+        "fastSupply": "Fast quotations and supply"
+      }
+    },
+    "products": {
+      "fanMotor": {
+        "name": "Fan Motor",
+        "status": "In Stock",
+        "specs": {
+          "power": "Power: 90 W",
+          "voltage": "Voltage: 220–240 V"
+        }
+      },
+      "controlBoard": {
+        "name": "Main Control Board",
+        "status": "Limited Stock",
+        "specs": {
+          "application": "Application: VRV Series",
+          "type": "Type: Control Board"
+        }
+      },
+      "heatExchanger": {
+        "name": "Plate Heat Exchanger",
+        "status": "Clearance",
+        "specs": {
+          "capacity": "Capacity: 60 kW",
+          "connection": "Connection: DN32"
+        }
+      }
     }
   },
-  "speedType": {
-    "label": "Control type",
-    "options": {
-      "Inverter": "Inverter",
-      "Fixed Speed": "Fixed speed",
-      "Universal": "Universal"
-    }
-  }
-},
-"categoryBento": {
-  "viewCategory": "View category",
-  "discover": "Explore",
-  "viewCategoryAria": "View {{title}} category",
-  "categories": {}
-},
-"pagePlaceholder": {
-  "description": "This page is currently under development.",
-  "backHome": "Back to homepage"
-},
-"catalogProducts": {
-  "copeland-scroll-zr72": {
-    "title": "Scroll Compressor",
-    "description": "Copeland ZR72KCE Scroll compressor for HVAC systems.",
-    "specifications": {
+  "footer": {
+    "homeAria": "SpareHVAC home page",
+    "description": "Aeroclima's B2B supply platform for HVAC spare parts.",
+    "about": "About Us",
+    "catalog": "Catalog",
+    "catalogAria": "Catalog links",
+    "catalogLinks": {
+      "allCategories": "All Categories",
+      "brands": "Brands",
+      "compressors": "Compressors",
+      "electronicBoards": "Electronic Boards",
+      "fansMotors": "Fans & Motors"
+    },
+    "support": "Requests & Support",
+    "supportAria": "Requests and support links",
+    "supportLinks": {
+      "howRfqWorks": "How Does RFQ Work?",
+      "bulkQuote": "Bulk Quote Request",
+      "trackRequest": "Track Your Request",
+      "faq": "Frequently Asked Questions"
+    },
+    "contact": "Contact",
+    "location": "Baku, Azerbaijan",
+    "contactUs": "Contact Us",
+    "rights": "All rights reserved.",
+    "legalAria": "Legal information",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
+  },
+  "quoteModal": {
+    "close": "Close",
+    "eyebrow": "REQUEST A QUOTE",
+    "title": "Let's identify the right part together.",
+    "description": "Enter the details you know. If you don't know the part number, a photo of the label or part is enough.",
+    "progressAria": "Step {{step}} of 3",
+    "stepCount": "Step {{step}} of 3",
+    "steps": {
+      "partInfo": "Part Information",
+      "requirements": "Requirements & Files",
+      "contactDelivery": "Contact & Delivery"
+    },
+    "fields": {
+      "partName": "Product / Part Name *",
       "brand": "Brand",
-      "model": "Model",
-      "mpn": "MPN",
-      "compressorType": "Compressor type",
-      "refrigerant": "Refrigerant",
-      "voltage": "Voltage",
-      "driveType": "Operating principle"
+      "modelCode": "Model / Part Number",
+      "quantity": "Quantity",
+      "preference": "Preference",
+      "message": "Additional Information",
+      "fullName": "Full Name *",
+      "company": "Company",
+      "phone": "Phone / WhatsApp *",
+      "email": "Email",
+      "country": "Country",
+      "city": "City"
     },
-    "driveType": "Fixed speed"
-  }
-},
-"faq": {
-  "pageTitle": "Frequently Asked Questions",
-"pageDescription": "Find answers to the most common questions about our services, products and ordering process.",
-"searchPlaceholder": "Search your question...",
-"clearSearch": "Clear search",
-"emptyTitle": "No results found",
-"noResults": "No questions matching your search were found.",
-"clearFilters": "Clear filters",
-  "categories": {
-    "all": "All questions",
-    "general": "General questions",
-    "products": "Products",
-    "orders": "Orders and payments",
-    "delivery": "Delivery",
-    "technical": "Technical support"
+    "placeholders": {
+      "partName": "e.g. compressor, electronic board",
+      "brand": "e.g. Daikin",
+      "modelCode": "e.g. KSG240S1VKT",
+      "message": "Equipment model, serial number, technical specifications, and special requirements...",
+      "fullName": "Contact person",
+      "company": "Company name, if applicable"
+    },
+    "preferences": {
+      "both": "Original and alternative",
+      "original": "Original only",
+      "alternative": "Alternative only"
+    },
+    "upload": {
+      "title": "Add a photo, label, or parts list",
+      "formats": "JPG, PNG, WebP, PDF, XLSX — maximum 10 MB per file",
+      "info": "You can upload an Excel or PDF list for multiple products."
+    },
+    "removeFile": "Remove file {{name}}",
+    "back": "Back",
+    "continue": "Continue",
+    "sending": "Submitting...",
+    "submit": "Submit Request",
+    "success": {
+      "title": "Your request has been received!",
+      "description": "Your quotation request has been successfully registered. Our team will review your information.",
+      "reference": "Request Number"
+    },
+    "errors": {
+      "partNameRequired": "Please enter the product or part name.",
+      "invalidQuantity": "Quantity must be a whole number greater than or equal to 1.",
+      "fullNameRequired": "Please enter your full name.",
+      "invalidPhone": "Please enter a valid phone number.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidFileType": "Only JPG, PNG, WebP, PDF, and XLSX files are accepted.",
+      "fileTooLarge": "Each file must be no larger than 10 MB.",
+      "maxFiles": "You can add a maximum of {{count}} files.",
+      "submitFailed": "An error occurred while submitting your request."
+    }
   },
-  "items": {
-    "faq1": {
-      "question": "What is SpareHVAC and what services does it provide?",
-      "answer": "SpareHVAC is a platform that helps customers find, select, and source spare parts for HVAC systems. We provide technical assistance to help customers choose suitable products."
+  "filterGroup": {
+    "showLess": "Show less",
+    "showMore": "Show more (+{{count}})"
+  },
+  "productCard": {
+    "defaultProduct": "Product",
+    "defaultType": "HVAC Component",
+    "manufacturer": "Manufacturer",
+    "productImage": "Product image",
+    "copyMpn": "Copy MPN code",
+    "copied": "Copied",
+    "copy": "Copy",
+    "compare": "Compare",
+    "viewProduct": "View product",
+    "viewProductAria": "View {{name}} product",
+    "addToRfq": "Add to RFQ",
+    "fixed": "Fixed",
+    "availability": {
+      "inStock": "In stock",
+      "limited": "Limited stock",
+      "onOrder": "On order"
     },
-    "faq2": {
-      "question": "How can I contact SpareHVAC?",
-      "answer": "You can contact us using the form in the Contact section of our website or through the contact details provided."
+    "specifications": {
+      "refrigerant": "Refrigerant",
+      "voltage": "Power supply",
+      "speed": "Speed"
+    }
+  },
+  "productFilters": {
+    "title": "Filters",
+    "clear": "Clear ({{count}})",
+    "empty": "Filters for this category are being prepared."
+  },
+  "filters": {
+    "pcbType": {
+      "label": "Board function",
+      "options": {
+        "Main Control": "Main control",
+        "Inverter Control": "Inverter control",
+        "Power Supply": "Power supply",
+        "Display": "Display",
+        "Communication": "Communication",
+        "Fan Control": "Fan control",
+        "Compressor Control": "Compressor control"
+      }
     },
-    "faq3": {
-      "question": "What types of HVAC spare parts can I find?",
-      "answer": "The platform offers products for compressors, fans, heat exchangers, and other HVAC system components."
+    "speedType": {
+      "label": "Control type",
+      "options": {
+        "Inverter": "Inverter",
+        "Fixed Speed": "Fixed speed",
+        "Universal": "Universal"
+      }
     },
-    "faq4": {
-      "question": "What is the difference between OEM and alternative spare parts?",
-      "answer": "OEM parts are products made by the original equipment manufacturer. Alternative parts are supplied by other manufacturers and meet specific technical compatibility requirements."
+    "brand": {
+      "label": "Brand",
+      "options": {}
     },
-    "faq5": {
-      "question": "What should I do if I cannot find the product I am looking for?",
-      "answer": "You can send us the product name, model, and, if available, part number through the Contact section or inquiry form."
+    "refrigerant": {
+      "label": "Refrigerant",
+      "options": {}
     },
-    "faq6": {
-      "question": "How can I submit an order or request a quotation?",
-      "answer": "After identifying the product you need, submit its details through the contact form or RFQ form. Our team will review your request."
+    "speedControl": {
+      "label": "Speed Control Type",
+      "options": {
+        "Fixed Speed": "Fixed Speed",
+        "Inverter": "Inverter"
+      }
     },
-    "faq7": {
-      "question": "What information is required to receive a quotation?",
-      "answer": "Providing the product name, part number, model, and required quantity helps us evaluate your request more accurately."
+    "capacity": {
+      "label": "Cooling Capacity",
+      "min": "Minimum",
+      "max": "Maximum"
     },
-    "faq8": {
-      "question": "How is the delivery process handled?",
-      "answer": "Once the order is confirmed, the delivery details and estimated timeframe are agreed upon with the customer."
+    "powerSupply": {
+      "label": "Power Supply",
+      "options": {
+        "220–240 V / 1 Ph": "220–240 V / 1 Phase",
+        "380–415 V / 3 Ph": "380–415 V / 3 Phase"
+      }
     },
-    "faq9": {
-      "question": "Is international delivery available?",
-      "answer": "Delivery options are evaluated based on the destination country and product availability. Please contact us for more information."
+    "constructionType": {
+      "label": "Construction Type",
+      "options": {
+        "Hermetik": "Hermetic",
+        "Yarımhermetik": "Semi-Hermetic",
+        "Açıq tip": "Open Type"
+      }
     },
-    "faq10": {
-      "question": "How can I check the technical compatibility of a product?",
-      "answer": "Provide the product model, part number, and the technical specifications of your equipment. Our team can help check compatibility."
-    },
-    "faq11": {
-      "question": "Is technical assistance available when selecting a product?",
-      "answer": "Yes, you can contact us for assistance in identifying suitable spare parts and checking their technical specifications."
-    },
+    "compressorType": {
+      "label": "Compressor Type",
+      "options": {
+        "Scroll": "Scroll",
+        "Rotary": "Rotary",
+        "Pistonlu": "Reciprocating",
+        "Vintli": "Screw",
+        "Mərkəzdənqaçma": "Centrifugal"
+      }
+    }
+  },
+  "categoryBento": {
+    "viewCategory": "View category",
+    "discover": "Explore",
+    "viewCategoryAria": "View {{title}} category",
+    "categories": {}
+  },
+  "pagePlaceholder": {
+    "description": "This page is currently under development.",
+    "backHome": "Back to homepage"
+  },
+  "catalogProducts": {
+    "copeland-scroll-zr72": {
+      "title": "Scroll Compressor",
+      "description": "Copeland ZR72KCE Scroll compressor for HVAC systems.",
+      "specifications": {
+        "brand": "Brand",
+        "model": "Model",
+        "mpn": "MPN",
+        "compressorType": "Compressor type",
+        "refrigerant": "Refrigerant",
+        "voltage": "Voltage",
+        "driveType": "Operating principle"
+      },
+      "driveType": "Fixed speed"
+    }
+  },
+  "faq": {
     "pageTitle": "Frequently Asked Questions",
-    "pageDescription": "Find answers to common questions about our services, products, and ordering process.",
+    "pageDescription": "Find answers to the most common questions about our services, products and ordering process.",
     "searchPlaceholder": "Search your question...",
-    "noResults": "No questions matching your search were found."
-}
+    "clearSearch": "Clear search",
+    "emptyTitle": "No results found",
+    "noResults": "No questions matching your search were found.",
+    "clearFilters": "Clear filters",
+    "categories": {
+      "all": "All questions",
+      "general": "General questions",
+      "products": "Products",
+      "orders": "Orders and payments",
+      "delivery": "Delivery",
+      "technical": "Technical support"
+    },
+    "items": {
+      "faq1": {
+        "question": "What is SpareHVAC and what services does it provide?",
+        "answer": "SpareHVAC is a platform that helps customers find, select, and source spare parts for HVAC systems. We provide technical assistance to help customers choose suitable products."
+      },
+      "faq2": {
+        "question": "How can I contact SpareHVAC?",
+        "answer": "You can contact us using the form in the Contact section of our website or through the contact details provided."
+      },
+      "faq3": {
+        "question": "What types of HVAC spare parts can I find?",
+        "answer": "The platform offers products for compressors, fans, heat exchangers, and other HVAC system components."
+      },
+      "faq4": {
+        "question": "What is the difference between OEM and alternative spare parts?",
+        "answer": "OEM parts are products made by the original equipment manufacturer. Alternative parts are supplied by other manufacturers and meet specific technical compatibility requirements."
+      },
+      "faq5": {
+        "question": "What should I do if I cannot find the product I am looking for?",
+        "answer": "You can send us the product name, model, and, if available, part number through the Contact section or inquiry form."
+      },
+      "faq6": {
+        "question": "How can I submit an order or request a quotation?",
+        "answer": "After identifying the product you need, submit its details through the contact form or RFQ form. Our team will review your request."
+      },
+      "faq7": {
+        "question": "What information is required to receive a quotation?",
+        "answer": "Providing the product name, part number, model, and required quantity helps us evaluate your request more accurately."
+      },
+      "faq8": {
+        "question": "How is the delivery process handled?",
+        "answer": "Once the order is confirmed, the delivery details and estimated timeframe are agreed upon with the customer."
+      },
+      "faq9": {
+        "question": "Is international delivery available?",
+        "answer": "Delivery options are evaluated based on the destination country and product availability. Please contact us for more information."
+      },
+      "faq10": {
+        "question": "How can I check the technical compatibility of a product?",
+        "answer": "Provide the product model, part number, and the technical specifications of your equipment. Our team can help check compatibility."
+      },
+      "faq11": {
+        "question": "Is technical assistance available when selecting a product?",
+        "answer": "Yes, you can contact us for assistance in identifying suitable spare parts and checking their technical specifications."
+      },
+      "pageTitle": "Frequently Asked Questions",
+      "pageDescription": "Find answers to common questions about our services, products, and ordering process.",
+      "searchPlaceholder": "Search your question...",
+      "noResults": "No questions matching your search were found."
+    }
   },
   "allCategory": {
-  "viewCategory": "View category",
-  "discover": "Discover products",
-  "viewCategoryAria": "View {{title}} category",
-  "categories": {
-    "kompressorlar": {
-      "title": "Compressors",
-      "description": "Compressors for HVAC and refrigeration systems."
-    },
-    "soyuducu-kontur-komponentleri": {
-      "title": "Refrigeration Circuit Components",
-      "description": "Components that ensure the operation of refrigeration circuits."
-    },
-    "elektron-kartlar-elektrik-hisseleri": {
-      "title": "Electronic Boards & Electrical Parts",
-      "description": "Control boards and electrical components."
-    },
-    "fanlar-ve-muherrikler": {
-      "title": "Fans & Motors",
-      "description": "Fans and motors for ventilation and cooling systems."
-    },
-    "sensorlar-ve-avtomatika": {
-      "title": "Sensors & Automation",
-      "description": "Measurement, monitoring and automatic control components."
-    },
-    "istilik-mubadile-aparatlari": {
-      "title": "Heat Exchangers",
-      "description": "Equipment used for heat transfer."
-    },
-    "filtrler-ve-hava-komponentleri": {
-      "title": "Filters & Air Components",
-      "description": "Components for air filtration and air handling systems."
-    },
-    "nasoslar-ve-hidronika": {
-      "title": "Pumps & Hydronics",
-      "description": "Components for water circulation and hydronic systems."
-    },
-    "qazan-ve-isitme-ehtiyat-hisseleri": {
-      "title": "Boiler & Heating Spare Parts",
-      "description": "Spare parts for boilers and heating systems."
-    },
-    "kondensat-ve-drenaj-sistemleri": {
-      "title": "Condensate & Drainage Systems",
-      "description": "Components for condensate collection and removal."
-    },
-    "korpus-ve-konstruktiv-oem-hisseler": {
-      "title": "Enclosures & OEM Structural Parts",
-      "description": "Enclosure and structural spare parts for equipment."
-    },
-    "servis-ve-olcu-avadanliqlari": {
-      "title": "Service & Measuring Equipment",
-      "description": "Technical service, diagnostics and measuring equipment."
+    "viewCategory": "View category",
+    "discover": "Discover products",
+    "viewCategoryAria": "View {{title}} category",
+    "categories": {
+      "kompressorlar": {
+        "title": "Compressors",
+        "description": "Compressors for HVAC and refrigeration systems."
+      },
+      "soyuducu-kontur-komponentleri": {
+        "title": "Refrigeration Circuit Components",
+        "description": "Components that ensure the operation of refrigeration circuits."
+      },
+      "elektron-kartlar-elektrik-hisseleri": {
+        "title": "Electronic Boards & Electrical Parts",
+        "description": "Control boards and electrical components."
+      },
+      "fanlar-ve-muherrikler": {
+        "title": "Fans & Motors",
+        "description": "Fans and motors for ventilation and cooling systems."
+      },
+      "sensorlar-ve-avtomatika": {
+        "title": "Sensors & Automation",
+        "description": "Measurement, monitoring and automatic control components."
+      },
+      "istilik-mubadile-aparatlari": {
+        "title": "Heat Exchangers",
+        "description": "Equipment used for heat transfer."
+      },
+      "filtrler-ve-hava-komponentleri": {
+        "title": "Filters & Air Components",
+        "description": "Components for air filtration and air handling systems."
+      },
+      "nasoslar-ve-hidronika": {
+        "title": "Pumps & Hydronics",
+        "description": "Components for water circulation and hydronic systems."
+      },
+      "qazan-ve-isitme-ehtiyat-hisseleri": {
+        "title": "Boiler & Heating Spare Parts",
+        "description": "Spare parts for boilers and heating systems."
+      },
+      "kondensat-ve-drenaj-sistemleri": {
+        "title": "Condensate & Drainage Systems",
+        "description": "Components for condensate collection and removal."
+      },
+      "korpus-ve-konstruktiv-oem-hisseler": {
+        "title": "Enclosures & OEM Structural Parts",
+        "description": "Enclosure and structural spare parts for equipment."
+      },
+      "servis-ve-olcu-avadanliqlari": {
+        "title": "Service & Measuring Equipment",
+        "description": "Technical service, diagnostics and measuring equipment."
+      }
     }
-  }
-},
-
+  },
   "brands": {
     "heading": "All Brands",
     "searchPlaceholder": "Search brands...",
@@ -660,7 +703,6 @@
       "danfoss": "Valves, controls and refrigeration components."
     }
   },
-  
   "contact": {
     "heroTitle": "Get in",
     "heroTitleHighlight": "touch",
@@ -701,7 +743,6 @@
       "label": "Request a quotation"
     }
   },
-
   "productCategory": {
     "breadcrumb": {
       "home": "Home",
@@ -737,7 +778,6 @@
       "serviceEquipment": "Service & Measuring Equipment"
     }
   },
-  
   "productDetail": {
     "notFound": {
       "title": "Product not found",
@@ -808,7 +848,6 @@
       "details": "Details"
     }
   },
-  
   "products": {
     "breadcrumb": {
       "aria": "Breadcrumb"
@@ -837,19 +876,9 @@
       "requestQuote": "Request a quotation",
       "viewAll": "View all categories"
     }
-  
-},
-
+  },
   "quoteApi": {
     "connectionError": "Could not connect to the server. Please try again later.",
     "submitError": "An error occurred while submitting your request."
   }
-
-
-
-
-
-  
-
-
 }

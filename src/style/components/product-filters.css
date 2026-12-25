@@ -29,7 +29,6 @@
 }
 
 .filter-group {
-  border-top: 1px solid #eee;
   padding: 15px 0;
 }
 
@@ -130,4 +129,56 @@
 .filter-show-more:hover {
   color: #064e39;
   text-decoration: underline;
+}
+
+/* ========================================
+   CAPACITY RANGE FILTER
+======================================== */
+
+.filter-range-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filter-range-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.filter-range-field,
+.filter-range-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.filter-range-field span,
+.filter-range-unit span {
+  color: #68736e;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.filter-range-field input,
+.filter-range-unit select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #dfe5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #17211d;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.filter-range-field input:focus,
+.filter-range-unit select:focus {
+  border-color: #075c40;
 }

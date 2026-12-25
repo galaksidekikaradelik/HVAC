@@ -1,21 +1,19 @@
-/* CATEGORY HEADING */
-
 .pc-category-heading {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .pc-category-heading h1 {
   margin: 0 0 7px;
   color: var(--color-primary-hover);
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(28px, 2.2vw, 32px);
   font-weight: var(--font-weight-bold);
-  letter-spacing: -1.3px;
+  letter-spacing: -0.8px;
   line-height: var(--line-height-tight);
 }
 
 .pc-category-heading p {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 15px;
+  font-size: 14px;
   line-height: var(--line-height-normal);
 }

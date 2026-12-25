@@ -1,13 +1,14 @@
 .pc-toolbar {
-  min-height: 55px;
+  min-height: 48px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 13px;
+  padding: 4px 10px 4px 14px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: 10px;
 }
 
 .pc-results-count strong {
@@ -23,7 +24,7 @@
 }
 
 .pc-toolbar-actions select {
-  height: 39px;
+  height: 38px;
   min-width: 190px;
   padding: 0 32px 0 12px;
   border: 1px solid var(--color-border);
@@ -42,8 +43,8 @@
 }
 
 .pc-toolbar-actions > button {
-  width: 42px;
-  height: 39px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border: 1px solid var(--color-border-light);
@@ -64,6 +65,7 @@
   background: var(--color-primary);
   color: var(--color-text-inverse);
 }
+
 
 .pc-toolbar-search {
   height: 42px;
@@ -122,67 +124,4 @@
 
 .pc-active-filters button:hover {
   background: var(--color-primary-light);
-}
-
-.pc-empty-state {
-  min-height: 300px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  text-align: center;
-}
-
-.pc-empty-state > svg {
-  color: var(--color-primary);
-}
-
-.pc-empty-state h3 {
-  margin: 15px 0 7px;
-  color: var(--color-text);
-  font-size: 20px;
-}
-
-.pc-empty-state p {
-  max-width: 420px;
-  margin: 0 0 18px;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: var(--line-height-normal);
-}
-
-.pc-empty-state button {
-  padding: 10px 17px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.pc-empty-state button:hover {
-  background: var(--color-primary-hover);
-}
-
-@media (max-width: 600px) {
-  .pc-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pc-toolbar-actions {
-    width: 100%;
-  }
-
-  .pc-toolbar-actions select {
-    flex: 1;
-    min-width: 0;
-  }
 }

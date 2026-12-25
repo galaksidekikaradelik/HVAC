@@ -45,7 +45,6 @@ export default function ProductFilters({
     ...dynamicGroups,
   ]
 
-  // Eyni filter açarının təkrar göstərilməsinin qarşısını al.
   const uniqueGroups = Array.from(
     new Map(
       combinedGroups.map((group) => [group.key, group])
@@ -54,9 +53,19 @@ export default function ProductFilters({
 
   const activeCount = Object.values(filters).reduce(
     (total, values) => {
-      return total + (
-        Array.isArray(values) ? values.length : 0
-      )
+      if (Array.isArray(values)) {
+        return total + values.length
+      }
+
+      if (values && typeof values === 'object') {
+        const hasRange =
+          values.min !== '' ||
+          values.max !== ''
+
+        return total + (hasRange ? 1 : 0)
+      }
+
+      return total
     },
     0
   )

@@ -34,10 +34,7 @@ export default function App() {
               path="/products/category/:slug/*"
               element={<ProductCategory />}
             />
-            <Route
-              path="products/:slug"
-              element={<Placeholder title="Məhsul detalları" />}
-            />
+            
             <Route
                 path="/brands"
                 element={<Brands />}
