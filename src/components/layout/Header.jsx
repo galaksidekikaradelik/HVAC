@@ -292,13 +292,15 @@ export default function Header() {
             />
 
             <div className="site-header__quick-actions">
-              <button
-                type="button"
+              <Link
+                to="/login"
                 className="site-header__quick-action"
+                onClick={closeMenus}
+                aria-label={t('header.account')}
               >
                 <UserRound size={21} />
                 <span>{t('header.account')}</span>
-              </button>
+              </Link>
 
               <button
                 type="button"

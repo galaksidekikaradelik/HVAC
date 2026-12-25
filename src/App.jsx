@@ -9,9 +9,10 @@ import Products from './pages/Products'
 import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
 import ProductCategory from './pages/ProductCategory'
-import ProductDetail from "./pages/ProductDetail";
-import Brands from "./pages/Brands"
+import ProductDetail from './pages/ProductDetail'
+import Brands from './pages/Brands'
 
+import Auth from './pages/Auth'
 
 const Placeholder = ({ title }) => (
   <PagePlaceholder title={title} />
@@ -22,38 +23,57 @@ export default function App() {
     <BrowserRouter>
       <SearchProvider>
         <Routes>
+
+          {/* AUTH ROUTES — SiteLayout xaricində */}
+          <Route path="/login" element={<Auth />} />
+          <Route path="/register" element={<Auth />} />
+          <Route path="/account/register" element={<Auth />} />
+          <Route path="/forgot-password" element={<Auth />} />
+
+          {/* MAIN WEBSITE */}
           <Route element={<SiteLayout />}>
             <Route index element={<Home />} />
+
             <Route
-                path="/products/:slug"
-                element={<ProductDetail />}
+              path="/products/:slug"
+              element={<ProductDetail />}
             />
 
-            <Route path="products" element={<Products />} />
+            <Route
+              path="products"
+              element={<Products />}
+            />
+
             <Route
               path="/products/category/:slug/*"
               element={<ProductCategory />}
             />
-            
+
             <Route
-                path="/brands"
-                element={<Brands />}
+              path="/brands"
+              element={<Brands />}
             />
+
             <Route
               path="technical-center"
               element={<Placeholder title="Texniki bilik mərkəzi" />}
             />
+
             <Route
               path="technical-center/:slug"
               element={<Placeholder title="Məqalə" />}
             />
+
             <Route path="faq" element={<FAQ />} />
+
             <Route path="contact" element={<Contact />} />
+
             <Route
               path="*"
               element={<Placeholder title="404 — Səhifə tapılmadı" />}
             />
           </Route>
+
         </Routes>
       </SearchProvider>
     </BrowserRouter>
