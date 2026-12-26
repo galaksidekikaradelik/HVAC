@@ -59,18 +59,24 @@ export default function Auth({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return
 
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         handleClose()
       }
     }
 
-    document.addEventListener('keydown', handleKeyDown)
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
       document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = ''
     }
   }, [isOpen])
 
@@ -190,7 +196,10 @@ export default function Auth({ isOpen, onClose }) {
       </div>
 
         {/* HEADING */}
-        <div className="auth-modal-heading">
+        <div
+          className="auth-modal-heading auth-content-transition"
+          key={mode}
+        >
           <span className="auth-modal-eyebrow">
             {isRegister
               ? 'JOIN SPAREHVAC'
@@ -217,7 +226,11 @@ export default function Auth({ isOpen, onClose }) {
         </div>
 
         {/* FORM */}
-        <form className="auth-modal-form" onSubmit={handleSubmit}>
+        <form
+          key={`form-${mode}`}
+          className="auth-modal-form auth-content-transition"
+          onSubmit={handleSubmit}
+        >
 
           {isRegister && (
             <>
