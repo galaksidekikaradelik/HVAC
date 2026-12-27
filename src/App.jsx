@@ -13,6 +13,9 @@ import ProductCategory from './pages/ProductCategory'
 import ProductDetail from './pages/ProductDetail'
 import Brands from './pages/Brands'
 
+import TermsOfUse from './pages/TermsOfUse'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+
 const Placeholder = ({ title }) => (
   <PagePlaceholder title={title} />
 )
@@ -71,6 +74,16 @@ export default function App() {
             <Route
               path="*"
               element={<Placeholder title="404 — Səhifə tapılmadı" />}
+            />
+
+            <Route 
+              path="terms-of-use" 
+              element={<TermsOfUse />} 
+            />
+
+            <Route 
+              path= "privacy-policy" 
+              element={<PrivacyPolicy />} 
             />
 
           </Route>

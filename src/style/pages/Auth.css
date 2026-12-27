@@ -1,5 +1,5 @@
 
-/*SPAREHVAC AUTH MODAL*/
+/* SPAREHVAC AUTH MODAL */
 
 .auth-modal-overlay {
   position: fixed;
@@ -24,7 +24,7 @@
   to { opacity: 1; }
 }
 
-/*MAIN MODAL*/
+/* MAIN MODAL */
 
 .auth-modal {
   position: relative;
@@ -59,7 +59,7 @@
   }
 }
 
-/*CLOSE BUTTON*/
+/* CLOSE BUTTON */
 
 .auth-modal-close {
   position: absolute;
@@ -84,7 +84,7 @@
   border-color: #c9e8d6;
 }
 
-/*BRAND LOGO*/
+/* BRAND LOGO */
 
 .auth-modal-brand {
   display: flex;
@@ -100,7 +100,7 @@
   object-fit: contain;
 }
 
-/*HEADING*/
+/* HEADING */
 
 .auth-modal-heading {
   margin-bottom: 25px;
@@ -131,7 +131,7 @@
   line-height: 1.7;
 }
 
-/*FORM*/
+/* FORM */
 
 .auth-modal-form {
   display: flex;
@@ -206,7 +206,7 @@
   font-size: 10px;
 }
 
-/*PASSWORD VISIBILITY*/
+/* PASSWORD VISIBILITY */
 
 .auth-modal-eye {
   width: 28px;
@@ -225,7 +225,7 @@
   color: #075c40;
 }
 
-/*FORM OPTIONS*/
+/* FORM OPTIONS */
 
 .auth-modal-options {
   display: flex;
@@ -266,7 +266,47 @@
   text-decoration: underline;
 }
 
-/*SUBMIT BUTTON*/
+/* TERMS AND PRIVACY */
+
+.auth-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  margin: 2px 0;
+  color: #77827b;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.auth-terms input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  margin: 1px 0 0;
+  accent-color: #075c40;
+  cursor: pointer;
+}
+
+.auth-terms span {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-terms a {
+  color: #078057;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-terms a:hover {
+  color: #034832;
+  text-decoration: underline;
+}
+
+/* SUBMIT BUTTON */
 
 .auth-modal-submit {
   width: 100%;
@@ -294,7 +334,7 @@
   box-shadow: 0 9px 20px rgba(7, 92, 64, 0.23);
 }
 
-/*FEEDBACK*/
+/* FEEDBACK */
 
 .auth-modal-feedback {
   padding: 11px 13px;
@@ -315,7 +355,7 @@
   border: 1px solid #ccebd7;
 }
 
-/*DIVIDER*/
+/* DIVIDER */
 
 .auth-modal-divider {
   display: flex;
@@ -337,7 +377,7 @@
   white-space: nowrap;
 }
 
-/*GOOGLE & MICROSOFT*/
+/* GOOGLE & MICROSOFT */
 
 .auth-modal-social {
   display: grid;
@@ -375,7 +415,7 @@
   opacity: 1;
 }
 
-/*ACCOUNT SWITCH*/
+/* ACCOUNT SWITCH */
 
 .auth-modal-switch {
   min-height: 20px;
@@ -396,7 +436,7 @@
   gap: 5px;
 }
 
-/*SECURITY*/
+/* SECURITY */
 
 .auth-modal-security {
   display: flex;
@@ -414,7 +454,7 @@
   color: #078057;
 }
 
-/*REGISTER COMPACT DESIGN*/
+/* REGISTER COMPACT DESIGN */
 
 .auth-modal:has(#auth-confirmPassword) {
   width: min(100%, 500px);
@@ -455,6 +495,23 @@
   height: 37px;
 }
 
+.auth-modal:has(#auth-confirmPassword) .auth-terms {
+  margin: 2px 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.auth-modal:has(#auth-confirmPassword) .auth-terms input {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+.auth-modal:has(#auth-confirmPassword) .auth-modal-submit {
+  min-height: 43px;
+  margin-top: 1px;
+}
+
 .auth-modal:has(#auth-confirmPassword) .auth-modal-divider {
   margin: 9px 0 7px;
 }
@@ -472,7 +529,7 @@
   padding-top: 7px;
 }
 
-/*AUTH MODE TRANSITIONS*/
+/* AUTH MODE TRANSITIONS */
 
 .auth-content-transition {
   animation: authFade 0.25s ease both;
@@ -495,7 +552,7 @@
   }
 }
 
-/*TABLET*/
+/* TABLET */
 
 @media (max-width: 600px) {
   .auth-modal {
@@ -520,7 +577,7 @@
   }
 }
 
-/*MOBILE*/
+/* MOBILE */
 
 @media (max-width: 520px) {
   .auth-modal {
@@ -561,7 +618,7 @@
   }
 }
 
-/*SMALL MOBILE*/
+/* SMALL MOBILE */
 
 @media (max-width: 380px) {
   .auth-modal {
@@ -588,5 +645,22 @@
 
   .auth-modal:has(#auth-confirmPassword) {
     padding: 14px 16px 10px;
+  }
+
+  .auth-modal:has(#auth-confirmPassword) .auth-modal-form {
+    gap: 6px;
+  }
+
+  .auth-modal:has(#auth-confirmPassword) .auth-modal-field {
+    gap: 4px;
+  }
+
+  .auth-modal:has(#auth-confirmPassword) .auth-modal-input {
+    height: 35px;
+  }
+
+  .auth-modal:has(#auth-confirmPassword) .auth-modal-security {
+    margin-top: 5px;
+    padding-top: 5px;
   }
 }

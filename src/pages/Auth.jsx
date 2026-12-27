@@ -23,6 +23,7 @@ export default function Auth({ isOpen, onClose }) {
   const [mode, setMode] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [acceptedTerms, setAcceptedTerms] = useState(false)
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -44,6 +45,7 @@ export default function Auth({ isOpen, onClose }) {
     setMode(nextMode)
     setError('')
     setMessage('')
+    setAcceptedTerms(false)
     setShowPassword(false)
     setShowConfirmPassword(false)
   }
@@ -53,6 +55,7 @@ export default function Auth({ isOpen, onClose }) {
     setMode('login')
     setError('')
     setMessage('')
+    setAcceptedTerms(false)
     setShowPassword(false)
     setShowConfirmPassword(false)
   }
@@ -118,6 +121,11 @@ export default function Auth({ isOpen, onClose }) {
 
       if (formData.password !== formData.confirmPassword) {
         setError(t('auth.validation.passwordMismatch'))
+        return
+      }
+
+      if (!acceptedTerms) {
+        setError('Please accept the Terms of Use and Privacy Policy.')
         return
       }
 
@@ -227,8 +235,7 @@ export default function Auth({ isOpen, onClose }) {
                 <label htmlFor="auth-companyName">
                   {t('auth.fields.companyName')}
                   <span className="auth-modal-optional">
-                    {' '}
-                    ({t('auth.optional')})
+                    {' '}({t('auth.optional')})
                   </span>
                 </label>
 
@@ -372,6 +379,41 @@ export default function Auth({ isOpen, onClose }) {
             </div>
           )}
 
+          {/* TERMS AND PRIVACY - REGISTER ONLY */}
+          {isRegister && (
+            <label className="auth-terms">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(event) => {
+                  setAcceptedTerms(event.target.checked)
+                  setError('')
+                  setMessage('')
+                }}
+              />
+
+              <span>
+                I agree to the{' '}
+                <a
+                  href="/terms-of-use"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Terms of Use
+                </a>
+                {' '}and{' '}
+                <a
+                  href="/privacy-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Privacy Policy
+                </a>
+                .
+              </span>
+            </label>
+          )}
+
           {!isRegister && !isForgot && (
             <div className="auth-modal-options">
               <label>
@@ -427,7 +469,9 @@ export default function Auth({ isOpen, onClose }) {
               <button
                 type="button"
                 disabled
-                title={t('auth.socialComingSoon', { provider: 'Google' })}
+                title={t('auth.socialComingSoon', {
+                  provider: 'Google',
+                })}
                 className="auth-social-button"
               >
                 <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -456,7 +500,9 @@ export default function Auth({ isOpen, onClose }) {
               <button
                 type="button"
                 disabled
-                title={t('auth.socialComingSoon', { provider: 'Microsoft' })}
+                title={t('auth.socialComingSoon', {
+                  provider: 'Microsoft',
+                })}
                 className="auth-social-button"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -485,6 +531,7 @@ export default function Auth({ isOpen, onClose }) {
           ) : isRegister ? (
             <>
               {t('auth.links.alreadyHaveAccount')}
+
               <button
                 type="button"
                 onClick={() => changeMode('login')}
@@ -495,6 +542,7 @@ export default function Auth({ isOpen, onClose }) {
           ) : (
             <>
               {t('auth.links.noAccount')}
+
               <button
                 type="button"
                 onClick={() => changeMode('register')}
