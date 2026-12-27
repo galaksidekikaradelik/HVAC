@@ -98,7 +98,7 @@
     }
   },
   "homeBrands": {
-    "title": "Brendlərimiz",
+    "title": "Brendlər",
     "description": "Aparıcı HVAC istehsalçılarının məhsul və ehtiyat hissələrini bir yerdə araşdırın.",
     "allBrands": "Bütün brendlər",
     "notFound": "Axtardığınız istehsalçını tapa bilmirsiniz?",
@@ -710,23 +710,11 @@
     }
   },
   "brands": {
-    "heading": "Bütün brendlər",
-    "searchPlaceholder": "Brend axtar...",
-    "searchAria": "Brend axtar",
-    "clearSearch": "Axtarışı təmizlə",
-    "brandInfo": "Brend məlumatı",
-    "emptyTitle": "Brend tapılmadı",
-    "emptyDescription": "Axtarış sözünü və ya seçilmiş kateqoriyanı dəyişin.",
-    "showAll": "Bütün brendləri göstər",
-    "bottomTitle": "Axtardığınız brendi tapa bilmədiniz?",
-    "bottomDescription": "Brend və ya ehtiyat hissəsi üzrə sorğunuzu bizə göndərin.",
-    "viewProducts": "Məhsullara bax",
-    "categories": {
-      "all": "Hamısı",
-      "boilers": "Qazan və isitmə",
-      "hvac": "HVAC və soyutma",
-      "pumps": "Nasos və hidronika",
-      "automation": "Avtomatika və komponentlər"
+      "eyebrow": "PARTNYORLARIMIZ",
+      "title": "Brendlər",
+      "subtitle": "Dünya üzrə tanınmış istehsalçıların keyfiyyətli məhsulları ilə tanış olun.",
+      "count": "Brend"
+
     },
     "descriptions": {
       "vaillant": "Qazanlar, isitmə sistemləri və orijinal ehtiyat hissələri.",
@@ -749,8 +737,7 @@
       "grundfos": "Su nasosları və hidronik sistemlər.",
       "wilo": "Dövriyyə nasosları və su idarəetmə sistemləri.",
       "danfoss": "Klapanlar, idarəetmə və soyutma komponentləri."
-    }
-  },
+    },
   "contact": {
     "heroTitle": "Bizimlə",
     "heroTitleHighlight": "əlaqə",

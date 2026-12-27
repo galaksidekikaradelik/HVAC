@@ -2,7 +2,7 @@
 import {
   Search,
   FileText,
-  ClipboardList,
+  Scale,
   Headset,
 } from 'lucide-react'
 
@@ -22,7 +22,7 @@ const BENEFITS = [
     target: 'oem-cross-reference',
   },
   {
-    icon: ClipboardList,
+    icon: Scale,
     key: 'comparison',
     target: 'part-comparison',
   },

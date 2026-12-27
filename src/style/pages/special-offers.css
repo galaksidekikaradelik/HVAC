@@ -1,8 +1,12 @@
 
+
 .special-offers {
   background: #fff;
   overflow: hidden;
+  padding: 76px 0 80px;
+  box-sizing: border-box;
 }
+
 
 .special-offers__heading {
   display: flex;

@@ -76,7 +76,7 @@ export const CATEGORY_FILTER_CONFIG = {
       label: "Soyutma gücü",
       type: "range",
       defaultExpanded: false,
-      units: ["kW", "BTU/h", "TR"],
+      units: ["kW", "BTU/h", "HP"],
       options: [],
     },
     {
@@ -107,7 +107,7 @@ export const CATEGORY_FILTER_CONFIG = {
   "soyuducu-kontur-komponentleri": [
     {
       key: "componentType",
-      label: "Komponent tipi",
+      label: "Məhsul tipi",
       type: "checkbox",
       options: [
         "Termostatik genişlənmə klapanı",
@@ -169,7 +169,7 @@ export const CATEGORY_FILTER_CONFIG = {
     },
     {
       key: "connectionType",
-      label: "Birləşmə tipi",
+      label: "Birləşmə növü",
       type: "checkbox",
       options: [
         "Brazing",
@@ -182,7 +182,7 @@ export const CATEGORY_FILTER_CONFIG = {
     },
     {
       key: "connectionSize",
-      label: "Birləşmə ölçüsü",
+      label: "FAT tipi",
       type: "checkbox",
       options: [
         "1/4 inch",
@@ -198,7 +198,7 @@ export const CATEGORY_FILTER_CONFIG = {
     },
     {
       key: "pressureRange",
-      label: "İşçi təzyiq",
+      label: "Maksimum iş təzyiqi",
       type: "checkbox",
       options: [
         "0–10 bar",

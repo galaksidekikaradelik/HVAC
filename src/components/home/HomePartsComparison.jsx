@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import {
   ArrowUpRight,
-  GitCompareArrows,
+  Scale,
   ArrowRight,
 } from 'lucide-react'
 
@@ -22,7 +22,7 @@ export default function HomePartsComparison() {
         >
           <div className="home-comparison__top">
             <div className="home-comparison__icon">
-              <GitCompareArrows size={27} strokeWidth={1.8} />
+              <Scale size={27} strokeWidth={1.8} />
             </div>
 
             <span className="home-comparison__arrow">

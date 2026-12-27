@@ -12,7 +12,6 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
-  Snowflake,
 } from 'lucide-react'
 
 import '../style/pages/Auth.css'

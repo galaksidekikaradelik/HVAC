@@ -98,7 +98,7 @@
     }
   },
   "homeBrands": {
-    "title": "Our Brands",
+    "title": "Brands",
     "description": "Explore products and spare parts from leading HVAC manufacturers in one place.",
     "allBrands": "All Brands",
     "notFound": "Can't find the manufacturer you're looking for?",
@@ -662,23 +662,10 @@
     }
   },
   "brands": {
-    "heading": "All Brands",
-    "searchPlaceholder": "Search brands...",
-    "searchAria": "Search brands",
-    "clearSearch": "Clear search",
-    "brandInfo": "Brand information",
-    "emptyTitle": "No brands found",
-    "emptyDescription": "Try changing your search term or selected category.",
-    "showAll": "Show all brands",
-    "bottomTitle": "Couldn't find the brand you're looking for?",
-    "bottomDescription": "Send us your request for a brand or spare part.",
-    "viewProducts": "View products",
-    "categories": {
-      "all": "All",
-      "boilers": "Boilers & Heating",
-      "hvac": "HVAC & Cooling",
-      "pumps": "Pumps & Hydronics",
-      "automation": "Automation & Components"
+      "eyebrow": "OUR PARTNERS",
+      "title": "Our Brands",
+      "subtitle": "Explore quality products from internationally recognized manufacturers.",
+      "count": "Brands"
     },
     "descriptions": {
       "vaillant": "Boilers, heating systems and genuine spare parts.",
@@ -701,7 +688,7 @@
       "grundfos": "Water pumps and hydronic systems.",
       "wilo": "Circulation pumps and water management systems.",
       "danfoss": "Valves, controls and refrigeration components."
-    }
+    
   },
   "contact": {
     "heroTitle": "Get in",
