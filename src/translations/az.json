@@ -915,5 +915,66 @@
   "quoteApi": {
     "connectionError": "Serverlə əlaqə qurulmadı. Bir az sonra yenidən cəhd edin.",
     "submitError": "Sorğu göndərilərkən xəta baş verdi."
+  },
+
+
+  "auth": {
+    "close": "Bağla",
+    "titles": {
+      "login": "Hesabınıza daxil olun",
+      "register": "Hesabınızı yaradın",
+      "forgot": "Şifrənizi unutmusunuz?"
+    },
+    "fields": {
+      "fullName": "Ad və soyad",
+      "companyName": "Şirkətin adı",
+      "email": "E-poçt ünvanı",
+      "phone": "Telefon nömrəsi",
+      "password": "Şifrə",
+      "confirmPassword": "Şifrəni təsdiqləyin"
+    },
+    "placeholders": {
+      "fullName": "Ad və soyadınızı daxil edin",
+      "companyName": "Şirkətinizin adını daxil edin",
+      "email": "example@email.com",
+      "password": "Şifrənizi daxil edin",
+      "confirmPassword": "Şifrənizi yenidən daxil edin"
+    },
+    "optional": "İstəyə bağlı",
+    "hints": {
+      "password": "Minimum 8 simvol"
+    },
+    "togglePassword": "Şifrəni göstər və ya gizlət",
+    "toggleConfirmPassword": "Təsdiq şifrəsini göstər və ya gizlət",
+    "rememberMe": "Məni xatırla",
+    "forgotPassword": "Şifrəni unutmusunuz?",
+    "buttons": {
+      "register": "Hesab yarat",
+      "sendReset": "Bərpa linkini göndər",
+      "login": "Daxil ol"
+    },
+    "socialDivider": "və ya bu hesablarla davam edin",
+    "socialComingSoon": "{{provider}} ilə giriş tezliklə aktiv olacaq",
+    "links": {
+      "backToLogin": "Girişə qayıt",
+      "alreadyHaveAccount": "Artıq hesabınız var?",
+      "signIn": "Daxil olun",
+      "noAccount": "Hesabınız yoxdur?",
+      "createAccount": "Hesab yaradın"
+    },
+    "security": "Təhlükəsiz hesab girişi",
+    "validation": {
+      "fullName": "Ad və soyad daxil edilməlidir.",
+      "phone": "Telefon nömrəsi 7–15 rəqəm arasında olmalıdır.",
+      "passwordLength": "Şifrə minimum 8 simvoldan ibarət olmalıdır.",
+      "passwordMismatch": "Şifrələr uyğun gəlmir."
+    },
+    "messages": {
+      "registerPending": "Məlumatlar yoxlanıldı. Hesab yaratmaq üçün backend bağlantısı gözlənilir.",
+      "forgotPending": "Şifrə bərpa sorğusu üçün backend bağlantısı gözlənilir.",
+      "loginPending": "Giriş məlumatları yoxlanıldı. Backend bağlantısı gözlənilir."
+    }
   }
 }
+
+

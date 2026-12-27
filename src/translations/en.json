@@ -867,5 +867,65 @@
   "quoteApi": {
     "connectionError": "Could not connect to the server. Please try again later.",
     "submitError": "An error occurred while submitting your request."
+  },
+
+
+  "auth": {
+    "close": "Close",
+    "titles": {
+      "login": "Sign in to your account",
+      "register": "Create your account",
+      "forgot": "Forgot password?"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "companyName": "Company name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "confirmPassword": "Confirm password"
+    },
+    "placeholders": {
+      "fullName": "Enter your full name",
+      "companyName": "Enter your company name",
+      "email": "example@email.com",
+      "password": "Enter your password",
+      "confirmPassword": "Confirm your password"
+    },
+    "optional": "Optional",
+    "hints": {
+      "password": "Minimum 8 characters"
+    },
+    "togglePassword": "Toggle password visibility",
+    "toggleConfirmPassword": "Toggle confirm password visibility",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "buttons": {
+      "register": "Create Account",
+      "sendReset": "Send Reset Link",
+      "login": "Sign In"
+    },
+    "socialDivider": "or continue with",
+    "socialComingSoon": "{{provider}} authentication coming soon",
+    "links": {
+      "backToLogin": "Back to login",
+      "alreadyHaveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account"
+    },
+    "security": "Secure account access",
+    "validation": {
+      "fullName": "Please enter your full name.",
+      "phone": "Phone number must contain 7–15 digits.",
+      "passwordLength": "Password must contain at least 8 characters.",
+      "passwordMismatch": "Passwords do not match."
+    },
+    "messages": {
+      "registerPending": "Your information has been validated. Backend connection is required to create your account.",
+      "forgotPending": "Backend connection is required to process your password reset request.",
+      "loginPending": "Your login information has been validated. Backend connection is pending."
+    }
   }
+
 }

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   X,
   Eye,
@@ -15,9 +16,10 @@ import {
 } from 'lucide-react'
 
 import '../style/pages/Auth.css'
-import logo from '../assets/images/logo.webp'
 
 export default function Auth({ isOpen, onClose }) {
+  const { t } = useTranslation()
+
   const [mode, setMode] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
@@ -98,24 +100,24 @@ export default function Auth({ isOpen, onClose }) {
 
     if (isRegister) {
       if (!formData.fullName.trim()) {
-        setError('Ad və soyad daxil edilməlidir.')
+        setError(t('auth.validation.fullName'))
         return
       }
 
       const phoneDigits = formData.phone.replace(/\D/g, '')
 
       if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-        setError('Telefon nömrəsi 7–15 rəqəm arasında olmalıdır.')
+        setError(t('auth.validation.phone'))
         return
       }
 
       if (formData.password.length < 8) {
-        setError('Şifrə minimum 8 simvoldan ibarət olmalıdır.')
+        setError(t('auth.validation.passwordLength'))
         return
       }
 
       if (formData.password !== formData.confirmPassword) {
-        setError('Şifrələr uyğun gəlmir.')
+        setError(t('auth.validation.passwordMismatch'))
         return
       }
 
@@ -130,22 +132,17 @@ export default function Auth({ isOpen, onClose }) {
 
       console.log('Register payload:', registerPayload)
 
-      setMessage(
-        'Məlumatlar yoxlanıldı. Hesab yaratmaq üçün backend bağlantısı gözlənilir.'
-      )
-
+      setMessage(t('auth.messages.registerPending'))
       return
     }
 
     if (isForgot) {
-      setMessage(
-        'Şifrə bərpa sorğusu üçün backend bağlantısı gözlənilir.'
-      )
+      setMessage(t('auth.messages.forgotPending'))
       return
     }
 
     if (formData.password.length < 8) {
-      setError('Minimum 8 simvolluq şifrə daxil edin.')
+      setError(t('auth.validation.passwordLength'))
       return
     }
 
@@ -156,9 +153,7 @@ export default function Auth({ isOpen, onClose }) {
 
     console.log('Login payload:', loginPayload)
 
-    setMessage(
-      'Giriş məlumatları yoxlanıldı. Backend bağlantısı gözlənilir.'
-    )
+    setMessage(t('auth.messages.loginPending'))
   }
 
   if (!isOpen) return null
@@ -180,48 +175,23 @@ export default function Auth({ isOpen, onClose }) {
           type="button"
           className="auth-modal-close"
           onClick={handleClose}
-          aria-label="Bağla"
+          aria-label={t('auth.close')}
         >
           <X size={21} />
         </button>
-
-        {/* BRAND */}
-       <div className="auth-modal-brand">
-        <img
-          src={logo}
-          alt="SpareHVAC"
-          className="auth-modal-logo-image"
-        />
-      </div>
 
         {/* HEADING */}
         <div
           className="auth-modal-heading auth-content-transition"
           key={mode}
         >
-          <span className="auth-modal-eyebrow">
-            {isRegister
-              ? 'JOIN SPAREHVAC'
-              : isForgot
-                ? 'ACCOUNT RECOVERY'
-                : 'WELCOME BACK'}
-          </span>
-
           <h2 id="auth-modal-title">
             {isRegister
-              ? 'Create your account'
+              ? t('auth.titles.register')
               : isForgot
-                ? 'Forgot password?'
-                : 'Sign in to your account'}
+                ? t('auth.titles.forgot')
+                : t('auth.titles.login')}
           </h2>
-
-          <p>
-            {isRegister
-              ? 'Create your account and discover quality HVAC solutions.'
-              : isForgot
-                ? 'Enter your email address to recover your account.'
-                : 'Access your SpareHVAC account and manage your experience.'}
-          </p>
         </div>
 
         {/* FORM */}
@@ -230,11 +200,12 @@ export default function Auth({ isOpen, onClose }) {
           className="auth-modal-form auth-content-transition"
           onSubmit={handleSubmit}
         >
-
           {isRegister && (
             <>
               <div className="auth-modal-field">
-                <label htmlFor="auth-fullName">Full name *</label>
+                <label htmlFor="auth-fullName">
+                  {t('auth.fields.fullName')} *
+                </label>
 
                 <div className="auth-modal-input">
                   <UserRound size={18} />
@@ -243,7 +214,7 @@ export default function Auth({ isOpen, onClose }) {
                     id="auth-fullName"
                     name="fullName"
                     type="text"
-                    placeholder="Enter your full name"
+                    placeholder={t('auth.placeholders.fullName')}
                     value={formData.fullName}
                     onChange={handleChange}
                     autoComplete="name"
@@ -254,8 +225,11 @@ export default function Auth({ isOpen, onClose }) {
 
               <div className="auth-modal-field">
                 <label htmlFor="auth-companyName">
-                  Company name
-                  <span className="auth-modal-optional"> (Optional)</span>
+                  {t('auth.fields.companyName')}
+                  <span className="auth-modal-optional">
+                    {' '}
+                    ({t('auth.optional')})
+                  </span>
                 </label>
 
                 <div className="auth-modal-input">
@@ -265,7 +239,7 @@ export default function Auth({ isOpen, onClose }) {
                     id="auth-companyName"
                     name="companyName"
                     type="text"
-                    placeholder="Enter your company name"
+                    placeholder={t('auth.placeholders.companyName')}
                     value={formData.companyName}
                     onChange={handleChange}
                     autoComplete="organization"
@@ -276,7 +250,9 @@ export default function Auth({ isOpen, onClose }) {
           )}
 
           <div className="auth-modal-field">
-            <label htmlFor="auth-email">Email address *</label>
+            <label htmlFor="auth-email">
+              {t('auth.fields.email')} *
+            </label>
 
             <div className="auth-modal-input">
               <Mail size={18} />
@@ -285,7 +261,7 @@ export default function Auth({ isOpen, onClose }) {
                 id="auth-email"
                 name="email"
                 type="email"
-                placeholder="example@email.com"
+                placeholder={t('auth.placeholders.email')}
                 value={formData.email}
                 onChange={handleChange}
                 autoComplete="email"
@@ -296,7 +272,9 @@ export default function Auth({ isOpen, onClose }) {
 
           {isRegister && (
             <div className="auth-modal-field">
-              <label htmlFor="auth-phone">Phone number *</label>
+              <label htmlFor="auth-phone">
+                {t('auth.fields.phone')} *
+              </label>
 
               <div className="auth-modal-input">
                 <Phone size={18} />
@@ -317,7 +295,9 @@ export default function Auth({ isOpen, onClose }) {
 
           {!isForgot && (
             <div className="auth-modal-field">
-              <label htmlFor="auth-password">Password *</label>
+              <label htmlFor="auth-password">
+                {t('auth.fields.password')} *
+              </label>
 
               <div className="auth-modal-input">
                 <Lock size={18} />
@@ -326,7 +306,7 @@ export default function Auth({ isOpen, onClose }) {
                   id="auth-password"
                   name="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
+                  placeholder={t('auth.placeholders.password')}
                   value={formData.password}
                   onChange={handleChange}
                   autoComplete={
@@ -340,7 +320,7 @@ export default function Auth({ isOpen, onClose }) {
                   type="button"
                   className="auth-modal-eye"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label="Toggle password visibility"
+                  aria-label={t('auth.togglePassword')}
                 >
                   {showPassword
                     ? <EyeOff size={18} />
@@ -350,7 +330,7 @@ export default function Auth({ isOpen, onClose }) {
 
               {isRegister && (
                 <span className="auth-modal-hint">
-                  Minimum 8 characters
+                  {t('auth.hints.password')}
                 </span>
               )}
             </div>
@@ -359,7 +339,7 @@ export default function Auth({ isOpen, onClose }) {
           {isRegister && (
             <div className="auth-modal-field">
               <label htmlFor="auth-confirmPassword">
-                Confirm password *
+                {t('auth.fields.confirmPassword')} *
               </label>
 
               <div className="auth-modal-input">
@@ -369,7 +349,7 @@ export default function Auth({ isOpen, onClose }) {
                   id="auth-confirmPassword"
                   name="confirmPassword"
                   type={showConfirmPassword ? 'text' : 'password'}
-                  placeholder="Confirm your password"
+                  placeholder={t('auth.placeholders.confirmPassword')}
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   autoComplete="new-password"
@@ -382,7 +362,7 @@ export default function Auth({ isOpen, onClose }) {
                   onClick={() =>
                     setShowConfirmPassword((prev) => !prev)
                   }
-                  aria-label="Toggle confirm password visibility"
+                  aria-label={t('auth.toggleConfirmPassword')}
                 >
                   {showConfirmPassword
                     ? <EyeOff size={18} />
@@ -396,14 +376,14 @@ export default function Auth({ isOpen, onClose }) {
             <div className="auth-modal-options">
               <label>
                 <input type="checkbox" />
-                <span>Remember me</span>
+                <span>{t('auth.rememberMe')}</span>
               </label>
 
               <button
                 type="button"
                 onClick={() => changeMode('forgot')}
               >
-                Forgot password?
+                {t('auth.forgotPassword')}
               </button>
             </div>
           )}
@@ -423,10 +403,10 @@ export default function Auth({ isOpen, onClose }) {
           <button type="submit" className="auth-modal-submit">
             <span>
               {isRegister
-                ? 'Create Account'
+                ? t('auth.buttons.register')
                 : isForgot
-                  ? 'Send Reset Link'
-                  : 'Sign In'}
+                  ? t('auth.buttons.sendReset')
+                  : t('auth.buttons.login')}
             </span>
 
             <ArrowRight size={18} />
@@ -438,59 +418,57 @@ export default function Auth({ isOpen, onClose }) {
           <>
             <div className="auth-modal-divider">
               <span />
-              <p>or continue with</p>
+              <p>{t('auth.socialDivider')}</p>
               <span />
             </div>
 
-            
-        <div className="auth-modal-social">
-          {/* GOOGLE */}
-          <button
-            type="button"
-            disabled
-            title="Google authentication coming soon"
-            className="auth-social-button"
-          >
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M43.6 24.5c0-1.5-.1-3-.4-4.4H24v8.3h11a9.4 9.4 0 0 1-4.1 6.2v5.4h6.7c3.9-3.6 6-8.9 6-15.5Z"
-              />
-              <path
-                fill="#34A853"
-                d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.4c-1.9 1.3-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.6A20 20 0 0 0 24 44Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M12.8 27.5a12 12 0 0 1 0-7.1v-5.6H5.9a20 20 0 0 0 0 18.3l6.9-5.6Z"
-              />
-              <path
-                fill="#EA4335"
-                d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.6c1.6-4.7 6-8.2 11.2-8.2Z"
-              />
-            </svg>
+            <div className="auth-modal-social">
+              {/* GOOGLE */}
+              <button
+                type="button"
+                disabled
+                title={t('auth.socialComingSoon', { provider: 'Google' })}
+                className="auth-social-button"
+              >
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M43.6 24.5c0-1.5-.1-3-.4-4.4H24v8.3h11a9.4 9.4 0 0 1-4.1 6.2v5.4h6.7c3.9-3.6 6-8.9 6-15.5Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.4c-1.9 1.3-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.6A20 20 0 0 0 24 44Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M12.8 27.5a12 12 0 0 1 0-7.1v-5.6H5.9a20 20 0 0 0 0 18.3l6.9-5.6Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.6c1.6-4.7 6-8.2 11.2-8.2Z"
+                  />
+                </svg>
 
-            <span>Google</span>
-          </button>
+                <span>Google</span>
+              </button>
 
-          {/* MICROSOFT */}
-          <button
-            type="button"
-            disabled
-            title="Microsoft authentication coming soon"
-            className="auth-social-button"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#F25022" d="M1 1h10v10H1z" />
-              <path fill="#7FBA00" d="M13 1h10v10H13z" />
-              <path fill="#00A4EF" d="M1 13h10v10H1z" />
-              <path fill="#FFB900" d="M13 13h10v10H13z" />
-            </svg>
+              {/* MICROSOFT */}
+              <button
+                type="button"
+                disabled
+                title={t('auth.socialComingSoon', { provider: 'Microsoft' })}
+                className="auth-social-button"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#F25022" d="M1 1h10v10H1z" />
+                  <path fill="#7FBA00" d="M13 1h10v10H13z" />
+                  <path fill="#00A4EF" d="M1 13h10v10H1z" />
+                  <path fill="#FFB900" d="M13 13h10v10H13z" />
+                </svg>
 
-            <span>Microsoft</span>
-          </button>
-        </div>
-
+                <span>Microsoft</span>
+              </button>
+            </div>
           </>
         )}
 
@@ -502,26 +480,26 @@ export default function Auth({ isOpen, onClose }) {
               onClick={() => changeMode('login')}
             >
               <ArrowLeft size={16} />
-              Back to login
+              {t('auth.links.backToLogin')}
             </button>
           ) : isRegister ? (
             <>
-              Already have an account?
+              {t('auth.links.alreadyHaveAccount')}
               <button
                 type="button"
                 onClick={() => changeMode('login')}
               >
-                Sign in
+                {t('auth.links.signIn')}
               </button>
             </>
           ) : (
             <>
-              Don't have an account?
+              {t('auth.links.noAccount')}
               <button
                 type="button"
                 onClick={() => changeMode('register')}
               >
-                Create account
+                {t('auth.links.createAccount')}
               </button>
             </>
           )}
@@ -529,7 +507,7 @@ export default function Auth({ isOpen, onClose }) {
 
         <div className="auth-modal-security">
           <ShieldCheck size={15} />
-          <span>Secure account access</span>
+          <span>{t('auth.security')}</span>
         </div>
       </section>
     </div>

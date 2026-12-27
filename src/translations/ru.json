@@ -863,5 +863,64 @@
   "quoteApi": {
     "connectionError": "Не удалось связаться с сервером. Повторите попытку позже.",
     "submitError": "Произошла ошибка при отправке запроса."
+  },
+
+  "auth": {
+    "close": "Закрыть",
+    "titles": {
+      "login": "Войдите в свой аккаунт",
+      "register": "Создайте аккаунт",
+      "forgot": "Забыли пароль?"
+    },
+    "fields": {
+      "fullName": "Имя и фамилия",
+      "companyName": "Название компании",
+      "email": "Электронная почта",
+      "phone": "Номер телефона",
+      "password": "Пароль",
+      "confirmPassword": "Подтвердите пароль"
+    },
+    "placeholders": {
+      "fullName": "Введите имя и фамилию",
+      "companyName": "Введите название компании",
+      "email": "example@email.com",
+      "password": "Введите пароль",
+      "confirmPassword": "Повторите пароль"
+    },
+    "optional": "Необязательно",
+    "hints": {
+      "password": "Минимум 8 символов"
+    },
+    "togglePassword": "Показать или скрыть пароль",
+    "toggleConfirmPassword": "Показать или скрыть подтверждение пароля",
+    "rememberMe": "Запомнить меня",
+    "forgotPassword": "Забыли пароль?",
+    "buttons": {
+      "register": "Создать аккаунт",
+      "sendReset": "Отправить ссылку",
+      "login": "Войти"
+    },
+    "socialDivider": "или продолжить с помощью",
+    "socialComingSoon": "Вход через {{provider}} скоро будет доступен",
+    "links": {
+      "backToLogin": "Вернуться ко входу",
+      "alreadyHaveAccount": "Уже есть аккаунт?",
+      "signIn": "Войти",
+      "noAccount": "Нет аккаунта?",
+      "createAccount": "Создать аккаунт"
+    },
+    "security": "Безопасный доступ к аккаунту",
+    "validation": {
+      "fullName": "Введите имя и фамилию.",
+      "phone": "Номер телефона должен содержать от 7 до 15 цифр.",
+      "passwordLength": "Пароль должен содержать минимум 8 символов.",
+      "passwordMismatch": "Пароли не совпадают."
+    },
+    "messages": {
+      "registerPending": "Данные проверены. Для создания аккаунта требуется подключение backend.",
+      "forgotPending": "Для обработки запроса на восстановление пароля требуется подключение backend.",
+      "loginPending": "Данные для входа проверены. Ожидается подключение backend."
+    }
   }
+
 }
