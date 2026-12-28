@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   X,
@@ -17,8 +18,12 @@ import {
 
 import '../style/pages/Auth.css'
 
+const USER_KEY = 'sparehvac_user'
+const SESSION_KEY = 'sparehvac_session'
+
 export default function Auth({ isOpen, onClose }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
 
   const [mode, setMode] = useState('login')
   const [showPassword, setShowPassword] = useState(false)
@@ -67,14 +72,11 @@ export default function Auth({ isOpen, onClose }) {
     const previousHtmlOverflow = document.documentElement.style.overflow
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        handleClose()
-      }
+      if (event.key === 'Escape') handleClose()
     }
 
     document.body.style.overflow = 'hidden'
     document.documentElement.style.overflow = 'hidden'
-
     document.addEventListener('keydown', handleKeyDown)
 
     return () => {
@@ -96,10 +98,33 @@ export default function Auth({ isOpen, onClose }) {
     setMessage('')
   }
 
+  const completeAuthentication = (user) => {
+    const session = {
+      email: user.email,
+      fullName: user.fullName || 'Müştəri',
+      authenticatedAt: new Date().toISOString(),
+    }
+
+    localStorage.setItem(USER_KEY, JSON.stringify(user))
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+
+    handleClose()
+    navigate('/account')
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault()
     setError('')
     setMessage('')
+
+    const email = formData.email.trim().toLowerCase()
+
+    if (!email) {
+      setError(t('auth.validation.email', {
+        defaultValue: 'E-poçt ünvanını daxil edin.',
+      }))
+      return
+    }
 
     if (isRegister) {
       if (!formData.fullName.trim()) {
@@ -132,15 +157,12 @@ export default function Auth({ isOpen, onClose }) {
       const registerPayload = {
         fullName: formData.fullName.trim(),
         companyName: formData.companyName.trim(),
-        email: formData.email.trim(),
+        email,
         phone: formData.phone.trim(),
-        password: formData.password,
         countryCode: 'AZ',
       }
 
-      console.log('Register payload:', registerPayload)
-
-      setMessage(t('auth.messages.registerPending'))
+      completeAuthentication(registerPayload)
       return
     }
 
@@ -154,14 +176,24 @@ export default function Auth({ isOpen, onClose }) {
       return
     }
 
-    const loginPayload = {
-      email: formData.email.trim(),
-      password: formData.password,
+    let storedUser = null
+
+    try {
+      storedUser = JSON.parse(localStorage.getItem(USER_KEY) || 'null')
+    } catch {
+      storedUser = null
     }
 
-    console.log('Login payload:', loginPayload)
+    const loginUser = storedUser?.email?.toLowerCase() === email
+      ? storedUser
+      : {
+          fullName: email.split('@')[0],
+          companyName: '',
+          email,
+          phone: '',
+        }
 
-    setMessage(t('auth.messages.loginPending'))
+    completeAuthentication(loginUser)
   }
 
   if (!isOpen) return null
@@ -188,7 +220,6 @@ export default function Auth({ isOpen, onClose }) {
           <X size={21} />
         </button>
 
-        {/* HEADING */}
         <div
           className="auth-modal-heading auth-content-transition"
           key={mode}
@@ -202,7 +233,6 @@ export default function Auth({ isOpen, onClose }) {
           </h2>
         </div>
 
-        {/* FORM */}
         <form
           key={`form-${mode}`}
           className="auth-modal-form auth-content-transition"
@@ -214,10 +244,8 @@ export default function Auth({ isOpen, onClose }) {
                 <label htmlFor="auth-fullName">
                   {t('auth.fields.fullName')} *
                 </label>
-
                 <div className="auth-modal-input">
                   <UserRound size={18} />
-
                   <input
                     id="auth-fullName"
                     name="fullName"
@@ -238,10 +266,8 @@ export default function Auth({ isOpen, onClose }) {
                     {' '}({t('auth.optional')})
                   </span>
                 </label>
-
                 <div className="auth-modal-input">
                   <Building2 size={18} />
-
                   <input
                     id="auth-companyName"
                     name="companyName"
@@ -260,10 +286,8 @@ export default function Auth({ isOpen, onClose }) {
             <label htmlFor="auth-email">
               {t('auth.fields.email')} *
             </label>
-
             <div className="auth-modal-input">
               <Mail size={18} />
-
               <input
                 id="auth-email"
                 name="email"
@@ -282,10 +306,8 @@ export default function Auth({ isOpen, onClose }) {
               <label htmlFor="auth-phone">
                 {t('auth.fields.phone')} *
               </label>
-
               <div className="auth-modal-input">
                 <Phone size={18} />
-
                 <input
                   id="auth-phone"
                   name="phone"
@@ -305,10 +327,8 @@ export default function Auth({ isOpen, onClose }) {
               <label htmlFor="auth-password">
                 {t('auth.fields.password')} *
               </label>
-
               <div className="auth-modal-input">
                 <Lock size={18} />
-
                 <input
                   id="auth-password"
                   name="password"
@@ -322,7 +342,6 @@ export default function Auth({ isOpen, onClose }) {
                   minLength={8}
                   required
                 />
-
                 <button
                   type="button"
                   className="auth-modal-eye"
@@ -348,10 +367,8 @@ export default function Auth({ isOpen, onClose }) {
               <label htmlFor="auth-confirmPassword">
                 {t('auth.fields.confirmPassword')} *
               </label>
-
               <div className="auth-modal-input">
                 <Lock size={18} />
-
                 <input
                   id="auth-confirmPassword"
                   name="confirmPassword"
@@ -362,7 +379,6 @@ export default function Auth({ isOpen, onClose }) {
                   autoComplete="new-password"
                   required
                 />
-
                 <button
                   type="button"
                   className="auth-modal-eye"
@@ -379,7 +395,6 @@ export default function Auth({ isOpen, onClose }) {
             </div>
           )}
 
-          {/* TERMS AND PRIVACY - REGISTER ONLY */}
           {isRegister && (
             <label className="auth-terms">
               <input
@@ -391,7 +406,6 @@ export default function Auth({ isOpen, onClose }) {
                   setMessage('')
                 }}
               />
-
               <span>
                 I agree to the{' '}
                 <a
@@ -420,7 +434,6 @@ export default function Auth({ isOpen, onClose }) {
                 <input type="checkbox" />
                 <span>{t('auth.rememberMe')}</span>
               </label>
-
               <button
                 type="button"
                 onClick={() => changeMode('forgot')}
@@ -450,12 +463,10 @@ export default function Auth({ isOpen, onClose }) {
                   ? t('auth.buttons.sendReset')
                   : t('auth.buttons.login')}
             </span>
-
             <ArrowRight size={18} />
           </button>
         </form>
 
-        {/* DIVIDER AND SOCIAL */}
         {!isForgot && (
           <>
             <div className="auth-modal-divider">
@@ -465,44 +476,25 @@ export default function Auth({ isOpen, onClose }) {
             </div>
 
             <div className="auth-modal-social">
-              {/* GOOGLE */}
               <button
                 type="button"
                 disabled
-                title={t('auth.socialComingSoon', {
-                  provider: 'Google',
-                })}
+                title={t('auth.socialComingSoon', { provider: 'Google' })}
                 className="auth-social-button"
               >
                 <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M43.6 24.5c0-1.5-.1-3-.4-4.4H24v8.3h11a9.4 9.4 0 0 1-4.1 6.2v5.4h6.7c3.9-3.6 6-8.9 6-15.5Z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.4c-1.9 1.3-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.6A20 20 0 0 0 24 44Z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M12.8 27.5a12 12 0 0 1 0-7.1v-5.6H5.9a20 20 0 0 0 0 18.3l6.9-5.6Z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.6c1.6-4.7 6-8.2 11.2-8.2Z"
-                  />
+                  <path fill="#4285F4" d="M43.6 24.5c0-1.5-.1-3-.4-4.4H24v8.3h11a9.4 9.4 0 0 1-4.1 6.2v5.4h6.7c3.9-3.6 6-8.9 6-15.5Z" />
+                  <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.4c-1.9 1.3-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.6A20 20 0 0 0 24 44Z" />
+                  <path fill="#FBBC05" d="M12.8 27.5a12 12 0 0 1 0-7.1v-5.6H5.9a20 20 0 0 0 0 18.3l6.9-5.6Z" />
+                  <path fill="#EA4335" d="M24 12.2c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 14.8l6.9 5.6c1.6-4.7 6-8.2 11.2-8.2Z" />
                 </svg>
-
                 <span>Google</span>
               </button>
 
-              {/* MICROSOFT */}
               <button
                 type="button"
                 disabled
-                title={t('auth.socialComingSoon', {
-                  provider: 'Microsoft',
-                })}
+                title={t('auth.socialComingSoon', { provider: 'Microsoft' })}
                 className="auth-social-button"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -511,14 +503,12 @@ export default function Auth({ isOpen, onClose }) {
                   <path fill="#00A4EF" d="M1 13h10v10H1z" />
                   <path fill="#FFB900" d="M13 13h10v10H13z" />
                 </svg>
-
                 <span>Microsoft</span>
               </button>
             </div>
           </>
         )}
 
-        {/* SWITCH */}
         <div className="auth-modal-switch">
           {isForgot ? (
             <button
@@ -531,7 +521,6 @@ export default function Auth({ isOpen, onClose }) {
           ) : isRegister ? (
             <>
               {t('auth.links.alreadyHaveAccount')}
-
               <button
                 type="button"
                 onClick={() => changeMode('login')}
@@ -542,7 +531,6 @@ export default function Auth({ isOpen, onClose }) {
           ) : (
             <>
               {t('auth.links.noAccount')}
-
               <button
                 type="button"
                 onClick={() => changeMode('register')}

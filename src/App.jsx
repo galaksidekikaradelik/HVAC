@@ -12,6 +12,7 @@ import Contact from './pages/Contact'
 import ProductCategory from './pages/ProductCategory'
 import ProductDetail from './pages/ProductDetail'
 import Brands from './pages/Brands'
+import Account from './pages/Account'
 
 import TermsOfUse from './pages/TermsOfUse'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -25,31 +26,17 @@ export default function App() {
     <BrowserRouter>
       <SearchProvider>
         <Routes>
-
-          {/* MAIN WEBSITE */}
           <Route element={<SiteLayout />}>
-
             <Route index element={<Home />} />
 
-            <Route
-              path="/products/:slug"
-              element={<ProductDetail />}
-            />
-
-            <Route
-              path="products"
-              element={<Products />}
-            />
-
+            <Route path="/products/:slug" element={<ProductDetail />} />
+            <Route path="products" element={<Products />} />
             <Route
               path="/products/category/:slug/*"
               element={<ProductCategory />}
             />
 
-            <Route
-              path="/brands"
-              element={<Brands />}
-            />
+            <Route path="/brands" element={<Brands />} />
 
             <Route
               path="technical-center"
@@ -61,33 +48,26 @@ export default function App() {
               element={<Placeholder title="Məqalə" />}
             />
 
+            <Route path="faq" element={<FAQ />} />
+            <Route path="contact" element={<Contact />} />
+
+            <Route path="/account" element={<Account />} />
+
             <Route
-              path="faq"
-              element={<FAQ />}
+              path="terms-of-use"
+              element={<TermsOfUse />}
             />
 
             <Route
-              path="contact"
-              element={<Contact />}
+              path="privacy-policy"
+              element={<PrivacyPolicy />}
             />
 
             <Route
               path="*"
               element={<Placeholder title="404 — Səhifə tapılmadı" />}
             />
-
-            <Route 
-              path="terms-of-use" 
-              element={<TermsOfUse />} 
-            />
-
-            <Route 
-              path= "privacy-policy" 
-              element={<PrivacyPolicy />} 
-            />
-
           </Route>
-
         </Routes>
       </SearchProvider>
     </BrowserRouter>

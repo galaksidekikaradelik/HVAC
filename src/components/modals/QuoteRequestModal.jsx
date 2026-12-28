@@ -347,9 +347,7 @@ export default function QuoteRequestModal({
         ) : (
           <>
             <header className="quote-modal__header">
-              <span className="quote-modal__eyebrow">
-                {t('quoteModal.eyebrow')}
-              </span>
+              
 
               <h2 id="quote-modal-title">
                 {t('quoteModal.title')}
